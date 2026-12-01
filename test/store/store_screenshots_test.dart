@@ -85,6 +85,8 @@ Widget _frame(BuildContext context, String title, String sub, Widget screen) {
   final t = Theme.of(context).textTheme;
   final cs = Theme.of(context).colorScheme;
   return Container(
+    width: double.infinity,
+    height: double.infinity,
     decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topCenter,
@@ -97,15 +99,16 @@ Widget _frame(BuildContext context, String title, String sub, Widget screen) {
       Text(title,
           textAlign: TextAlign.center,
           maxLines: 2,
-          style: serif(t.headlineMedium).copyWith(fontWeight: FontWeight.w700, color: cs.onSurface, height: 1.25)),
+          style: serif(t.headlineMedium).copyWith(fontSize: 25, fontWeight: FontWeight.w700, color: cs.onSurface, height: 1.25)),
       const SizedBox(height: 12),
       Text(sub,
           textAlign: TextAlign.center,
           maxLines: 2,
-          style: t.titleMedium?.copyWith(color: cs.onSurface.withValues(alpha: 0.78), height: 1.4)),
+          style: t.titleMedium?.copyWith(fontSize: 15, color: cs.onSurface.withValues(alpha: 0.78), height: 1.4)),
       const SizedBox(height: 28),
       Expanded(
         child: Container(
+          width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
             border: Border.all(color: cs.primary.withValues(alpha: 0.55), width: 3),

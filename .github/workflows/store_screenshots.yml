@@ -65,11 +65,13 @@ jobs:
         run: flutter pub get
 
       - name: 產生截圖
+        env:
+          TZ: Asia/Taipei # 畫面上的時辰用台灣時間（白天跑才會是白天時辰）
         run: |
           set +e
           flutter test test/store --update-goldens --dart-define=STORE_SHOTS=true --reporter expanded > /tmp/t.log 2>&1
           status=$?
-          sed 's/\x1b\[[0-9;]*m//g' /tmp/t.log | grep -E "\[E\]|EXCEPTION|Error|exception" | head -40 | while IFS= read -r l; do echo "::warning::$l"; done
+          sed 's/\x1b\[[0-9;]*m//g' /tmp/t.log | grep -E "The following|overflowed|Error|exception" | grep -v "EXCEPTION CAUGHT\|stack:\|See exception" | sort | uniq -c | sort -rn | head -40 | while IFS= read -r l; do echo "::warning::$l"; done
           echo "::notice title=截圖::$(find test/store/goldens -name '*.png' | wc -l) 張；exit=$status"
 
       - name: 推到 store-assets 分支
