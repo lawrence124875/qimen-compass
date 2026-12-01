@@ -1043,5 +1043,20 @@
   "mapGoogleHelpIos": "1. Toque em «Abrir Google Maps», pesquise e escolha o local.\n2. Toque em Compartilhar → Copiar link.\n3. Volte e toque em «Colar link», ou cole na busca.",
   "mapSearchHelp": "A busca usa a pesquisa integrada do celular (grátis): endereços completos funcionam melhor; nomes de lojas e pontos podem não ser achados. Resultados por distância. Se não achar, use o Google Maps ou toque e segure o mapa para marcar.",
   "mapOpenGoogle": "Abrir Google Maps",
-  "mapPasteLink": "Colar link"
+  "mapPasteLink": "Colar link",
+  "welcome1Title": "Encontre portas favoráveis com a bússola",
+  "welcome1Body": "O mapa Qimen fica sobre as direções reais. As oito portas giram com o celular e você vê na hora onde estão agora as portas da Abertura, do Descanso e da Vida.",
+  "welcome2Title": "Agora: horas favoráveis, datas e consultas",
+  "welcome2Body": "Agora mostra as horas e direções favoráveis e as cores do dia. Escolher data encontra dias e horas para mudança, assinatura, inauguração ou viagem. Consultas interpreta carreira, amor e dinheiro.",
+  "welcome3Title": "Mapas e seu mapa natal",
+  "welcome3Body": "Mapa mostra os de hora, dia, mês e ano; toque em um palácio para ver a explicação. Com sua data de nascimento você vê o relatório natal, ciclos de dez anos e o dia pessoal.",
+  "welcome4Title": "Feng shui em casa e aulas",
+  "welcome4Body": "Eu inclui o mapa de nove palácios da casa, a direção da cama e da mesa e as direções de mudança, com objetos e soluções sugeridos, além de 17 aulas de Qimen do zero.",
+  "welcomeTry": "Experimentar",
+  "menuWelcome": "Tour rápido",
+  "menuRateApp": "Avaliar o app",
+  "menuRateAppHint": "Sua avaliação ajuda mais pessoas a encontrar o Qimen Compass",
+  "exitTitle": "Sair do app?",
+  "exitYes": "Sair",
+  "exitNo": "Ficar"
 }

@@ -8,6 +8,7 @@ import '../../features/meaning/meaning_content.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import '../theme/app_theme.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 九宮格排列（上南下北，傳統盤面方向）：巽離坤／震中兌／艮坎乾。
 const List<List<int>> kBoardLayout = [
@@ -227,7 +228,7 @@ class _CenterCell extends StatelessWidget {
 
 /// 宮位詳情（底部面板）：完整術語（非中文介面含拼音與意譯）、天地盤、標記說明。
 Future<void> showPalaceSheet(BuildContext context, QimenChart chart, int palace) {
-  return showModalBottomSheet<void>(
+  return showQmSheet<void>(
     context: context,
     isScrollControlled: true,
     builder: (context) => PalaceDetail(chart: chart, palace: palace),

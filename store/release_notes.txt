@@ -1,5 +1,9 @@
 <zh-TW>
-奇門羅盤 1.8.4：
+奇門羅盤 1.9.0：
+• 新手導覽：第一次開啟介紹羅盤、此刻、盤面、我的，可略過，設定裡可重看
+• 設定新增「為 App 評分」
+• 首頁按返回鍵會先確認再離開
+• 宮位說明等所有底部面板右上角加上關閉鍵
 • iPhone 地圖搜尋改用 Apple 地圖地點搜尋，店名、地標也找得到
 • 地圖搜尋改進：結果依距離排序、可從 Google 地圖分享或貼上連結定位，附使用說明
 • 羅盤、宅盤的盤面固定在上方，下方設定獨立捲動；「標記這個方向」移到盤面正下方
@@ -8,12 +12,13 @@
 • 羅盤地圖上的字更清楚；選過的地點可一鍵清除；目的地遇凶時附化解方式；出行訣各情境附涵蓋說明
 • 羅盤新增「建築座向」：大樓裡鋼筋、電箱干擾磁針時，在衛星地圖沿外牆畫一次線，之後手機貼牆按「對牆」就能準確找方位
 • 北方基準改為真北／磁北／建築座向三選項，附說明；建築座向也能輸出磁北
-• 沒有定位時可手選城市，磁偏角依所在地自動計算
-• 羅盤、羅盤地圖、出行訣、宅盤各自選北方基準並附建議；羅盤地圖可疊上整個羅盤盤面，跟著手機轉
-• 羅盤與首頁盤面可選時盤、日盤、月盤、年盤，盤面標示方位與五行
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.8.4：
+奇门罗盘 1.9.0：
+• 新手导览：第一次打开介绍罗盘、此刻、盘面、我的，可跳过，设置里可重看
+• 设置新增“为 App 评分”
+• 首页按返回键会先确认再离开
+• 宫位说明等所有底部面板右上角加上关闭键
 • iPhone 地图搜索改用 Apple 地图地点搜索，店名、地标也找得到
 • 地图搜索改进：结果按距离排序，可从 Google 地图分享或粘贴链接定位，附使用说明
 • 罗盘、宅盘的盘面固定在上方，下方设定独立滚动；「标记这个方向」移到盘面正下方
@@ -22,19 +27,22 @@
 • 罗盘地图上的字更清楚；选过的地点可一键清除；目的地遇凶时附化解方式；出行诀各情境附涵盖说明
 • 罗盘新增「建筑座向」：大楼里钢筋、电箱干扰磁针时，在卫星地图沿外墙画一次线，之后手机贴墙按「对墙」就能准确找方位
 • 北方基准改为真北／磁北／建筑座向三选项，附说明；建筑座向也能输出磁北
-• 没有定位时可手选城市，磁偏角依所在地自动计算
-• 罗盘、罗盘地图、出行诀、宅盘各自选北方基准并附建议；罗盘地图可叠上整个罗盘盘面，跟着手机转
-• 罗盘与首页盘面可选时盘、日盘、月盘、年盘，盘面标示方位与五行
 </zh-CN>
 <en-US>
-Qimen Compass 1.8.4:
+Qimen Compass 1.9.0:
+• Quick tour on first launch (skippable, replay it in Settings)
+• Rate this app in Settings
+• Back on the home screen now asks before exiting
+• Palace details and all bottom panels have a close button
 • On iPhone, map search now uses Apple Maps place search, so shops and landmarks are found too
 • Better map search: results sorted by distance, and you can share or paste a Google Maps link to pin a place (with a how-to)
-• Compass and house boards stay pinned at the top while settings scroll; "Mark this direction" sits right under the board
-• The map compass can show hour, day, month or year charts
 </en-US>
 <ja-JP>
-奇門羅盤 1.8.4：
+奇門コンパス 1.9.0：
+• 初回起動時のはじめてガイド（スキップ可、設定から再表示）
+• 設定に「アプリを評価」を追加
+• ホームで戻るボタンを押すと終了確認
+• 宮の解説などすべての下部パネルに閉じるボタン
 • iPhone の地図検索を Apple マップの地点検索に変更、店名やランドマークも検索可
 • 地図検索を改善：結果を近い順に表示、Google マップから共有・リンク貼り付けで地点を指定（説明付き）
 • 羅盤・宅盤の盤面を上部に固定し、設定だけスクロール；「この方向を記録」を盤面の真下に
@@ -42,74 +50,93 @@ Qimen Compass 1.8.4:
 • 新しい講座4つ。図鑑に八門の宜忌と五行早見表。宮をタップで五行・配置・化解。択時に謝罪・仲直りなど5場面。宅盤に玄関の吉時と通知
 • 羅盤地図の文字を見やすく；選んだ地点をワンタップで解除；目的地が凶の時の対処法；出行訣の各場面に適用範囲を表示
 • 羅盤に「建物の向き」を追加：鉄筋や分電盤で磁針が狂うとき、衛星地図で外壁に沿って一度線を引けば、あとは壁に当てて「壁に合わせる」で正確に方位がわかります
-• 北の基準を真北／磁北／建物の向きの3択に（説明付き）
-• 位置情報がないときは都市を選択可能。偏角は現在地で自動計算
-• 羅盤・地図・出行訣・宅盤ごとに北の基準を選べ、おすすめ付き。地図にスマホの向きの矢印を表示
 </ja-JP>
 <ko-KR>
-기문 나침반 1.8.4:
+기문 나침반 1.9.0:
+• 처음 실행 시 사용 안내(건너뛰기 가능, 설정에서 다시 보기)
+• 설정에 '앱 평가하기' 추가
+• 홈에서 뒤로 가기를 누르면 종료 확인
+• 궁 해설 등 모든 하단 패널에 닫기 버튼
 • iPhone 지도 검색을 Apple 지도 장소 검색으로 변경, 상호와 랜드마크도 검색
 • 지도 검색 개선: 결과를 거리순으로, Google 지도에서 공유하거나 링크를 붙여넣어 위치 지정(설명 포함)
 • 나침반·택반 판을 위에 고정하고 설정만 스크롤; "이 방향 표시" 버튼을 판 바로 아래로
 • 나침반 지도에서 시·일·월·년반 선택
 • 새 강의 4개, 도감에 팔문 의기와 오행 요약표, 궁을 눌러 오행·배치·화해법 보기, 택시에 사과·화해 등 5가지 상황, 택반에 현관 길시와 알림
 • 나침반 지도 글자를 더 선명하게; 선택한 장소 한 번에 지우기; 목적지가 흉할 때 대처법; 출행결 상황별 적용 범위 설명
-• 나침반에 '건물 방향' 추가: 철근이나 전기함 때문에 바늘이 틀어질 때, 위성 지도에서 외벽을 따라 선을 한 번 그으면 이후 벽에 대고 '벽에 맞추기'로 정확한 방위를 찾을 수 있습니다
 • 북쪽 기준을 진북/자북/건물 방향 중에서 선택(설명 포함)
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.8.4:
+La bàn Kỳ Môn 1.9.0:
+• Hướng dẫn nhanh khi mở lần đầu (có thể bỏ qua, xem lại trong Cài đặt)
+• Thêm Đánh giá ứng dụng trong Cài đặt
+• Nhấn Quay lại ở màn hình chính sẽ hỏi trước khi thoát
+• Giải thích cung và mọi bảng dưới đều có nút đóng
 • Trên iPhone, tìm kiếm bản đồ dùng Apple Maps nên tìm được cả cửa hàng, địa danh
 • Cải thiện tìm kiếm bản đồ: xếp theo khoảng cách, chia sẻ hoặc dán liên kết Google Maps để ghim địa điểm (có hướng dẫn)
-• Mặt la bàn và bàn nhà cố định phía trên, phần cài đặt cuộn riêng; nút "Đánh dấu hướng này" ngay dưới bàn
 • Bản đồ la bàn chọn được bàn giờ, ngày, tháng, năm
 </vi>
 <es-ES>
-Brújula Qimen 1.8.4:
+Qimen Compass 1.9.0:
+• Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
+• Valorar la app en Ajustes
+• Atrás en la pantalla principal pide confirmar antes de salir
+• Los detalles del palacio y todos los paneles inferiores tienen botón de cerrar
 • En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 • Búsqueda de mapa mejorada: resultados por distancia y puedes compartir o pegar un enlace de Google Maps (con guía)
-• La brújula y la carta de la casa quedan fijas arriba y los ajustes se desplazan; "Marcar esta dirección" justo bajo la carta
-• La brújula del mapa muestra cartas de hora, día, mes o año
 </es-ES>
 <es-US>
-Brújula Qimen 1.8.4:
+Qimen Compass 1.9.0:
+• Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
+• Valorar la app en Ajustes
+• Atrás en la pantalla principal pide confirmar antes de salir
+• Los detalles del palacio y todos los paneles inferiores tienen botón de cerrar
 • En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 • Búsqueda de mapa mejorada: resultados por distancia y puedes compartir o pegar un enlace de Google Maps (con guía)
-• La brújula y la carta de la casa quedan fijas arriba y los ajustes se desplazan; "Marcar esta dirección" justo bajo la carta
-• La brújula del mapa muestra cartas de hora, día, mes o año
 </es-US>
 <pt-BR>
-Bússola Qimen 1.8.4:
+Qimen Compass 1.9.0:
+• Tour rápido na primeira abertura (pode pular e rever em Ajustes)
+• Avaliar o app em Ajustes
+• Voltar na tela inicial pede confirmação antes de sair
+• Detalhes do palácio e todos os painéis inferiores têm botão de fechar
 • No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 • Busca no mapa melhorada: resultados por distância e dá para compartilhar ou colar um link do Google Maps (com guia)
-• A bússola e a carta da casa ficam fixas no topo e os ajustes rolam; "Marcar esta direção" logo abaixo da carta
-• A bússola do mapa mostra cartas de hora, dia, mês ou ano
 </pt-BR>
 <pt-PT>
-Bússola Qimen 1.8.4:
+Qimen Compass 1.9.0:
+• Tour rápido na primeira abertura (pode pular e rever em Ajustes)
+• Avaliar o app em Ajustes
+• Voltar na tela inicial pede confirmação antes de sair
+• Detalhes do palácio e todos os painéis inferiores têm botão de fechar
 • No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 • Busca no mapa melhorada: resultados por distância e dá para compartilhar ou colar um link do Google Maps (com guia)
-• A bússola e a carta da casa ficam fixas no topo e os ajustes rolam; "Marcar esta direção" logo abaixo da carta
-• A bússola do mapa mostra cartas de hora, dia, mês ou ano
 </pt-PT>
 <id>
-Kompas Qimen 1.8.4:
+Qimen Compass 1.9.0:
+• Tur singkat saat pertama dibuka (bisa dilewati, ulangi di Pengaturan)
+• Beri nilai aplikasi di Pengaturan
+• Tombol Kembali di layar utama meminta konfirmasi sebelum keluar
+• Penjelasan istana dan semua panel bawah punya tombol tutup
 • Di iPhone, pencarian peta memakai Apple Maps sehingga toko dan landmark juga ditemukan
 • Pencarian peta lebih baik: hasil diurutkan menurut jarak, bisa bagikan atau tempel tautan Google Maps (dengan panduan)
-• Kompas dan bagan rumah tetap di atas, pengaturan bergulir sendiri; tombol "Tandai arah ini" tepat di bawah bagan
-• Kompas peta bisa pilih bagan jam, hari, bulan, tahun
 </id>
 <th>
-เข็มทิศฉีเหมิน 1.8.4:
+Qimen Compass 1.9.0:
+• แนะนำการใช้งานเมื่อเปิดครั้งแรก (ข้ามได้ ดูซ้ำในการตั้งค่า)
+• เพิ่ม “ให้คะแนนแอป” ในการตั้งค่า
+• กดย้อนกลับที่หน้าหลักจะถามก่อนออก
+• คำอธิบายวังและแผงด้านล่างทุกแผงมีปุ่มปิด
 • บน iPhone การค้นหาแผนที่ใช้ Apple Maps หาร้านและแลนด์มาร์กได้
 • ปรับปรุงการค้นหาแผนที่: เรียงตามระยะทาง แชร์หรือวางลิงก์ Google Maps เพื่อปักหมุดได้ (มีคำอธิบาย)
 • หน้าปัดเข็มทิศและผังบ้านตรึงไว้ด้านบน ส่วนตั้งค่าเลื่อนแยก; ปุ่ม "ทำเครื่องหมายทิศนี้" อยู่ใต้ผังทันที
-• เข็มทิศแผนที่เลือกผังชั่วโมง วัน เดือน ปีได้
 </th>
 <ar>
-بوصلة تشيمن 1.8.4:
+بوصلة تشيمن 1.9.0:
+• جولة سريعة عند أول تشغيل (يمكن تخطيها وإعادتها من الإعدادات)
+• قيّم التطبيق من الإعدادات
+• زر الرجوع في الشاشة الرئيسية يطلب التأكيد قبل الخروج
+• شرح القصر وكل اللوحات السفلية بها زر إغلاق
 • على iPhone يستخدم البحث خرائط Apple فيعثر على المتاجر والمعالم أيضًا
 • بحث أفضل في الخريطة: نتائج حسب المسافة، ومشاركة أو لصق رابط خرائط Google لتحديد المكان (مع شرح)
 • تبقى البوصلة ولوحة المنزل مثبتتين في الأعلى وتتمرر الإعدادات وحدها؛ زر "حدّد هذا الاتجاه" أسفل اللوحة مباشرة
-• بوصلة الخريطة تعرض لوحة الساعة أو اليوم أو الشهر أو السنة
 </ar>

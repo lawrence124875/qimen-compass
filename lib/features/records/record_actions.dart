@@ -12,6 +12,7 @@ import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
 import '../../shared/premium/paywall_page.dart';
 import '../../shared/premium/usage_gate.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 記下一盤（首頁、出行訣、擇時、占卜共用）。其他功能直接呼叫：
 /// `saveRecord(context, kind: RecordKind.zeshi, chartAt: t, summary: '…')`。
@@ -31,7 +32,7 @@ Future<bool> saveRecord(
     if (!ok) return false;
   }
   if (!context.mounted) return false;
-  final input = await showModalBottomSheet<_SaveInput>(
+  final input = await showQmSheet<_SaveInput>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

@@ -1043,5 +1043,20 @@
   "mapGoogleHelpIos": "1. Chạm «Mở Google Maps», tìm và chọn địa điểm.\n2. Chạm Chia sẻ → Sao chép đường liên kết.\n3. Quay lại chạm «Dán liên kết», hoặc dán vào ô tìm.",
   "mapSearchHelp": "Ô tìm dùng tra cứu có sẵn trong máy (miễn phí): địa chỉ đầy đủ chính xác nhất; tên cửa hàng, địa danh có thể không tìm thấy. Kết quả xếp theo khoảng cách. Nếu không thấy, dùng Google Maps hoặc nhấn giữ bản đồ để chọn điểm.",
   "mapOpenGoogle": "Mở Google Maps",
-  "mapPasteLink": "Dán liên kết"
+  "mapPasteLink": "Dán liên kết",
+  "welcome1Title": "La bàn tìm cửa tốt tức thì",
+  "welcome1Body": "Bàn Kỳ Môn đặt lên phương vị thực, tám cửa xoay theo điện thoại, nhìn là biết Khai Môn, Hưu Môn, Sinh Môn đang ở hướng nào.",
+  "welcome2Title": "Bây giờ: giờ tốt, chọn ngày, hỏi việc",
+  "welcome2Body": "Mục Bây giờ có giờ tốt, hướng tốt và màu may mắn hôm nay. Chọn giờ tìm ngày giờ tốt để chuyển nhà, ký kết, khai trương, đi xa. Hỏi việc giải về sự nghiệp, tình cảm, tài lộc.",
+  "welcome3Title": "Bàn và bản mệnh",
+  "welcome3Body": "Mục Bàn xem bàn giờ, ngày, tháng, năm; chạm vào cung để xem giải thích. Nhập ngày sinh để xem báo cáo bản mệnh, đại vận và vận hôm nay.",
+  "welcome4Title": "Phong thủy nhà ở và bài học",
+  "welcome4Body": "Mục Của tôi có cửu cung nhà ở, hướng giường và bàn, hướng chuyển nhà, kèm gợi ý vật phẩm và hóa giải; còn có 17 bài học Kỳ Môn cho người mới.",
+  "welcomeTry": "Thử ngay",
+  "menuWelcome": "Hướng dẫn nhanh",
+  "menuRateApp": "Đánh giá ứng dụng",
+  "menuRateAppHint": "Đánh giá của bạn giúp nhiều người tìm thấy La bàn Kỳ Môn hơn",
+  "exitTitle": "Thoát ứng dụng?",
+  "exitYes": "Thoát",
+  "exitNo": "Ở lại"
 }

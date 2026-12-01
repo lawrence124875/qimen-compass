@@ -1043,5 +1043,20 @@
   "mapGoogleHelpIos": "1. Tap \"Open Google Maps\", search and select the place.\n2. Tap Share → Copy link.\n3. Come back and tap \"Paste link\", or paste it into the search box.",
   "mapSearchHelp": "The search box uses your phone's built-in lookup (free): full addresses work best; shop names and landmarks may not be found. Results are sorted by distance. If nothing fits, use Google Maps or long-press the map to drop a pin.",
   "mapOpenGoogle": "Open Google Maps",
-  "mapPasteLink": "Paste link"
+  "mapPasteLink": "Paste link",
+  "welcome1Title": "Find lucky gates with the compass",
+  "welcome1Body": "The Qimen chart is laid over real directions. The eight gates turn with your phone, so you can see at a glance where the Open, Rest and Life gates are right now.",
+  "welcome2Title": "Now: lucky hours, date picking, questions",
+  "welcome2Body": "Now shows the current lucky hours, directions and today's colors. Date picking finds good days and hours for moving, signing, opening a shop or travel. Questions reads career, love and money.",
+  "welcome3Title": "Charts and your natal chart",
+  "welcome3Body": "Chart shows the hour, day, month and year charts; tap a palace for an explanation. Add your birthday to see your natal report, ten-year cycles and personal daily outlook.",
+  "welcome4Title": "Home feng shui and lessons",
+  "welcome4Body": "Me has the home nine-palace chart, bed and desk facing, and moving directions, with placement and remedy tips, plus 17 Qimen lessons for complete beginners.",
+  "welcomeTry": "Try it",
+  "menuWelcome": "Quick tour",
+  "menuRateApp": "Rate this app",
+  "menuRateAppHint": "Your rating helps more people find Qimen Compass",
+  "exitTitle": "Exit the app?",
+  "exitYes": "Exit",
+  "exitNo": "Stay"
 }

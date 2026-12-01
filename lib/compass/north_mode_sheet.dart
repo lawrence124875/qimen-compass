@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import 'building_facing.dart';
 import 'building_page.dart';
+import '../shared/widgets/qm_sheet.dart';
 
 /// 羅盤北方基準的三選項：每項一行說明，旁邊「?」展開詳細；建築座向下方管理地點。
 /// 回傳選定的模式（選建築座向時保證已有選定地點），關閉回傳 null。
-Future<NorthMode?> showNorthModeSheet(BuildContext context, NorthMode current) => showModalBottomSheet<NorthMode>(
+Future<NorthMode?> showNorthModeSheet(BuildContext context, NorthMode current) => showQmSheet<NorthMode>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

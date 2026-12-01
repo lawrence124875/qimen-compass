@@ -1,0 +1,333 @@
+{
+ "_note": "商店截圖文字（test/store/store_screenshots_test.dart）。每語 7 張：[標題, 說明]，順序同測試的 _screens。",
+ "zh-Hant": [
+  [
+   "羅盤對準方位，即時找吉門",
+   "八門跟著手機轉，開門、休門、生門一眼看見"
+  ],
+  [
+   "今天的吉時吉方，一眼看懂",
+   "此刻・今日黃曆・今日吉色・吉時提醒"
+  ],
+  [
+   "奇門遁甲排盤，點宮位就有解說",
+   "時、日、月、年盤・拆補法・真太陽時"
+  ],
+  [
+   "出門前，先看吉方",
+   "出差、洽談、赴約：吉時吉方＋羅盤指引"
+  ],
+  [
+   "搬家、簽約、開幕，挑好日子",
+   "18 種情境擇日擇時，一鍵加入行事曆"
+  ],
+  [
+   "每日黃曆，吉時吉方一目了然",
+   "全日 12 時辰吉凶，可做成圖卡分享"
+  ],
+  [
+   "17 堂課，從零學會奇門",
+   "五行、八門、九星、問事四步驟"
+  ]
+ ],
+ "zh-Hans": [
+  [
+   "罗盘对准方位，即时找吉门",
+   "八门跟着手机转，开门、休门、生门一眼看见"
+  ],
+  [
+   "今天的吉时吉方，一眼看懂",
+   "此刻・今日黄历・今日吉色・吉时提醒"
+  ],
+  [
+   "奇门遁甲排盘，点宫位就有解说",
+   "时、日、月、年盘・拆补法・真太阳时"
+  ],
+  [
+   "出门前，先看吉方",
+   "出差、洽谈、赴约：吉时吉方＋罗盘指引"
+  ],
+  [
+   "搬家、签约、开业，挑好日子",
+   "18 种情境择日择时，一键加入日历"
+  ],
+  [
+   "每日黄历，吉时吉方一目了然",
+   "全日 12 时辰吉凶，可做成图卡分享"
+  ],
+  [
+   "17 堂课，从零学会奇门",
+   "五行、八门、九星、问事四步骤"
+  ]
+ ],
+ "en": [
+  [
+   "Point your phone, find the lucky gate",
+   "The eight gates turn with your phone in real time"
+  ],
+  [
+   "Today's lucky hours and directions",
+   "Now, daily almanac, lucky colors, hour reminders"
+  ],
+  [
+   "Full Qimen Dun Jia charts",
+   "Hour, day, month and year charts; tap a palace to learn"
+  ],
+  [
+   "Check the lucky direction before you go",
+   "Trips, meetings, dates: lucky hours plus compass guidance"
+  ],
+  [
+   "Pick good days to move, sign or open",
+   "18 scenarios, add the best time to your calendar"
+  ],
+  [
+   "Daily Qimen almanac at a glance",
+   "All 12 double-hours rated, share it as a card"
+  ],
+  [
+   "17 lessons, Qimen from scratch",
+   "Five elements, eight gates, nine stars, how to ask"
+  ]
+ ],
+ "ja": [
+  [
+   "スマホを向けて、吉門をすぐ発見",
+   "八門がスマホと一緒にリアルタイムで回転"
+  ],
+  [
+   "今日の吉時・吉方がひと目で",
+   "いま・今日の暦・吉色・吉時通知"
+  ],
+  [
+   "奇門遁甲の盤を本格作成",
+   "時・日・月・年盤、宮をタップで解説"
+  ],
+  [
+   "出かける前に吉方をチェック",
+   "出張・商談・待ち合わせに吉時吉方とコンパス案内"
+  ],
+  [
+   "引越し・契約・開業の日取り",
+   "18 の場面で吉日吉時、カレンダーに追加"
+  ],
+  [
+   "毎日の奇門暦で吉時吉方をひと目で",
+   "一日 12 時辰の吉凶、カードで共有も"
+  ],
+  [
+   "17 課で奇門を基礎から",
+   "五行・八門・九星・問事の手順"
+  ]
+ ],
+ "ko": [
+  [
+   "휴대폰을 향하면 길문이 바로 보여요",
+   "팔문이 휴대폰과 함께 실시간으로 회전"
+  ],
+  [
+   "오늘의 길시·길방을 한눈에",
+   "지금·오늘의 책력·행운색·길시 알림"
+  ],
+  [
+   "기문둔갑 반면을 제대로",
+   "시·일·월·년반, 궁을 누르면 해설"
+  ],
+  [
+   "나가기 전에 길방 확인",
+   "출장·미팅·약속: 길시 길방과 나침반 안내"
+  ],
+  [
+   "이사·계약·개업 좋은 날 고르기",
+   "18가지 상황별 택일, 캘린더에 바로 추가"
+  ],
+  [
+   "매일 기문 책력, 길시 길방을 한눈에",
+   "하루 12시진 길흉, 카드로 공유"
+  ],
+  [
+   "17강으로 기문을 처음부터",
+   "오행·팔문·구성·문사 4단계"
+  ]
+ ],
+ "vi": [
+  [
+   "Hướng điện thoại, thấy ngay cửa tốt",
+   "Tám cửa xoay theo điện thoại theo thời gian thực"
+  ],
+  [
+   "Giờ tốt, hướng tốt hôm nay",
+   "Bây giờ, lịch hôm nay, màu may mắn, nhắc giờ tốt"
+  ],
+  [
+   "Lập bàn Kỳ Môn Độn Giáp đầy đủ",
+   "Bàn giờ, ngày, tháng, năm; chạm cung để xem giải thích"
+  ],
+  [
+   "Xem hướng tốt trước khi ra ngoài",
+   "Công tác, gặp gỡ, hẹn hò: giờ tốt hướng tốt và la bàn"
+  ],
+  [
+   "Chọn ngày chuyển nhà, ký kết, khai trương",
+   "18 tình huống, thêm vào lịch chỉ một chạm"
+  ],
+  [
+   "Lịch Kỳ Môn mỗi ngày, rõ giờ tốt hướng tốt",
+   "Cát hung 12 canh giờ, chia sẻ thành thẻ"
+  ],
+  [
+   "17 bài học Kỳ Môn từ con số 0",
+   "Ngũ hành, tám cửa, chín sao, các bước hỏi việc"
+  ]
+ ],
+ "es": [
+  [
+   "Apunta el móvil y encuentra la puerta propicia",
+   "Las ocho puertas giran con tu teléfono en tiempo real"
+  ],
+  [
+   "Horas y direcciones propicias de hoy",
+   "Ahora, almanaque diario, colores, avisos de horas"
+  ],
+  [
+   "Tableros Qimen Dun Jia completos",
+   "Hora, día, mes y año; toca un palacio para aprender"
+  ],
+  [
+   "Mira la dirección propicia antes de salir",
+   "Viajes, reuniones, citas: horas propicias y brújula"
+  ],
+  [
+   "Elige el día para mudarte, firmar o abrir",
+   "18 situaciones, añade la mejor hora a tu calendario"
+  ],
+  [
+   "Almanaque Qimen diario de un vistazo",
+   "Las 12 horas chinas valoradas, compártelo como tarjeta"
+  ],
+  [
+   "17 lecciones de Qimen desde cero",
+   "Cinco elementos, ocho puertas, nueve estrellas"
+  ]
+ ],
+ "pt-BR": [
+  [
+   "Aponte o celular e ache a porta favorável",
+   "As oito portas giram com o celular em tempo real"
+  ],
+  [
+   "Horas e direções favoráveis de hoje",
+   "Agora, almanaque do dia, cores, lembretes de horas"
+  ],
+  [
+   "Mapas Qimen Dun Jia completos",
+   "Hora, dia, mês e ano; toque em um palácio para aprender"
+  ],
+  [
+   "Veja a direção favorável antes de sair",
+   "Viagens, reuniões, encontros: horas favoráveis e bússola"
+  ],
+  [
+   "Escolha o dia para mudar, assinar ou abrir",
+   "18 situações, adicione o melhor horário à agenda"
+  ],
+  [
+   "Almanaque Qimen do dia num relance",
+   "As 12 horas chinesas avaliadas, compartilhe como cartão"
+  ],
+  [
+   "17 aulas de Qimen do zero",
+   "Cinco elementos, oito portas, nove estrelas"
+  ]
+ ],
+ "id": [
+  [
+   "Arahkan ponsel, temukan gerbang baik",
+   "Delapan gerbang berputar bersama ponsel secara langsung"
+  ],
+  [
+   "Jam dan arah baik hari ini",
+   "Sekarang, almanak harian, warna, pengingat jam baik"
+  ],
+  [
+   "Bagan Qimen Dun Jia lengkap",
+   "Bagan jam, hari, bulan, tahun; ketuk istana untuk belajar"
+  ],
+  [
+   "Cek arah baik sebelum pergi",
+   "Perjalanan, rapat, janji: jam baik dan panduan kompas"
+  ],
+  [
+   "Pilih hari pindah, tanda tangan, buka usaha",
+   "18 situasi, tambahkan waktu terbaik ke kalender"
+  ],
+  [
+   "Almanak Qimen harian sekilas pandang",
+   "12 jam Tiongkok dinilai, bagikan sebagai kartu"
+  ],
+  [
+   "17 pelajaran Qimen dari nol",
+   "Lima unsur, delapan gerbang, sembilan bintang"
+  ]
+ ],
+ "th": [
+  [
+   "หันโทรศัพท์ เจอประตูมงคลทันที",
+   "ประตูทั้งแปดหมุนตามโทรศัพท์แบบเรียลไทม์"
+  ],
+  [
+   "ยามและทิศมงคลวันนี้",
+   "ตอนนี้ ปฏิทินวันนี้ สีมงคล แจ้งเตือนยามดี"
+  ],
+  [
+   "ผังฉีเหมินตุ้นเจี่ยครบชุด",
+   "ผังยาม วัน เดือน ปี แตะวังเพื่อดูคำอธิบาย"
+  ],
+  [
+   "ดูทิศมงคลก่อนออกจากบ้าน",
+   "เดินทาง ประชุม นัดพบ: ยามดีทิศดีพร้อมเข็มทิศ"
+  ],
+  [
+   "เลือกฤกษ์ย้ายบ้าน เซ็นสัญญา เปิดร้าน",
+   "18 สถานการณ์ เพิ่มลงปฏิทินได้ทันที"
+  ],
+  [
+   "ปฏิทินฉีเหมินรายวัน ดูง่ายในแวบเดียว",
+   "ดีร้ายครบ 12 ยาม แชร์เป็นการ์ดได้"
+  ],
+  [
+   "17 บทเรียนฉีเหมินตั้งแต่ศูนย์",
+   "ธาตุทั้งห้า ประตูแปด ดาวเก้า"
+  ]
+ ],
+ "ar": [
+  [
+   "وجّه هاتفك واعثر على البوابة الميمونة",
+   "البوابات الثماني تدور مع هاتفك لحظيًا"
+  ],
+  [
+   "ساعات واتجاهات اليوم الميمونة",
+   "الآن، تقويم اليوم، الألوان، تنبيهات الساعات"
+  ],
+  [
+   "لوحات تشيمن دونجيا كاملة",
+   "لوحات الساعة واليوم والشهر والسنة مع الشرح"
+  ],
+  [
+   "اعرف الاتجاه الميمون قبل الخروج",
+   "السفر والاجتماعات والمواعيد مع إرشاد البوصلة"
+  ],
+  [
+   "اختر يوم الانتقال أو التوقيع أو الافتتاح",
+   "18 موقفًا وأضف أفضل وقت إلى تقويمك"
+  ],
+  [
+   "تقويم تشيمن اليومي بلمحة",
+   "تقييم الساعات الصينية الاثنتي عشرة ومشاركتها كبطاقة"
+  ],
+  [
+   "17 درسًا في تشيمن من الصفر",
+   "العناصر الخمسة والبوابات الثماني والنجوم التسع"
+  ]
+ ]
+}

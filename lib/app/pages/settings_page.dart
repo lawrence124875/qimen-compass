@@ -18,8 +18,11 @@ import '../../features/travel/travel_notify_options.dart';
 import '../../features/travel/travel_reminders.dart';
 import '../../shared/premium/ad_banner.dart';
 import '../../shared/premium/paywall_page.dart';
+import '../../services/rate_app.dart';
 import '../links.dart';
+import '../widgets/welcome.dart';
 import '../services.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -116,6 +119,19 @@ class SettingsPage extends StatelessWidget {
                 subtitle: Text(l.menuBackupMoveHint),
                 onTap: () => _backupSheet(context),
               ),
+              ListTile(
+                leading: Icon(Icons.school_outlined, color: qm.primary),
+                title: Text(l.menuWelcome),
+                onTap: () => WelcomeTour.show(context),
+              ),
+              if (RateApp.available)
+                ListTile(
+                  leading: Icon(Icons.star_outline, color: qm.primary),
+                  title: Text(l.menuRateApp),
+                  subtitle: Text(l.menuRateAppHint),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: RateApp.openStore,
+                ),
               ListTile(
                 leading: Icon(Icons.ios_share, color: qm.primary),
                 title: Text(l.menuShareApp),
@@ -247,7 +263,7 @@ class _TravelNotifyTileState extends State<_TravelNotifyTile> {
 
 void _backupSheet(BuildContext context) {
   final l = context.l10n;
-  showModalBottomSheet<void>(
+  showQmSheet<void>(
     context: context,
     builder: (sheet) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [

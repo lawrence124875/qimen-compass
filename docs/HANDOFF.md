@@ -108,7 +108,7 @@
 - [x] App 名稱：奇門羅盤／Qimen Compass（2026-11-18 定案）
 - [x] 訂閱價格（2026-11-18 定案，同謙卦）
 - [ ] 手機實測付費牆與測試購買（run42 起含 RevenueCat key）
-- [ ] 封閉測試 12 人 × 14 天後才能上正式版（使用者找人；開始時設測試群組與邀請連結）
+- [ ] 封閉測試 12 人 × 14 天後才能上正式版（Testers Community 11-20 開始）。2026-12-01 收到回饋 4 點，1.9.0 全部處理；**正式版申請問卷需使用者在 Play Console 自填**，答案見專案檔案 `production-access/questionnaire.md`
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
@@ -124,6 +124,8 @@
   - 節氣與重要日 `engine/day_alerts.dart`（交節換局、歲破、月破、四離＝二分二至前一天、四絕＝四立前一天、日沖生年）；推播 `features/reminders/day_alert_reminder.dart`：前一晚預設 20:00（設定頁可改），排 14 天，id 1200–1213，沒有重要日的晚上不發；此刻頁「重要日」卡顯示今明兩天。
   - Wear OS 手錶羅盤：手機 `features/wear/wear_sync.dart` 算 36 個時辰八宮門與吉凶（`DirectionPlanner.judge`）→ 原生 `android_extra/kotlin/MainActivity.kt`（取代 flutter create 版，頻道 `qm/wear`）→ Data Layer `/qm/slots`。手錶端 `android_extra/wear/`（純 Kotlin View、無 Compose，minSdk 30，applicationId 同手機，versionCode＝1000000＋run），`scripts/patch_wear.sh` 加成 `:wear` 模組。啟動 5 秒後與訂閱狀態改變時同步；設定頁「手錶羅盤」可手動同步。手錶只做羅盤、不含地圖；Apple Watch 等開發者帳號。
   - CI：`check.yml` 新增 `android-native` job（debug 建置手機＋手錶，驗證原生程式）。
+
+- 1.9.0（2026-12-01，封閉測試回饋）：新手導覽 `app/widgets/welcome.dart`（第一次開 App 全螢幕 4 頁，可略過、「試試看」切分頁，設定「新手導覽」重看，鍵 `qm_guide_seen_welcome`）；為 App 評分 `services/rate_app.dart`（設定按鈕開 Play 商店頁；自動邀請用 `in_app_review` requestReview：用滿 5 天＋安裝 7 天，間隔 120 天；只 Android Play 版）；首頁返回鍵：非「此刻」先回此刻，在此刻確認離開（`main_shell.dart` PopScope）；**底部面板一律用 `shared/widgets/qm_sheet.dart` `showQmSheet`（把手＋右上 ✕），不要直接用 showModalBottomSheet**（使用者要求每個畫面、彈窗都有返回／關閉鍵）。商店截圖改為「標題＋說明＋縮小畫面」7 張（`store/screenshot_captions.json`），`store_screenshots.yml` upload=true 直接上傳 14 語（`tools/store/play_images.py`）。
 
 ## 13. 現況（2026-11-17）
 - CI 已打通：run 2 通過並發佈 qimen-content Release `qimen-android-run2`（0.1.0+1，APK／AAB 各約 44 MB，除錯金鑰簽署；上傳金鑰 `ANDROID_KEYSTORE_*` 等 Secrets 尚未設）

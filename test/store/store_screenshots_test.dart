@@ -1,4 +1,5 @@
-// 商店截圖（Play 上架用）：11 語 × 數個畫面，輸出 1080×1920 PNG 到 test/store/goldens/<語言>/。
+// 商店截圖（Play 上架用）：11 語 × 7 張，輸出 1080×1920 PNG 到 test/store/goldens/<語言>/。
+// 每張＝上方標題＋說明（store/screenshot_captions.json）＋下方縮小的 App 畫面（封閉測試回饋 2026-12：功能亮點＋情境＋文字）。
 // 只在 workflow store_screenshots.yml 執行：flutter test test/store --update-goldens --dart-define=STORE_SHOTS=true
 // 平常的 flutter test 會跳過。
 import 'dart:io';
@@ -11,12 +12,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qimen_compass/app/home_page.dart';
+import 'package:qimen_compass/app/now_page.dart';
+import 'package:qimen_compass/compass/compass_page.dart';
+import 'package:qimen_compass/engine/engine.dart' hide Element;
 import 'package:qimen_compass/app/services.dart';
 import 'package:qimen_compass/app/settings/app_settings.dart';
 import 'package:qimen_compass/app/theme/app_theme.dart';
 import 'package:qimen_compass/core/monetization/premium_service.dart';
 import 'package:qimen_compass/features/course/course_page.dart';
-import 'package:qimen_compass/features/divination/divination_page.dart';
+import 'package:qimen_compass/features/almanac/almanac_page.dart';
 import 'package:qimen_compass/features/travel/travel_page.dart';
 import 'package:qimen_compass/features/zeshi/zeshi_page.dart';
 import 'package:qimen_compass/l10n/l10n.dart';
@@ -50,13 +54,92 @@ Future<void> _loadFonts() async {
   }
 }
 
+/// 羅盤示意（測試環境沒有感測器）：固定朝向，標出開門。
+Widget _compassShot() => Builder(builder: (context) {
+      final t = DateTime.now();
+      final chart = const ShiJiaEngine().compute(t,
+          settings: AppSettings.instance.timeSettingsAt(t), method: AppSettings.instance.juMethod);
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.tabCompass)),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: CompassDial(chart: chart, heading: 32, target: Door.kai, live: true),
+          ),
+        ),
+      );
+    });
+
 final _screens = <String, Widget Function()>{
-  '1_chart': () => const HomePage(),
-  '2_travel': () => const TravelPage(),
-  '3_zeshi': () => const ZeShiPage(),
-  '4_divination': () => const DivinationPage(),
-  '5_course': () => const CoursePage(),
+  '1_compass': _compassShot,
+  '2_now': () => const NowPage(),
+  '3_chart': () => const HomePage(),
+  '4_travel': () => const TravelPage(),
+  '5_zeshi': () => const ZeShiPage(),
+  '6_almanac': () => const AlmanacPage(),
+  '7_course': () => const CoursePage(),
 };
+
+/// 截圖外框：上方文字、下方圓角手機畫面（內部以 411×800 邏輯尺寸繪製再縮小）。
+Widget _frame(BuildContext context, String title, String sub, Widget screen) {
+  final t = Theme.of(context).textTheme;
+  final cs = Theme.of(context).colorScheme;
+  return Container(
+    width: double.infinity,
+    height: double.infinity,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color.lerp(cs.surface, cs.primary, 0.30)!, cs.surface],
+      ),
+    ),
+    padding: const EdgeInsets.fromLTRB(28, 44, 28, 0),
+    child: Column(children: [
+      SizedBox(
+        height: 132,
+        child: Column(children: [
+      Text(title,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          style: serif(t.headlineMedium).copyWith(fontSize: 24, fontWeight: FontWeight.w700, color: cs.onSurface, height: 1.25)),
+      const SizedBox(height: 12),
+      Text(sub,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          style: t.titleMedium?.copyWith(fontSize: 15, color: cs.onSurface.withValues(alpha: 0.78), height: 1.4)),
+        ]),
+      ),
+      const SizedBox(height: 8),
+      Expanded(
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+            border: Border.all(color: cs.primary.withValues(alpha: 0.55), width: 3),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 24, offset: const Offset(0, 8))],
+          ),
+          child: ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(25)),
+            child: FittedBox(
+              fit: BoxFit.fitWidth,
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: 411,
+                height: 800,
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(size: const Size(411, 800), padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
+                  child: screen,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ]),
+  );
+}
 
 void main() {
   if (!_enabled) {
@@ -77,8 +160,11 @@ void main() {
     debugDisableShadows = false;
   });
 
+  final captions = jsonDecode(File('store/screenshot_captions.json').readAsStringSync()) as Map<String, dynamic>;
   for (final lang in AppLanguages.all) {
+    var n = 0;
     for (final s in _screens.entries) {
+      final cap = (captions[lang.code] as List)[n++] as List;
       testWidgets('${lang.code} ${s.key}', (tester) async {
         tester.view.physicalSize = const Size(1080, 1920);
         tester.view.devicePixelRatio = 2.625;
@@ -95,7 +181,10 @@ void main() {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: AppServices(services: Services(premium: FreePremium(premium: true)), child: s.value()),
+          home: AppServices(
+            services: Services(premium: FreePremium(premium: true)),
+            child: Builder(builder: (context) => Scaffold(body: _frame(context, cap[0] as String, cap[1] as String, s.value()))),
+          ),
         ));
         // 讓非同步載入（App 內容 JSON 等）完成
         for (var i = 0; i < 15; i++) {

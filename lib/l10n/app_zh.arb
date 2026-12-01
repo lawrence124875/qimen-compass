@@ -2203,5 +2203,20 @@
   "mapGoogleHelpIos": "1. 按「開啟 Google 地圖」，搜尋並點選地點。\n2. 按「分享」→「複製連結」。\n3. 回到這裡按「貼上連結」，或直接貼到搜尋框。",
   "mapSearchHelp": "搜尋框用手機內建查詢（免費）：輸入完整地址最準，店名、地標可能查不到；結果依離你的距離排序。找不到時改用 Google 地圖，或長按地圖直接選點。",
   "mapOpenGoogle": "開啟 Google 地圖",
-  "mapPasteLink": "貼上連結"
+  "mapPasteLink": "貼上連結",
+  "welcome1Title": "羅盤即時找吉門",
+  "welcome1Body": "奇門盤疊在真實方位上，八門跟著手機轉動，一眼看出此刻開門、休門、生門在哪個方向。",
+  "welcome2Title": "此刻：吉時、擇日、問事",
+  "welcome2Body": "「此刻」有現在的吉時吉方與今日吉色；擇時幫你為搬家、簽約、開幕、遠行挑吉日吉時；問事解讀事業、感情、財運。",
+  "welcome3Title": "盤面與本命",
+  "welcome3Body": "「盤面」看時、日、月、年盤，點宮位就有解說；填好生日可看本命報告、大運與今日個人運。",
+  "welcome4Title": "居家風水與課程",
+  "welcome4Body": "「我的」有宅盤九宮、床位書桌朝向、搬家方位，附擺件與化解建議；還有 17 堂奇門課程，從零也學得會。",
+  "welcomeTry": "試試看",
+  "menuWelcome": "新手導覽",
+  "menuRateApp": "為 App 評分",
+  "menuRateAppHint": "你的評價能幫更多人找到奇門羅盤",
+  "exitTitle": "要離開 App 嗎？",
+  "exitYes": "離開",
+  "exitNo": "留下"
 }

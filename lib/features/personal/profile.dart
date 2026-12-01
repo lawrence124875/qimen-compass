@@ -96,6 +96,13 @@ Future<bool?> pickGender(BuildContext context, bool? current) {
               Text(m ? l.genderMale : l.genderFemale),
             ]),
           ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
+        ),
       ],
     ),
   );

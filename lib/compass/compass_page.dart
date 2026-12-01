@@ -852,6 +852,8 @@ class _DialPainter extends CustomPainter {
             style: TextStyle(
                 fontSize: fs,
                 fontWeight: weight,
+                fontFamily: kSans,
+                fontFamilyFallback: kFontFallback,
                 foreground: Paint()
                   ..style = PaintingStyle.stroke
                   ..strokeWidth = fs * 0.22
@@ -862,7 +864,12 @@ class _DialPainter extends CustomPainter {
       halo.paint(canvas, at - Offset(halo.width / 2, halo.height / 2));
     }
     final tp = TextPainter(
-      text: TextSpan(text: s, style: TextStyle(fontSize: fs, color: onMap ? color.withValues(alpha: 1) : color, fontWeight: weight)),
+      text: TextSpan(text: s, style: TextStyle(
+              fontSize: fs,
+              color: onMap ? color.withValues(alpha: 1) : color,
+              fontWeight: weight,
+              fontFamily: kSans,
+              fontFamilyFallback: kFontFallback)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));

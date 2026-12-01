@@ -14,6 +14,7 @@ import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import 'heading_tracker.dart';
 import 'house_geometry.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 「坎1・北」。
 String palaceLabel(BuildContext context, int p) => '${palaceNames[p]}$p・${context.l10n.palaceDirection(p)}';
@@ -342,7 +343,7 @@ class _WallPanel extends StatelessWidget {
     final l = context.l10n;
     final list = await BuildingStore.load();
     if (!context.mounted) return;
-    final chosen = await showModalBottomSheet<BuildingFacing>(
+    final chosen = await showQmSheet<BuildingFacing>(
       context: context,
       showDragHandle: true,
       builder: (ctx) => SafeArea(

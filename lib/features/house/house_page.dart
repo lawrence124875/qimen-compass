@@ -26,6 +26,7 @@ import 'mark_rooms_page.dart';
 import 'plan_corners_page.dart';
 import 'plan_editor_page.dart';
 import '../../shared/widgets/ymd_date_picker.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 疊加的盤（HANDOFF §6）：時盤（現在或指定時間）、年盤、月盤（看格局）、宅命盤。
 enum HouseOverlay { now, pick, day, month, year, house }
@@ -231,7 +232,7 @@ class _HousePageState extends State<HousePage> {
 
   Future<void> _addPlan() async {
     final l = context.l10n;
-    final src = await showModalBottomSheet<int>(
+    final src = await showQmSheet<int>(
       context: context,
       builder: (context) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -312,7 +313,7 @@ class _HousePageState extends State<HousePage> {
     if (!mounted) return;
     if (cur != null && !houses.any((x) => x.id == cur.id)) houses.add(cur);
     final l = context.l10n;
-    final action = await showModalBottomSheet<(String, House?)>(
+    final action = await showQmSheet<(String, House?)>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
@@ -568,7 +569,7 @@ class _HousePageState extends State<HousePage> {
       };
 
   Future<void> _editFacing(House h) async {
-    await showModalBottomSheet<void>(
+    await showQmSheet<void>(
       context: context,
       isScrollControlled: true,
       builder: (context) => StatefulBuilder(builder: (context, setSheet) {

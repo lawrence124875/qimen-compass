@@ -23,6 +23,7 @@ import 'address_search.dart';
 import 'destination_page.dart';
 import 'map_location.dart';
 import 'maps_link.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 地圖八門（HANDOFF §12 P2）：以目前位置為中心畫 8 個 45° 扇區，依此刻時盤各宮的門吉凶上色。
 /// 地圖是真北，扇區直接用真北方位角（不經磁偏角）；點地圖或長按放圖釘看落在哪個門；
@@ -196,7 +197,7 @@ class _MapPageState extends State<MapPage> {
   Future<void> _googleSheet() async {
     final l = context.l10n;
     final q = _search.text.trim();
-    final act = await showModalBottomSheet<int>(
+    final act = await showQmSheet<int>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
