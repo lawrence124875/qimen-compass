@@ -22,3 +22,6 @@ class OtherApp {
 
 const otherAppQiangua = OtherApp(id: 'com.lclab.qiangua', icon: 'assets/other_apps/qiangua.png');
 const otherAppTarot = OtherApp(id: 'com.lclab.tarot', icon: 'assets/other_apps/tarot.png');
+
+/// 智慧聽覺巡航（英文單字 App，套件名非 com.lclab）。圖示待補 assets/other_apps/english.png，沒有時顯示耳機圖示。
+const otherAppEnglish = OtherApp(id: 'tw.bcc.englishapp', icon: 'assets/other_apps/english.png');

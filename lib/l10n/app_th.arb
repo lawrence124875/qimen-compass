@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "คะแนนของคุณช่วยให้คนอื่นเจอแอปนี้ง่ายขึ้น",
   "exitTitle": "ออกจากแอปไหม",
   "exitYes": "ออก",
-  "exitNo": "อยู่ต่อ"
+  "exitNo": "อยู่ต่อ",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "ฟังคำศัพท์ภาษาอังกฤษหลักแบบเบื้องหลัง"
 }

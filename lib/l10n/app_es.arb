@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "Tu valoración ayuda a que más personas encuentren Qimen Compass",
   "exitTitle": "¿Salir de la app?",
   "exitYes": "Salir",
-  "exitNo": "Quedarme"
+  "exitNo": "Quedarme",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "Aprende palabras clave en inglés escuchando en segundo plano"
 }
