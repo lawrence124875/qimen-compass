@@ -1043,5 +1043,20 @@
   "mapGoogleHelpIos": "1. Ketuk «Buka Google Maps», cari dan pilih tempat.\n2. Ketuk Bagikan → Salin link.\n3. Kembali dan ketuk «Tempel tautan», atau tempel di kotak cari.",
   "mapSearchHelp": "Kotak cari memakai pencarian bawaan ponsel (gratis): alamat lengkap paling akurat; nama toko atau landmark mungkin tidak ketemu. Hasil diurutkan dari yang terdekat. Jika tidak ada, pakai Google Maps atau tekan lama peta untuk memilih titik.",
   "mapOpenGoogle": "Buka Google Maps",
-  "mapPasteLink": "Tempel tautan"
+  "mapPasteLink": "Tempel tautan",
+  "welcome1Title": "Temukan gerbang baik dengan kompas",
+  "welcome1Body": "Bagan Qimen ditumpuk di arah nyata. Delapan gerbang ikut berputar dengan ponsel, jadi langsung terlihat di mana gerbang Buka, Istirahat, dan Kehidupan saat ini.",
+  "welcome2Title": "Sekarang: jam baik, pilih tanggal, tanya",
+  "welcome2Body": "Sekarang menampilkan jam dan arah baik serta warna hari ini. Pilih waktu mencari hari dan jam baik untuk pindah rumah, tanda tangan, buka usaha, atau bepergian. Tanya membaca karier, cinta, dan keuangan.",
+  "welcome3Title": "Bagan dan bagan kelahiran",
+  "welcome3Body": "Bagan menampilkan bagan jam, hari, bulan, dan tahun; ketuk istana untuk penjelasan. Isi tanggal lahir untuk laporan kelahiran, siklus sepuluh tahun, dan peruntungan harian pribadi.",
+  "welcome4Title": "Feng shui rumah dan pelajaran",
+  "welcome4Body": "Saya berisi bagan sembilan istana rumah, arah ranjang dan meja, serta arah pindahan, lengkap dengan saran pajangan dan penawar, plus 17 pelajaran Qimen dari nol.",
+  "welcomeTry": "Coba",
+  "menuWelcome": "Tur singkat",
+  "menuRateApp": "Beri nilai aplikasi",
+  "menuRateAppHint": "Penilaian Anda membantu lebih banyak orang menemukan Qimen Compass",
+  "exitTitle": "Keluar dari aplikasi?",
+  "exitYes": "Keluar",
+  "exitNo": "Tetap di sini"
 }

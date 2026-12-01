@@ -9,6 +9,7 @@ import '../../core/monetization/ad_service.dart';
 import '../../core/monetization/usage_quota.dart';
 import '../../l10n/l10n.dart';
 import 'paywall_page.dart';
+import '../widgets/qm_sheet.dart';
 
 /// 免費版閘門（比照謙卦 cast_gate）：
 /// - [ensureCanUse]：有每日次數的功能（出行訣）。每天 1 次＋看獎勵廣告 1 次（廣告失敗也給）；
@@ -37,7 +38,7 @@ Future<UsagePass?> ensureCanUse(BuildContext context, {required UsageQuota quota
   s.analytics.log('qm_hit_free_limit', {'type': type});
   if (!context.mounted) return null;
   if (allowance == UsageAllowance.exhausted) return _paywall(context, type);
-  final choice = await showModalBottomSheet<_Choice>(
+  final choice = await showQmSheet<_Choice>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,

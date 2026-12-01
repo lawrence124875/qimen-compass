@@ -40,6 +40,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PalaceDetail), findsOneWidget);
     expect(find.textContaining('Kāi Mén'), findsOneWidget);
+    // 右上角關閉鍵（使用者要求每個彈窗都能關）
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.byType(PalaceDetail), findsNothing);
     L10n.language = AppLanguages.zhHant;
   });
 

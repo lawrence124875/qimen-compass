@@ -1,7 +1,7 @@
 name: qimen_compass
 description: "奇門羅盤 Qimen Compass（LC Lab）"
 publish_to: 'none'
-version: 1.8.4+1
+version: 1.9.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -40,6 +40,7 @@ dependencies:
   share_plus: ^13.3.1 # 分享盤面卡片、推薦給朋友、紀錄備份匯出
   file_picker: ^13.1.0 # 紀錄從備份還原
   package_info_plus: ^10.2.2 # 意見回饋附上 App 版本
+  in_app_review: ^2.0.10 # 為 App 評分（Play In-App Review API；只有 Android）
   in_app_update: ">=4.2.5 <6.0.0" # Google Play 更新提示（只有 Android）
   firebase_core: ^3.6.0 # 與謙卦共用 Firebase 專案（參數、事件、集合一律 qm_ 開頭）
   firebase_analytics: ^11.3.3

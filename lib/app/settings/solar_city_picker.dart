@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import 'app_settings.dart';
 import 'cities.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 真太陽時目前選擇的顯示文字，例如「台北（121.6°）」「目前位置（121.5°）」。
 String solarLabel(AppLocalizations l, AppSettings s, String lang) {
@@ -16,7 +17,7 @@ String solarLabel(AppLocalizations l, AppSettings s, String lang) {
 }
 
 /// 真太陽時：不使用／目前位置（GPS 概略位置）／搜尋全球城市（中英文、國家）。
-Future<void> showSolarCityPicker(BuildContext context) => showModalBottomSheet<void>(
+Future<void> showSolarCityPicker(BuildContext context) => showQmSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

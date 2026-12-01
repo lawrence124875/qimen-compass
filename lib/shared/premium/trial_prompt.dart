@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../app/services.dart';
 import '../../l10n/l10n.dart';
 import 'paywall_page.dart';
+import '../widgets/qm_sheet.dart';
 
 /// 免費試用提示：安裝後第 N 天（Remote Config `qm_trial_prompt_day1/2`，預設 3、7）各提示一次。
 /// 年訂方案在 Play 已設 7 天免費試用，按鈕直接開訂閱頁。
@@ -46,7 +47,7 @@ class TrialPrompt {
     await p.setStringList(_kShown, [for (final x in all) '$x']);
     s.analytics.log('qm_trial_prompt', {'day': d});
     final l = context.l10n;
-    final go = await showModalBottomSheet<bool>(
+    final go = await showQmSheet<bool>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(

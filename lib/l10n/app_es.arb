@@ -1043,5 +1043,20 @@
   "mapGoogleHelpIos": "1. Toca «Abrir Google Maps», busca y elige el lugar.\n2. Toca Compartir → Copiar enlace.\n3. Vuelve y toca «Pegar enlace», o pégalo en el buscador.",
   "mapSearchHelp": "El buscador usa la búsqueda integrada del teléfono (gratis): las direcciones completas funcionan mejor; nombres de tiendas o lugares pueden no encontrarse. Resultados ordenados por distancia. Si no aparece, usa Google Maps o mantén pulsado el mapa para marcar.",
   "mapOpenGoogle": "Abrir Google Maps",
-  "mapPasteLink": "Pegar enlace"
+  "mapPasteLink": "Pegar enlace",
+  "welcome1Title": "Encuentra puertas propicias con la brújula",
+  "welcome1Body": "El tablero Qimen se superpone a las direcciones reales. Las ocho puertas giran con tu teléfono y ves al instante dónde están ahora las puertas de Apertura, Descanso y Vida.",
+  "welcome2Title": "Ahora: horas propicias, fechas y consultas",
+  "welcome2Body": "Ahora muestra las horas y direcciones propicias y los colores de hoy. Elegir fecha busca días y horas para mudarte, firmar, abrir un negocio o viajar. Consultas interpreta trabajo, amor y dinero.",
+  "welcome3Title": "Tableros y tu carta natal",
+  "welcome3Body": "Tablero muestra los de hora, día, mes y año; toca un palacio para ver la explicación. Con tu fecha de nacimiento verás tu informe natal, ciclos de diez años y tu día personal.",
+  "welcome4Title": "Feng shui en casa y lecciones",
+  "welcome4Body": "Yo incluye el tablero de nueve palacios de tu casa, la orientación de cama y escritorio y las direcciones de mudanza, con objetos y remedios sugeridos, además de 17 lecciones de Qimen desde cero.",
+  "welcomeTry": "Probar",
+  "menuWelcome": "Recorrido rápido",
+  "menuRateApp": "Valorar la app",
+  "menuRateAppHint": "Tu valoración ayuda a que más personas encuentren Qimen Compass",
+  "exitTitle": "¿Salir de la app?",
+  "exitYes": "Salir",
+  "exitNo": "Quedarme"
 }

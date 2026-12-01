@@ -11,6 +11,7 @@ import '../../l10n/l10n.dart';
 import '../../compass/geo_math.dart';
 import 'map_location.dart' show distanceText;
 import 'map_page.dart' show mapsEnabled;
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 一筆地址查詢結果。
 class Place {
@@ -154,7 +155,7 @@ Future<Place?> findPlace(BuildContext context, String query, {(double, double)? 
 
 Future<Place?> _choose(BuildContext context, List<Place> r, (double, double)? near) {
   final l = context.l10n;
-  return showModalBottomSheet<Place>(
+  return showQmSheet<Place>(
     context: context,
     showDragHandle: true,
     builder: (ctx) => SafeArea(

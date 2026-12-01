@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:home_widget/home_widget.dart';
 
 import '../features/travel/travel_page.dart';
@@ -9,12 +10,14 @@ import '../features/widget/home_widget_sync.dart';
 import '../l10n/l10n.dart';
 import '../shared/premium/ad_banner.dart';
 import '../shared/premium/paywall_page.dart';
+import '../services/rate_app.dart';
 import '../shared/premium/trial_prompt.dart';
 import 'compass_tab.dart';
 import 'home_page.dart';
 import 'now_page.dart';
 import 'pages/me_page.dart';
 import 'services.dart';
+import 'widgets/welcome.dart';
 
 /// 底部 4 分頁：此刻／羅盤（羅盤⇄地圖）／盤面／我的（HANDOFF §12 UI 改版）。
 /// 擇時、問事是此刻頁的大按鈕。此刻、盤面、我的切走後保留狀態；羅盤只在選到時建立（離開就停感測器）。
@@ -52,7 +55,9 @@ class _MainShellState extends State<MainShell> {
     super.initState();
     MainShell.tabRequest.addListener(_onRequest);
     // 桌面小工具：每次開 App、訂閱狀態改變時重算 7 天；點小工具開對應頁面
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await WelcomeTour.maybeShow(context); // 新手導覽（第一次開 App）
       if (!mounted) return;
       final s = AppServices.of(context);
       if (s.featureEnabled('widget')) {
@@ -63,6 +68,7 @@ class _MainShellState extends State<MainShell> {
         _widgetSub = HomeWidget.widgetClicked.listen(_onWidgetUri, onError: (_) {});
       }
       TrialPrompt.maybeShow(context);
+      RateApp.onLaunch();
     });
   }
 
@@ -115,13 +121,38 @@ class _MainShellState extends State<MainShell> {
         MainTab.me => const MePage(),
       };
 
+  /// Android 返回鍵（封閉測試回饋）：不在「此刻」先回「此刻」；在「此刻」問是否離開。
+  Future<void> _onBack() async {
+    if (_tab != MainTab.now) {
+      _select(MainTab.now);
+      return;
+    }
+    final l = context.l10n;
+    final exit = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.exitTitle),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.exitNo)),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(l.exitYes)),
+        ],
+      ),
+    );
+    if (exit == true) SystemNavigator.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final tabs = _tabs(context);
     if (!tabs.contains(_tab)) _tab = MainTab.now;
     _built.add(_tab);
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      child: Scaffold(
       body: IndexedStack(
         index: tabs.indexOf(_tab),
         children: [
@@ -146,6 +177,7 @@ class _MainShellState extends State<MainShell> {
           ],
         ),
       ]),
+    ),
     );
   }
 }

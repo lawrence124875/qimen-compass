@@ -11,6 +11,7 @@ import 'house_geometry.dart';
 import 'house_model.dart';
 import 'house_widgets.dart';
 import 'plan_corners_page.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 平面圖畫布：照片經四角透視校正後鋪滿，或手繪格線；上面疊九宮扇區與房間。
 class PlanCanvas extends StatelessWidget {
@@ -174,7 +175,7 @@ class _PlanEditorPageState extends State<PlanEditorPage> {
   Future<void> _editRoom(PlanRoom r) async {
     setState(() => _sel = r);
     final l = context.l10n;
-    final act = await showModalBottomSheet<String>(
+    final act = await showQmSheet<String>(
       context: context,
       builder: (context) => SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, children: [

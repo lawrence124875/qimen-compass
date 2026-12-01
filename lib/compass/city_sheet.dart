@@ -6,6 +6,7 @@ import '../app/settings/app_settings.dart';
 import '../app/settings/cities.dart';
 import '../features/map/address_search.dart';
 import '../l10n/l10n.dart';
+import '../shared/widgets/qm_sheet.dart';
 
 /// 手機地區代碼 → 城市表的國家名（[City.country]）。
 const _region = {
@@ -35,7 +36,7 @@ List<City> nearbyCities({int max = 8}) {
 }
 
 /// 選城市（附近城市一點即可，或輸入名稱搜尋），回傳座標；取消或查不到回傳 null。
-Future<Place?> pickCity(BuildContext context) => showModalBottomSheet<Place>(
+Future<Place?> pickCity(BuildContext context) => showQmSheet<Place>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

@@ -18,6 +18,7 @@ import '../records/record_actions.dart';
 import '../travel/travel_text.dart';
 import 'zeshi_text.dart';
 import '../../shared/widgets/ymd_date_picker.dart';
+import '../../shared/widgets/qm_sheet.dart';
 
 /// 擇時擇日（HANDOFF §7）：掃描未來 N 天（最長 1 年）的時盤，依情境打分，列出前 N 名，可加入行事曆。
 /// 範圍、筆數、同一天上限、時段可調；長範圍分段計算並顯示進度。
@@ -289,7 +290,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
   }
 
   void _showChart(ZeShiSlot s) {
-    showModalBottomSheet<void>(
+    showQmSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
