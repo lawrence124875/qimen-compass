@@ -20,7 +20,7 @@ import 'package:qimen_compass/app/settings/app_settings.dart';
 import 'package:qimen_compass/app/theme/app_theme.dart';
 import 'package:qimen_compass/core/monetization/premium_service.dart';
 import 'package:qimen_compass/features/course/course_page.dart';
-import 'package:qimen_compass/features/divination/divination_page.dart';
+import 'package:qimen_compass/features/almanac/almanac_page.dart';
 import 'package:qimen_compass/features/travel/travel_page.dart';
 import 'package:qimen_compass/features/zeshi/zeshi_page.dart';
 import 'package:qimen_compass/l10n/l10n.dart';
@@ -61,9 +61,10 @@ Widget _compassShot() => Builder(builder: (context) {
           settings: AppSettings.instance.timeSettingsAt(t), method: AppSettings.instance.juMethod);
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.tabCompass)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
+          child: Align(
+            alignment: Alignment.topCenter,
             child: CompassDial(chart: chart, heading: 32, target: Door.kai, live: true),
           ),
         ),
@@ -76,7 +77,7 @@ final _screens = <String, Widget Function()>{
   '3_chart': () => const HomePage(),
   '4_travel': () => const TravelPage(),
   '5_zeshi': () => const ZeShiPage(),
-  '6_divination': () => const DivinationPage(),
+  '6_almanac': () => const AlmanacPage(),
   '7_course': () => const CoursePage(),
 };
 
@@ -96,16 +97,21 @@ Widget _frame(BuildContext context, String title, String sub, Widget screen) {
     ),
     padding: const EdgeInsets.fromLTRB(28, 44, 28, 0),
     child: Column(children: [
+      SizedBox(
+        height: 132,
+        child: Column(children: [
       Text(title,
           textAlign: TextAlign.center,
           maxLines: 2,
-          style: serif(t.headlineMedium).copyWith(fontSize: 25, fontWeight: FontWeight.w700, color: cs.onSurface, height: 1.25)),
+          style: serif(t.headlineMedium).copyWith(fontSize: 24, fontWeight: FontWeight.w700, color: cs.onSurface, height: 1.25)),
       const SizedBox(height: 12),
       Text(sub,
           textAlign: TextAlign.center,
           maxLines: 2,
           style: t.titleMedium?.copyWith(fontSize: 15, color: cs.onSurface.withValues(alpha: 0.78), height: 1.4)),
-      const SizedBox(height: 28),
+        ]),
+      ),
+      const SizedBox(height: 8),
       Expanded(
         child: Container(
           width: double.infinity,
