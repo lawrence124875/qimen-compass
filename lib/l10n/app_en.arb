@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "Your rating helps more people find Qimen Compass",
   "exitTitle": "Exit the app?",
   "exitYes": "Exit",
-  "exitNo": "Stay"
+  "exitNo": "Stay",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "Learn core English words by listening in the background"
 }

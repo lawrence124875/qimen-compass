@@ -200,6 +200,7 @@ class SettingsPage extends StatelessWidget {
               header(l.otherAppsTitle),
               _OtherAppTile(app: otherAppQiangua, name: l.otherAppQianguaName, desc: l.otherAppQianguaDesc),
               _OtherAppTile(app: otherAppTarot, name: l.otherAppTarotName, desc: l.otherAppTarotDesc),
+              _OtherAppTile(app: otherAppEnglish, name: l.otherAppEnglishName, desc: l.otherAppEnglishDesc, fallback: Icons.headphones),
           ],
         ),
       ),
@@ -289,9 +290,10 @@ void _backupSheet(BuildContext context) {
 }
 
 class _OtherAppTile extends StatelessWidget {
-  const _OtherAppTile({required this.app, required this.name, required this.desc});
+  const _OtherAppTile({required this.app, required this.name, required this.desc, this.fallback = Icons.apps});
 
   final OtherApp app;
+  final IconData fallback;
   final String name;
   final String desc;
 
@@ -300,7 +302,8 @@ class _OtherAppTile extends StatelessWidget {
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: Image.asset(app.icon,
-              width: 44, height: 44, errorBuilder: (_, __, ___) => const SizedBox(width: 44, height: 44, child: Icon(Icons.apps))),
+              width: 44, height: 44, errorBuilder: (context, _, __) => Container(
+                    width: 44, height: 44, color: context.qm.primary.withValues(alpha: 0.18), child: Icon(fallback, color: context.qm.primary))),
         ),
         title: Text(name),
         subtitle: Text(desc),

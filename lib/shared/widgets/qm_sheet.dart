@@ -11,8 +11,10 @@ Future<T?> showQmSheet<T>({
     showModalBottomSheet<T>(
       context: context,
       isScrollControlled: isScrollControlled,
+      useSafeArea: true, // 全高面板不蓋到狀態列
       builder: (ctx) => Column(mainAxisSize: MainAxisSize.min, children: [
         SizedBox(
+          width: double.infinity, // Stack 要撐滿寬度，✕ 才會在右上角（1.9.0 疊在把手上）
           height: 48,
           child: Stack(alignment: Alignment.center, children: [
             Container(

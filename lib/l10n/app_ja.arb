@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "評価が奇門コンパスを広める力になります",
   "exitTitle": "アプリを終了しますか？",
   "exitYes": "終了",
-  "exitNo": "戻る"
+  "exitNo": "戻る",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "英語の基本単語をバックグラウンドで聞いて覚える"
 }
