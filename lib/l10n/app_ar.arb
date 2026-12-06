@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "تقييمك يساعد المزيد من الناس على العثور على البوصلة",
   "exitTitle": "هل تريد الخروج من التطبيق؟",
   "exitYes": "خروج",
-  "exitNo": "البقاء"
+  "exitNo": "البقاء",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "تعلّم كلمات الإنجليزية الأساسية بالاستماع في الخلفية"
 }

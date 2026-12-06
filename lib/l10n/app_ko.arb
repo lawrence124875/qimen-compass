@@ -1058,5 +1058,7 @@
   "menuRateAppHint": "평가가 더 많은 사람이 기문 나침반을 찾도록 돕습니다",
   "exitTitle": "앱을 종료할까요?",
   "exitYes": "종료",
-  "exitNo": "계속 사용"
+  "exitNo": "계속 사용",
+  "otherAppEnglishName": "English Words Audio Cruise",
+  "otherAppEnglishDesc": "백그라운드로 들으며 핵심 영어 단어 익히기"
 }

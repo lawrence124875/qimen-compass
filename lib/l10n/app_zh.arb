@@ -2218,5 +2218,7 @@
   "menuRateAppHint": "你的評價能幫更多人找到奇門羅盤",
   "exitTitle": "要離開 App 嗎？",
   "exitYes": "離開",
-  "exitNo": "留下"
+  "exitNo": "留下",
+  "otherAppEnglishName": "智慧聽覺巡航",
+  "otherAppEnglishDesc": "背景朗讀英文核心單字，通勤、走路時雙語一起聽"
 }
