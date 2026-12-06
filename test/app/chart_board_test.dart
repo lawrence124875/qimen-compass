@@ -41,6 +41,8 @@ void main() {
     expect(find.byType(PalaceDetail), findsOneWidget);
     expect(find.textContaining('Kāi Mén'), findsOneWidget);
     // 右上角關閉鍵（使用者要求每個彈窗都能關）
+    // 只有一條拖曳把手（主題的把手要關掉）
+    expect(tester.widget<BottomSheet>(find.byType(BottomSheet)).showDragHandle, isNot(true));
     // ✕ 在右上角，不是疊在中間的把手上
     expect(tester.getCenter(find.byIcon(Icons.close)).dx, greaterThan(tester.view.physicalSize.width / tester.view.devicePixelRatio * 0.75));
     await tester.tap(find.byIcon(Icons.close));

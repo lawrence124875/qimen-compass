@@ -12,6 +12,7 @@ Future<T?> showQmSheet<T>({
       context: context,
       isScrollControlled: isScrollControlled,
       useSafeArea: true, // 全高面板不蓋到狀態列
+      showDragHandle: false, // 主題預設會畫一條，這裡自己畫（把手＋✕），避免出現兩條（1.9.1）
       builder: (ctx) => Column(mainAxisSize: MainAxisSize.min, children: [
         SizedBox(
           width: double.infinity, // Stack 要撐滿寬度，✕ 才會在右上角（1.9.0 疊在把手上）
