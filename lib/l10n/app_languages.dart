@@ -48,7 +48,7 @@ class AppLanguages {
   static const fr = AppLanguage(code: 'fr', locale: Locale('fr'), contentFolder: 'fr', ready: false);
   static const it = AppLanguage(code: 'it', locale: Locale('it'), contentFolder: 'it', ready: false);
   static const de = AppLanguage(code: 'de', locale: Locale('de'), contentFolder: 'de', ready: false);
-  static const tr = AppLanguage(code: 'tr', locale: Locale('tr'), contentFolder: 'tr', ready: false);
+  static const tr = AppLanguage(code: 'tr', locale: Locale('tr'), contentFolder: 'tr', ready: true);
   static const pl = AppLanguage(code: 'pl', locale: Locale('pl'), contentFolder: 'pl', ready: false);
 
   static const all = [zhHant, en, zhHans, ja, ko, vi, es, pt, id, th, ar, fr, it, de, tr, pl];

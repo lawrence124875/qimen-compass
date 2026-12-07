@@ -113,7 +113,7 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- **進行中：新增法、義、德、土、波五語（2026-12-07，完成後刪本段）**。基礎已就緒：術語表 16 語、`app_languages.dart` 五語 `ready: false`、l10n.py／測試／patch_ios／桌面名稱。各語待辦（做完一語就 `ready: true`）：
+- **進行中：新增法、義、德、土、波五語（2026-12-07，完成後刪本段）**。基礎已就緒：術語表 16 語、`app_languages.dart` 五語 `ready: false`、l10n.py／測試／patch_ios／桌面名稱。土耳其文已完成（本串）；法＋義、德＋波由另兩串翻譯。商店文案 `tools/store/aso_listing_eu.py`、版本資訊、截圖文字五語已備好；`play_images.py` 現在也會更新各語商店文字。各語待辦（做完一語就 `ready: true`）：
   - ARB `lib/l10n/app_<fr|it|de|tr|pl>.arb`（`@@locale`、鍵順序同範本；`appTitle` 同 `branding/android/res/values-<語>/app_name.xml`；ui 鍵用術語表譯法）→ `l10n.py check --strict`
   - qimen-content `app/course/<語>.json`（`lang` 欄＝代碼）、`app/meaning/<語>.json`、`app/divination/text/<語>.json`
   - `store/listing.json`（`tools/store/aso_listing.py`，Play 代碼 fr-FR、it-IT、de-DE、tr-TR、pl-PL）、`store/release_notes.txt`、`store/screenshot_captions.json`

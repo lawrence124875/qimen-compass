@@ -563,6 +563,8 @@ def to_pt(s):
     return s
 L["pt-PT"] = {k: (to_pt(v) if k != "play" else "pt-PT") for k, v in L["pt-BR"].items()}
 
+exec((pathlib.Path(__file__).resolve().parent / "aso_listing_eu.py").read_text(encoding="utf-8"))
+
 LIM = dict(title=30, short=80, full=4000)
 bad = []
 for k, v in L.items():
@@ -571,7 +573,7 @@ for k, v in L.items():
     for w in ("占卜", "算命", "divination", "fortune-telling", "best ", "#1"):
         if w in v["title"] + v["short"] + v["full"]: bad.append(f"{k} 含 {w}")
 if bad: raise SystemExit("\n".join(bad))
-out = {"_note": "Play 商店資訊（14 語，ASO 版 2026-11-19，1.3.0＋擇時 18 情境、多國地址、本命報告與大運、本命串接，由 tools/store/aso_listing.py 產生）。title ≤30、short ≤80、full ≤4000。play = Play Console 語言代碼。"}
+out = {"_note": "Play 商店資訊（19 語（含 2026-12-07 法義德土波），ASO 版 2026-11-19，1.3.0＋擇時 18 情境、多國地址、本命報告與大運、本命串接，由 tools/store/aso_listing.py 產生）。title ≤30、short ≤80、full ≤4000。play = Play Console 語言代碼。"}
 out.update(L)
 p = pathlib.Path(__file__).resolve().parents[2] / "store/listing.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
