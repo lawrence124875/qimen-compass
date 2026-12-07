@@ -113,6 +113,11 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
+- **進行中：新增法、義、德、土、波五語（2026-12-07，完成後刪本段）**。基礎已就緒：術語表 16 語、`app_languages.dart` 五語 `ready: false`、l10n.py／測試／patch_ios／桌面名稱。各語待辦（做完一語就 `ready: true`）：
+  - ARB `lib/l10n/app_<fr|it|de|tr|pl>.arb`（`@@locale`、鍵順序同範本；`appTitle` 同 `branding/android/res/values-<語>/app_name.xml`；ui 鍵用術語表譯法）→ `l10n.py check --strict`
+  - qimen-content `app/course/<語>.json`（`lang` 欄＝代碼）、`app/meaning/<語>.json`、`app/divination/text/<語>.json`
+  - `store/listing.json`（`tools/store/aso_listing.py`，Play 代碼 fr-FR、it-IT、de-DE、tr-TR、pl-PL）、`store/release_notes.txt`、`store/screenshot_captions.json`
+  - 全部完成後：出版、play_upload、store_screenshots upload、送審
 - 延伸功能 P1–P8 全部完成，版本 1.0.0（2026-11-19）。之後有使用者可見改動時更新 `store/release_notes.txt`。
 - 出版格式（2026-11-19 使用者要求）：每個 Android Release 同時有 `_free.apk`（同上架版，有鎖）、`_personal.apk`（FORCE_PREMIUM 私人解鎖版，**套件 `com.lclab.qimen.personal`、桌面名稱加「私」，可與免費版同時安裝、資料各自獨立**，`scripts/make_personal.sh` 在 AAB 之後才改套件名）、`_play.aab`（上傳 Play，免費版待訂閱）、`_wear.apk`／`_wear_personal.apk`（手錶羅盤，各配對應手機版）、`_wear_play.aab`（Play「Wear OS」版本類型）；14 語版本資訊放在 AAB 上方。iOS 私人版 `build_ios.yml`（force_premium=true）bundle id 維持 `com.lclab.qimen`（2026-11-20 使用者決定：覆蓋安裝保留資料、iOS 地圖金鑰只限此 bundle）。Android 地圖金鑰已加 `com.lclab.qimen.personal`＋上傳金鑰 SHA-1（2026-11-20）；google-services.json 由腳本複製一筆 client（統計併入同一 Firebase App）。
 - UI／UX 改版完成（2026-11-19，1.1.0）：四分頁 此刻（`app/now_page.dart`：吉方＋下個吉時倒數＋黃曆＋擇時／問事大按鈕＋收合時盤）／羅盤（`app/compass_tab.dart`，標題列切換羅盤⇄地圖；`CompassPage.pendingTarget` 由此刻頁帶入要找的門）／盤面（時月年盤＋本命盤、合盤按鈕）／我的。共用元件 `shared/widgets/result_card.dart`：`Tone`（吉✓平–凶✕ 圖示＋顏色）、`ToneBadge`、`ResultCard`（等級徽章＋白話結論）、`DetailsFold`（摺疊詳解）、`LockedPreview`（免費版模糊預覽）、`BlurredText`、`EmptyState`。擇時改由此刻頁或課程進入（`peekPremium` 後 push）。

@@ -19,10 +19,11 @@ GLOSSARY = ROOT / 'tools/l10n/glossary.json'
 L10N = ROOT / 'lib/l10n'
 TEMPLATE = L10N / 'app_zh.arb'
 DART = L10N / 'terms_data.dart'
-GLOSS_LANGS = ['en', 'ja', 'ko', 'vi', 'id', 'es', 'pt-BR', 'th', 'ar']
+GLOSS_LANGS = ['en', 'ja', 'ko', 'vi', 'id', 'es', 'pt-BR', 'th', 'ar', 'fr', 'it', 'de', 'tr', 'pl']
 # 語言代碼 → ARB 檔（Flutter 以 locale 命名）
 ARB = {'zh-Hant': 'app_zh.arb', 'zh-Hans': 'app_zh_Hans.arb', 'en': 'app_en.arb', 'ja': 'app_ja.arb', 'ko': 'app_ko.arb',
-       'vi': 'app_vi.arb', 'id': 'app_id.arb', 'es': 'app_es.arb', 'pt-BR': 'app_pt.arb', 'th': 'app_th.arb', 'ar': 'app_ar.arb'}
+       'vi': 'app_vi.arb', 'id': 'app_id.arb', 'es': 'app_es.arb', 'pt-BR': 'app_pt.arb', 'th': 'app_th.arb', 'ar': 'app_ar.arb',
+       'fr': 'app_fr.arb', 'it': 'app_it.arb', 'de': 'app_de.arb', 'tr': 'app_tr.arb', 'pl': 'app_pl.arb'}
 # OpenCC 之後再換成大陸慣用說法
 HANS_FIX = {'推播': '推送', '・': '·', '目前时盘': '当前时盘', '目前朝向': '当前朝向'}
 SECTIONS = ['doors', 'stars', 'gods', 'palaces', 'marks', 'dun', 'yuan', 'solarTerms']

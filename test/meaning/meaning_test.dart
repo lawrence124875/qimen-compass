@@ -33,7 +33,7 @@ void main() {
       for (final r in DoorPalaceRelation.values) 'gm:${r.zh}',
       'use:吉', 'use:平', 'use:凶',
     ];
-    for (final lang in AppLanguages.all) {
+    for (final lang in AppLanguages.enabled) {
       final f = File('${dir.path}/${lang.contentFolder}.json');
       expect(f.existsSync(), isTrue, reason: '缺 ${f.path}');
       final m = (jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)['meaning'] as Map<String, dynamic>;
