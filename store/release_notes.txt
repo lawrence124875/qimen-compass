@@ -1,5 +1,5 @@
 <zh-TW>
-奇門羅盤 1.9.2：
+奇門羅盤 1.9.3：
 • 新手導覽：第一次開啟介紹羅盤、此刻、盤面、我的，可略過，設定裡可重看
 • 設定新增「為 App 評分」
 • 首頁按返回鍵會先確認再離開
@@ -14,7 +14,7 @@
 • 北方基準改為真北／磁北／建築座向三選項，附說明；建築座向也能輸出磁北
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.9.2：
+奇门罗盘 1.9.3：
 • 新手导览：第一次打开介绍罗盘、此刻、盘面、我的，可跳过，设置里可重看
 • 设置新增“为 App 评分”
 • 首页按返回键会先确认再离开
@@ -29,7 +29,7 @@
 • 北方基准改为真北／磁北／建筑座向三选项，附说明；建筑座向也能输出磁北
 </zh-CN>
 <en-US>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Quick tour on first launch (skippable, replay it in Settings)
 • Rate this app in Settings
 • Back on the home screen now asks before exiting
@@ -38,7 +38,7 @@ Qimen Compass 1.9.2:
 • Better map search: results sorted by distance, and you can share or paste a Google Maps link to pin a place (with a how-to)
 </en-US>
 <ja-JP>
-奇門コンパス 1.9.2：
+奇門コンパス 1.9.3：
 • 初回起動時のはじめてガイド（スキップ可、設定から再表示）
 • 設定に「アプリを評価」を追加
 • ホームで戻るボタンを押すと終了確認
@@ -52,7 +52,7 @@ Qimen Compass 1.9.2:
 • 羅盤に「建物の向き」を追加：鉄筋や分電盤で磁針が狂うとき、衛星地図で外壁に沿って一度線を引けば、あとは壁に当てて「壁に合わせる」で正確に方位がわかります
 </ja-JP>
 <ko-KR>
-기문 나침반 1.9.2:
+기문 나침반 1.9.3:
 • 처음 실행 시 사용 안내(건너뛰기 가능, 설정에서 다시 보기)
 • 설정에 '앱 평가하기' 추가
 • 홈에서 뒤로 가기를 누르면 종료 확인
@@ -66,7 +66,7 @@ Qimen Compass 1.9.2:
 • 북쪽 기준을 진북/자북/건물 방향 중에서 선택(설명 포함)
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.9.2:
+La bàn Kỳ Môn 1.9.3:
 • Hướng dẫn nhanh khi mở lần đầu (có thể bỏ qua, xem lại trong Cài đặt)
 • Thêm Đánh giá ứng dụng trong Cài đặt
 • Nhấn Quay lại ở màn hình chính sẽ hỏi trước khi thoát
@@ -76,7 +76,7 @@ La bàn Kỳ Môn 1.9.2:
 • Bản đồ la bàn chọn được bàn giờ, ngày, tháng, năm
 </vi>
 <es-ES>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
 • Atrás en la pantalla principal pide confirmar antes de salir
@@ -85,7 +85,7 @@ Qimen Compass 1.9.2:
 • Búsqueda de mapa mejorada: resultados por distancia y puedes compartir o pegar un enlace de Google Maps (con guía)
 </es-ES>
 <es-US>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
 • Atrás en la pantalla principal pide confirmar antes de salir
@@ -94,7 +94,7 @@ Qimen Compass 1.9.2:
 • Búsqueda de mapa mejorada: resultados por distancia y puedes compartir o pegar un enlace de Google Maps (con guía)
 </es-US>
 <pt-BR>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
 • Voltar na tela inicial pede confirmação antes de sair
@@ -103,7 +103,7 @@ Qimen Compass 1.9.2:
 • Busca no mapa melhorada: resultados por distância e dá para compartilhar ou colar um link do Google Maps (com guia)
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
 • Voltar na tela inicial pede confirmação antes de sair
@@ -112,7 +112,7 @@ Qimen Compass 1.9.2:
 • Busca no mapa melhorada: resultados por distância e dá para compartilhar ou colar um link do Google Maps (com guia)
 </pt-PT>
 <id>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • Tur singkat saat pertama dibuka (bisa dilewati, ulangi di Pengaturan)
 • Beri nilai aplikasi di Pengaturan
 • Tombol Kembali di layar utama meminta konfirmasi sebelum keluar
@@ -121,7 +121,7 @@ Qimen Compass 1.9.2:
 • Pencarian peta lebih baik: hasil diurutkan menurut jarak, bisa bagikan atau tempel tautan Google Maps (dengan panduan)
 </id>
 <th>
-Qimen Compass 1.9.2:
+Qimen Compass 1.9.3:
 • แนะนำการใช้งานเมื่อเปิดครั้งแรก (ข้ามได้ ดูซ้ำในการตั้งค่า)
 • เพิ่ม “ให้คะแนนแอป” ในการตั้งค่า
 • กดย้อนกลับที่หน้าหลักจะถามก่อนออก
@@ -131,7 +131,7 @@ Qimen Compass 1.9.2:
 • หน้าปัดเข็มทิศและผังบ้านตรึงไว้ด้านบน ส่วนตั้งค่าเลื่อนแยก; ปุ่ม "ทำเครื่องหมายทิศนี้" อยู่ใต้ผังทันที
 </th>
 <ar>
-بوصلة تشيمن 1.9.2:
+بوصلة تشيمن 1.9.3:
 • جولة سريعة عند أول تشغيل (يمكن تخطيها وإعادتها من الإعدادات)
 • قيّم التطبيق من الإعدادات
 • زر الرجوع في الشاشة الرئيسية يطلب التأكيد قبل الخروج
