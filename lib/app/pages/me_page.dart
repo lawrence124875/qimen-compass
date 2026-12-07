@@ -13,6 +13,7 @@ import '../../l10n/l10n.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../services.dart';
 import '../theme/app_theme.dart';
+import '../widgets/other_apps.dart';
 import 'settings_page.dart';
 
 /// 「我的」分頁：生日、宅盤、朝向、搬家、紀錄、課程、設定。本命盤、合盤在「盤面」分頁。
@@ -70,6 +71,7 @@ class MePage extends StatelessWidget {
             tile(Icons.widgets_outlined, l.widgetSettingsTitle, l.widgetSettingsSub,
                 () => open(context, (_) => const WidgetSettingsPage())),
           tile(Icons.settings_outlined, l.settingsTitle, l.meSettingsSub, () => open(context, (_) => const SettingsPage())),
+          const OtherAppsSection(),
         ]),
       ),
     );
