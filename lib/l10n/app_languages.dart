@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-/// App 支援的語言（11 語，清單與架構比照謙卦 iching-cards）。
+/// App 支援的語言（16 語，清單與架構比照謙卦 iching-cards）。
 ///
 /// - 介面文字放在 lib/l10n/app_<語言>.arb；判讀文句庫放在私人 repo qimen-content/<contentFolder>/。
 /// - 只有 [ready] 為 true 的語言會出現在 [enabled]。
@@ -45,7 +45,13 @@ class AppLanguages {
   /// 阿拉伯文：由右至左（MaterialApp 依 locale 自動 RTL）。
   static const ar = AppLanguage(code: 'ar', locale: Locale('ar'), contentFolder: 'ar', ready: true);
 
-  static const all = [zhHant, en, zhHans, ja, ko, vi, es, pt, id, th, ar];
+  static const fr = AppLanguage(code: 'fr', locale: Locale('fr'), contentFolder: 'fr', ready: false);
+  static const it = AppLanguage(code: 'it', locale: Locale('it'), contentFolder: 'it', ready: false);
+  static const de = AppLanguage(code: 'de', locale: Locale('de'), contentFolder: 'de', ready: false);
+  static const tr = AppLanguage(code: 'tr', locale: Locale('tr'), contentFolder: 'tr', ready: false);
+  static const pl = AppLanguage(code: 'pl', locale: Locale('pl'), contentFolder: 'pl', ready: false);
+
+  static const all = [zhHant, en, zhHans, ja, ko, vi, es, pt, id, th, ar, fr, it, de, tr, pl];
 
   /// 測試用：建置時加 --dart-define=FORCE_LANG=en，不論手機語言一律用該語言介面。
   static const _forced = String.fromEnvironment('FORCE_LANG');

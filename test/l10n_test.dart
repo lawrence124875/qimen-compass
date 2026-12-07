@@ -7,9 +7,9 @@ import 'package:qimen_compass/engine/engine.dart';
 import 'package:qimen_compass/l10n/l10n.dart';
 
 void main() {
-  test('11 語清單；全部開放', () {
-    expect(AppLanguages.all.length, 11);
-    expect(AppLanguages.enabled.length, 11);
+  test('16 語清單', () {
+    expect(AppLanguages.all.length, 16);
+    expect(AppLanguages.enabled.length, AppLanguages.all.where((l) => l.ready).length);
   });
 
   test('語言解析', () {
@@ -48,7 +48,8 @@ void main() {
     Set<String> params(String v) => RegExp(r'(?<![A-Za-z0-9_=])\{(\w+)\s*[,}]').allMatches(v).map((m) => m[1]!).toSet();
     const arbOf = {
       'zh-Hant': 'app_zh.arb', 'zh-Hans': 'app_zh_Hans.arb', 'en': 'app_en.arb', 'ja': 'app_ja.arb', 'ko': 'app_ko.arb', //
-      'vi': 'app_vi.arb', 'id': 'app_id.arb', 'es': 'app_es.arb', 'pt-BR': 'app_pt.arb', 'th': 'app_th.arb', 'ar': 'app_ar.arb',
+      'vi': 'app_vi.arb', 'id': 'app_id.arb', 'es': 'app_es.arb', 'pt-BR': 'app_pt.arb', 'th': 'app_th.arb', 'ar': 'app_ar.arb', //
+      'fr': 'app_fr.arb', 'it': 'app_it.arb', 'de': 'app_de.arb', 'tr': 'app_tr.arb', 'pl': 'app_pl.arb',
     };
     expect(arbOf.keys.toSet(), AppLanguages.all.map((l) => l.code).toSet());
     final tpl = read('lib/l10n/app_zh.arb');

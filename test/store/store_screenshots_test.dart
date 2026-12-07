@@ -161,7 +161,7 @@ void main() {
   });
 
   final captions = jsonDecode(File('store/screenshot_captions.json').readAsStringSync()) as Map<String, dynamic>;
-  for (final lang in AppLanguages.all) {
+  for (final lang in AppLanguages.enabled) {
     var n = 0;
     for (final s in _screens.entries) {
       final cap = (captions[lang.code] as List)[n++] as List;
@@ -199,7 +199,7 @@ void main() {
   // 主題圖片 1024×500（每語一張）：圖示＋名稱＋簡短說明，文字取自 store/listing.json
   final listing = jsonDecode(File('store/listing.json').readAsStringSync()) as Map<String, dynamic>;
   final iconBytes = File('branding/play_icon_512.png').readAsBytesSync();
-  for (final lang in AppLanguages.all) {
+  for (final lang in AppLanguages.enabled) {
     testWidgets('${lang.code} feature', (tester) async {
       tester.view.physicalSize = const Size(1024, 500);
       tester.view.devicePixelRatio = 1;
