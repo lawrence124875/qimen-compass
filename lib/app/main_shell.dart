@@ -44,6 +44,9 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   late MainTab _tab = widget.initial;
   final _built = <MainTab>{};
+  /// 每個分頁各用一個捲動控制器：IndexedStack 裡的清單若共用路由的 PrimaryScrollController，
+  /// 實機上會互相干擾（「我的」滑到底後拉不回來，2026-12-07）。
+  final _scroll = <MainTab, ScrollController>{};
 
   void _onRequest() {
     final t = MainShell.tabRequest.value;
@@ -95,6 +98,9 @@ class _MainShellState extends State<MainShell> {
   void dispose() {
     MainShell.tabRequest.removeListener(_onRequest);
     _premium?.removeListener(_syncWidget);
+    for (final c in _scroll.values) {
+      c.dispose();
+    }
     _widgetSub?.cancel();
     super.dispose();
   }
@@ -158,7 +164,9 @@ class _MainShellState extends State<MainShell> {
         children: [
           for (final t in tabs)
             // 羅盤離開就拆掉（停止磁力計、陀螺儀）；其他分頁建立後保留
-            if (t == _tab || (t != MainTab.compass && _built.contains(t))) _page(t) else const SizedBox.shrink(),
+            if (t == _tab || (t != MainTab.compass && _built.contains(t)))
+              PrimaryScrollController(controller: _scroll.putIfAbsent(t, ScrollController.new), child: _page(t))
+            else const SizedBox.shrink(),
         ],
       ),
       bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
