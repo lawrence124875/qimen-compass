@@ -1,7 +1,7 @@
 name: Store screenshots
 
 # Play 商店截圖：11 語 × 7 張（功能亮點＋文字，test/store/），輸出推到 store-assets 分支、打包 store-screenshots.zip 成 Actions artifact。
-# upload=true 時再把截圖上傳到 Play 商店資訊的 14 個語言（tools/store/play_images.py，es-ES/es-US 用 es、pt-PT 用 pt-BR）。手動觸發。
+# upload=true 時再把截圖上傳到 Play 商店資訊的各語言（含文字；tools/store/play_images.py，es-ES/es-US 用 es、pt-PT 用 pt-BR）。手動觸發。
 on:
   workflow_dispatch:
     inputs:
