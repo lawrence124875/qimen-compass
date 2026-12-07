@@ -1,5 +1,5 @@
 <zh-TW>
-奇門羅盤 1.10.0：
+奇門羅盤 1.10.1：
 • 新增法文、義大利文、德文、土耳其文、波蘭文（介面、課程、問事、圖鑑）
 • 新手導覽：第一次開啟介紹羅盤、此刻、盤面、我的，可略過，設定裡可重看
 • 設定新增「為 App 評分」
@@ -14,7 +14,7 @@
 • 羅盤新增「建築座向」：大樓裡鋼筋、電箱干擾磁針時，在衛星地圖沿外牆畫一次線，之後手機貼牆按「對牆」就能準確找方位
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.10.0：
+奇门罗盘 1.10.1：
 • 新增法语、意大利语、德语、土耳其语、波兰语（界面、课程、问事、图鉴）
 • 新手导览：第一次打开介绍罗盘、此刻、盘面、我的，可跳过，设置里可重看
 • 设置新增“为 App 评分”
@@ -29,7 +29,7 @@
 • 罗盘新增「建筑座向」：大楼里钢筋、电箱干扰磁针时，在卫星地图沿外墙画一次线，之后手机贴墙按「对墙」就能准确找方位
 </zh-CN>
 <en-US>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Now in French, Italian, German, Turkish and Polish (interface, lessons, questions, glossary)
 • Quick tour on first launch (skippable, replay it in Settings)
 • Rate this app in Settings
@@ -38,7 +38,7 @@ Qimen Compass 1.10.0:
 • On iPhone, map search now uses Apple Maps place search, so shops and landmarks are found too
 </en-US>
 <ja-JP>
-奇門コンパス 1.10.0：
+奇門コンパス 1.10.1：
 • フランス語・イタリア語・ドイツ語・トルコ語・ポーランド語に対応（画面、講座、問事、図鑑）
 • 初回起動時のはじめてガイド（スキップ可、設定から再表示）
 • 設定に「アプリを評価」を追加
@@ -52,7 +52,7 @@ Qimen Compass 1.10.0:
 • 羅盤地図の文字を見やすく；選んだ地点をワンタップで解除；目的地が凶の時の対処法；出行訣の各場面に適用範囲を表示
 </ja-JP>
 <ko-KR>
-기문 나침반 1.10.0:
+기문 나침반 1.10.1:
 • 프랑스어·이탈리아어·독일어·터키어·폴란드어 지원(화면, 강좌, 문사, 도감)
 • 처음 실행 시 사용 안내(건너뛰기 가능, 설정에서 다시 보기)
 • 설정에 '앱 평가하기' 추가
@@ -65,7 +65,7 @@ Qimen Compass 1.10.0:
 • 새 강의 4개, 도감에 팔문 의기와 오행 요약표, 궁을 눌러 오행·배치·화해법 보기, 택시에 사과·화해 등 5가지 상황, 택반에 현관 길시와 알림
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.10.0:
+La bàn Kỳ Môn 1.10.1:
 • Thêm tiếng Pháp, Ý, Đức, Thổ Nhĩ Kỳ và Ba Lan (giao diện, bài học, hỏi việc, từ điển)
 • Hướng dẫn nhanh khi mở lần đầu (có thể bỏ qua, xem lại trong Cài đặt)
 • Thêm Đánh giá ứng dụng trong Cài đặt
@@ -74,7 +74,7 @@ La bàn Kỳ Môn 1.10.0:
 • Trên iPhone, tìm kiếm bản đồ dùng Apple Maps nên tìm được cả cửa hàng, địa danh
 </vi>
 <es-ES>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Ahora en francés, italiano, alemán, turco y polaco (interfaz, lecciones, preguntas, glosario)
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
@@ -83,7 +83,7 @@ Qimen Compass 1.10.0:
 • En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 </es-ES>
 <es-US>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Ahora en francés, italiano, alemán, turco y polaco (interfaz, lecciones, preguntas, glosario)
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
@@ -92,7 +92,7 @@ Qimen Compass 1.10.0:
 • En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 </es-US>
 <pt-BR>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Agora em francês, italiano, alemão, turco e polonês (interface, lições, perguntas, glossário)
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
@@ -101,7 +101,7 @@ Qimen Compass 1.10.0:
 • No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Agora em francês, italiano, alemão, turco e polaco (interface, lições, perguntas, glossário)
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
@@ -110,7 +110,7 @@ Qimen Compass 1.10.0:
 • No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 </pt-PT>
 <id>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • Kini tersedia dalam bahasa Prancis, Italia, Jerman, Turki, dan Polandia (antarmuka, pelajaran, tanya, glosarium)
 • Tur singkat saat pertama dibuka (bisa dilewati, ulangi di Pengaturan)
 • Beri nilai aplikasi di Pengaturan
@@ -119,7 +119,7 @@ Qimen Compass 1.10.0:
 • Di iPhone, pencarian peta memakai Apple Maps sehingga toko dan landmark juga ditemukan
 </id>
 <th>
-Qimen Compass 1.10.0:
+Qimen Compass 1.10.1:
 • รองรับภาษาฝรั่งเศส อิตาลี เยอรมัน ตุรกี และโปแลนด์ (หน้าจอ บทเรียน ถามเรื่อง อภิธานศัพท์)
 • แนะนำการใช้งานเมื่อเปิดครั้งแรก (ข้ามได้ ดูซ้ำในการตั้งค่า)
 • เพิ่ม “ให้คะแนนแอป” ในการตั้งค่า
@@ -129,7 +129,7 @@ Qimen Compass 1.10.0:
 • ปรับปรุงการค้นหาแผนที่: เรียงตามระยะทาง แชร์หรือวางลิงก์ Google Maps เพื่อปักหมุดได้ (มีคำอธิบาย)
 </th>
 <ar>
-بوصلة تشيمن 1.10.0:
+بوصلة تشيمن 1.10.1:
 • متوفر الآن بالفرنسية والإيطالية والألمانية والتركية والبولندية (الواجهة والدروس والأسئلة والمسرد)
 • جولة سريعة عند أول تشغيل (يمكن تخطيها وإعادتها من الإعدادات)
 • قيّم التطبيق من الإعدادات
@@ -139,7 +139,7 @@ Qimen Compass 1.10.0:
 • بحث أفضل في الخريطة: نتائج حسب المسافة، ومشاركة أو لصق رابط خرائط Google لتحديد المكان (مع شرح)
 </ar>
 <fr-FR>
-Boussole Qimen 1.10.0 :
+Boussole Qimen 1.10.1 :
 • L'application est maintenant en français : interface, 17 leçons, questions et glossaire
 • Boussole Qimen : les huit portes tournent avec votre téléphone, avec orientation par le bâtiment à l'intérieur
 • Choix des dates (18 situations), almanach quotidien, couleurs du jour, carte natale et cycles de chance
@@ -147,7 +147,7 @@ Boussole Qimen 1.10.0 :
 • Visite guidée au premier lancement
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.10.0:
+Bussola Qimen 1.10.1:
 • L'app è ora in italiano: interfaccia, 17 lezioni, domande e glossario
 • Bussola Qimen: le otto porte ruotano con il telefono, con orientamento dell'edificio al chiuso
 • Scelta delle date (18 situazioni), almanacco quotidiano, colori del giorno, carta natale e cicli di fortuna
@@ -155,7 +155,7 @@ Bussola Qimen 1.10.0:
 • Tour guidato al primo avvio
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.10.0:
+Qimen-Kompass 1.10.1:
 • Die App ist jetzt auf Deutsch: Oberfläche, 17 Lektionen, Fragen und Glossar
 • Qimen-Kompass: Die acht Tore drehen sich mit dem Handy, mit Gebäudeausrichtung für Innenräume
 • Terminwahl (18 Anlässe), tägliches Almanach, Glücksfarben, Geburtshoroskop und Glückszyklen
@@ -163,7 +163,7 @@ Qimen-Kompass 1.10.0:
 • Kurze Einführung beim ersten Start
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.10.0:
+Qimen Pusulası 1.10.1:
 • Uygulama artık Türkçe: arayüz, 17 ders, sorular ve sözlük
 • Qimen Pusulası: sekiz kapı telefonunuzla döner, iç mekân için bina yönü
 • Gün seçimi (18 durum), günlük almanak, uğurlu renkler, doğum haritası ve şans döngüleri
@@ -171,7 +171,7 @@ Qimen Pusulası 1.10.0:
 • İlk açılışta hızlı tur
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.10.0:
+Kompas Qimen 1.10.1:
 • Aplikacja jest teraz po polsku: interfejs, 17 lekcji, pytania i słowniczek
 • Kompas Qimen: osiem bram obraca się razem z telefonem, z kierunkiem budynku w pomieszczeniach
 • Wybór dat (18 sytuacji), codzienny almanach, szczęśliwe kolory, horoskop urodzeniowy i cykle szczęścia
