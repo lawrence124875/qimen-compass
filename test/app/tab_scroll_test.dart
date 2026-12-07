@@ -19,11 +19,11 @@ void main() {
           builder: (_, i, __) => IndexedStack(index: i, children: [_tab('now', 30), _tab('me', 14)]),
         ),
       ));
-      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+      await tester.drag(find.byType(ListView), const Offset(0, -500));
       await tester.pumpAndSettle();
       index.value = 1;
       await tester.pumpAndSettle();
-      final list = find.byType(ListView).at(1);
+      final list = find.byType(ListView); // 只會找到畫面上的「me」
       final pos = tester.state<ScrollableState>(find.descendant(of: list, matching: find.byType(Scrollable))).position;
       for (var k = 0; k < 3; k++) {
         await tester.drag(list, const Offset(0, -2000));
