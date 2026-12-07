@@ -18,7 +18,9 @@ void main() {
     expect(AppLanguages.resolve(const [Locale('zh', 'CN')], available: const [AppLanguages.zhHant, AppLanguages.en]).code, 'zh-Hant'); // 簡中未開放 → 繁中
     expect(AppLanguages.resolve(const [Locale('ja')]).code, 'ja');
     expect(AppLanguages.resolve(const [Locale('pt', 'PT')]).code, 'pt-BR');
-    expect(AppLanguages.resolve(const [Locale('fr')]).code, 'en');
+    expect(AppLanguages.resolve(const [Locale('fr')]).code, 'fr');
+    expect(AppLanguages.resolve(const [Locale('it')]).code, 'it');
+    expect(AppLanguages.resolve(const [Locale('ru')]).code, 'en'); // 不支援 → 英文
   });
 
   test('術語：非中文介面保留中文＋拼音＋意譯', () {

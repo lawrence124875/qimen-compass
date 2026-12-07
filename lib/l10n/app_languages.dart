@@ -45,8 +45,8 @@ class AppLanguages {
   /// 阿拉伯文：由右至左（MaterialApp 依 locale 自動 RTL）。
   static const ar = AppLanguage(code: 'ar', locale: Locale('ar'), contentFolder: 'ar', ready: true);
 
-  static const fr = AppLanguage(code: 'fr', locale: Locale('fr'), contentFolder: 'fr', ready: false);
-  static const it = AppLanguage(code: 'it', locale: Locale('it'), contentFolder: 'it', ready: false);
+  static const fr = AppLanguage(code: 'fr', locale: Locale('fr'), contentFolder: 'fr', ready: true);
+  static const it = AppLanguage(code: 'it', locale: Locale('it'), contentFolder: 'it', ready: true);
   static const de = AppLanguage(code: 'de', locale: Locale('de'), contentFolder: 'de', ready: true);
   static const tr = AppLanguage(code: 'tr', locale: Locale('tr'), contentFolder: 'tr', ready: true);
   static const pl = AppLanguage(code: 'pl', locale: Locale('pl'), contentFolder: 'pl', ready: true);
