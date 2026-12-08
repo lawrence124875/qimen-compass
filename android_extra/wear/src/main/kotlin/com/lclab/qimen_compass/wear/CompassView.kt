@@ -106,7 +106,12 @@ class CompassView(context: Context) : View(context) {
         text.textSize = r * 0.09f
         text.color = Color.WHITE
         val toneLabel = d.s(if (tone > 0) "good" else if (tone == 0) "neutral" else "bad")
-        canvas.drawText("${d.s("front")} ${d.dirs.getOrElse(sector) { "" }}・$toneLabel", cx, cy - r * 0.20f, text)
+        val front = "${d.s("front")} ${d.dirs.getOrElse(sector) { "" }}・$toneLabel"
+        // 內圈在這個高度約寬 1.34r；長的語言（泰文、德文…）縮小字級，不超出內圈
+        val maxW = r * 1.2f
+        val w = text.measureText(front)
+        if (w > maxW) text.textSize *= maxW / w
+        canvas.drawText(front, cx, cy - r * 0.20f, text)
         text.color = Color.LTGRAY
         text.textSize = r * 0.075f
         canvas.drawText(s.range, cx, cy + r * 0.24f, text)
