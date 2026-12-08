@@ -94,9 +94,21 @@ jobs:
           f="qimen_${ver}_ios_run${n}${FORCE_PREMIUM:+_premium}_unsigned.ipa"
           mkdir -p ipa/Payload
           cp -R build/ios/iphoneos/Runner.app ipa/Payload/
+          app=ipa/Payload/Runner.app
+          # 小工具擴充版本號要跟 App 一致
+          appex="$app/PlugIns/QimenWidget.appex"
+          test -d "$appex" || { echo "::error::IPA 裡沒有 QimenWidget.appex"; exit 1; }
+          for k in CFBundleShortVersionString CFBundleVersion; do
+            /usr/libexec/PlistBuddy -c "Set :$k $(/usr/libexec/PlistBuddy -c "Print :$k" "$app/Info.plist")" "$appex/Info.plist"
+          done
+          # ad-hoc 簽章帶 entitlements：側載工具（Impactor）從簽章讀 App Group，才會替 App 與小工具註冊同一個群組
+          for fw in "$app"/Frameworks/*; do codesign -f -s - "$fw"; done
+          codesign -f -s - --entitlements ios/QimenWidget/QimenWidget.entitlements "$appex"
+          codesign -f -s - --entitlements ios/Runner/Runner.entitlements "$app"
+          codesign -d --entitlements - "$appex" 2>&1 | grep -q application-groups || echo "::warning::小工具簽章未見 application-groups"
           (cd ipa && zip -qry "../$f" Payload)
           echo "::notice title=IPA::$f $(du -sh "$f" | cut -f1)"
-          printf '%s\n' "commit ${{ github.sha }}；未簽章 IPA，用 Sideloadly 以 Apple ID 簽章後安裝（免費帳號 7 天需重簽）。" > notes.md
+          printf '%s\n' "commit ${{ github.sha }}；未簽章 IPA，用 Impactor 以 Apple ID 簽章後安裝（免費帳號 7 天需重簽）。含桌面小工具（iOS 17+）。" > notes.md
           # 自用解鎖版用另一個 tag 前綴，不會被下方清理刪掉
           tag="qimen-ios-run${n}"
           [ -z "${FORCE_PREMIUM}" ] || tag="qimen-personal-ios-run${n}"

@@ -62,9 +62,21 @@ else
   MAPS="無地圖金鑰"
 fi
 
+# 桌面小工具（WidgetKit 擴充＋App Group；ios_extra/）。App Group 名稱由側載工具決定，App 與小工具都從 embedded.mobileprovision 讀
+cp ios_extra/Runner/* ios/Runner/
+cp ios_extra/QimenWidget/QimenGroup.swift ios/Runner/
+rm -rf ios/QimenWidget && cp -R ios_extra/QimenWidget ios/QimenWidget
+gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj
+ruby scripts/ios_add_widget.rb
+perl -0pi -e 's/^([ \t]*)(GeneratedPluginRegistrant\.register\(with: ([\w.]+)\))/$1$2\n$1QimenAppGroupChannel.register($3.registrar(forPlugin: "QimenAppGroup"))/m' "$APPDELEGATE"
+grep -q 'QimenAppGroupChannel.register' "$APPDELEGATE"
+# 小工具點擊網址 qimen://
+$PB -c "Delete :CFBundleURLTypes" "$PLIST" 2>/dev/null || true
+$PB -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string qimen" "$PLIST"
+
 # App 圖示：單一 1024 不透明圖（branding/ios，來源 icon_legacy.svg）
 ICONSET=ios/Runner/Assets.xcassets/AppIcon.appiconset
 rm -rf "$ICONSET"
 cp -R branding/ios/AppIcon.appiconset "$ICONSET"
 
-echo "iOS 設定完成：${BUNDLE}、11 種介面語言、AdMob ${ADMOB_IOS_APP_ID:+正式}${ADMOB_IOS_APP_ID:-測試} App ID、權限說明、${MAPS}、App 圖示"
+echo "iOS 設定完成：${BUNDLE}、11 種介面語言、AdMob ${ADMOB_IOS_APP_ID:+正式}${ADMOB_IOS_APP_ID:-測試} App ID、權限說明、${MAPS}、App 圖示、桌面小工具"

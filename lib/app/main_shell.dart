@@ -67,7 +67,9 @@ class _MainShellState extends State<MainShell> {
         _premium = s.premium.isPremium..addListener(_syncWidget);
         // 小工具要算 7 天資料：首頁畫好後再做，不拖慢啟動
         Future<void>.delayed(const Duration(seconds: 3), _syncWidget);
-        HomeWidget.initiallyLaunchedFromHomeWidget().then(_onWidgetUri, onError: (_) {});
+        QimenHomeWidget.ensureGroup()
+            .then((_) => HomeWidget.initiallyLaunchedFromHomeWidget())
+            .then(_onWidgetUri, onError: (_) {});
         _widgetSub = HomeWidget.widgetClicked.listen(_onWidgetUri, onError: (_) {});
       }
       TrialPrompt.maybeShow(context);

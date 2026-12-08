@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
 
 import 'package:home_widget/home_widget.dart';
 
@@ -71,9 +74,26 @@ class QimenHomeWidget {
 
   static const _days = 7;
 
+  /// iOS 小工具名稱（WidgetKit kind，ios_extra/QimenWidget）。
+  static const iOSName = 'QimenWidget';
+
+  static Future<void>? _group;
+
+  /// iOS：App Group 由側載工具簽章時決定（Impactor 會改成 group.com.lclab.qimen.<TeamID>），
+  /// 從 embedded.mobileprovision 讀出實際名稱（AppDelegate 的 qimen/appgroup 頻道）。
+  static Future<void> ensureGroup() => _group ??= () async {
+        if (!Platform.isIOS) return;
+        String? id;
+        try {
+          id = await const MethodChannel('qimen/appgroup').invokeMethod<String>('groupId');
+        } catch (_) {}
+        await HomeWidget.setAppGroupId(id ?? 'group.com.lclab.qimen');
+      }();
+
   /// 開 App、訂閱狀態改變、改設定時呼叫（失敗不影響 App）。
   static Future<void> sync(AppLocalizations l, {required bool premium}) async {
     try {
+      await ensureGroup();
       final data = await build(l, premium: premium, now: DateTime.now());
       for (final e in data.entries) {
         await HomeWidget.saveWidgetData<String>(e.key, e.value);
@@ -85,6 +105,13 @@ class QimenHomeWidget {
 
   /// 通知三種尺寸的小工具重畫。
   static Future<void> refresh() async {
+    if (Platform.isIOS) {
+      try {
+        await ensureGroup();
+        await HomeWidget.updateWidget(iOSName: iOSName);
+      } catch (_) {}
+      return;
+    }
     for (final s in WidgetSize.values) {
       try {
         await HomeWidget.updateWidget(qualifiedAndroidName: s.androidName);
@@ -96,6 +123,7 @@ class QimenHomeWidget {
   static Future<Map<WidgetSize, List<WidgetItem>>> defaults() async {
     Map<String, dynamic> m = const {};
     try {
+      await ensureGroup();
       m = jsonDecode(await HomeWidget.getWidgetData<String>('qm_w_def') ?? '{}') as Map<String, dynamic>;
     } catch (_) {}
     return {
@@ -108,6 +136,7 @@ class QimenHomeWidget {
 
   /// 存預設項目；[resetCustom] 時清掉各小工具自己的設定（全部改用預設）。
   static Future<void> saveDefaults(Map<WidgetSize, List<WidgetItem>> d, {bool resetCustom = false}) async {
+    await ensureGroup();
     await HomeWidget.saveWidgetData<String>(
         'qm_w_def', jsonEncode({for (final e in d.entries) '${e.key.index}': e.value.map((x) => x.name).join(',')}));
     if (resetCustom) await HomeWidget.saveWidgetData<String>('qm_w_cfg', '{}');

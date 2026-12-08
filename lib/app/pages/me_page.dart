@@ -1,4 +1,3 @@
-import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 
@@ -67,7 +66,7 @@ class MePage extends StatelessWidget {
             tile(Icons.bookmarks_outlined, l.recordsTitle, l.meRecordsSub, () => open(context, (_) => const RecordListPage())),
           if (s.featureEnabled('course'))
             tile(Icons.school_outlined, l.homeCourse, l.meCourseSub, () => open(context, (_) => const CoursePage())),
-          if (s.featureEnabled('widget') && Platform.isAndroid)
+          if (s.featureEnabled('widget'))
             tile(Icons.widgets_outlined, l.widgetSettingsTitle, l.widgetSettingsSub,
                 () => open(context, (_) => const WidgetSettingsPage())),
           tile(Icons.settings_outlined, l.settingsTitle, l.meSettingsSub, () => open(context, (_) => const SettingsPage())),
