@@ -3,6 +3,8 @@ name: Wear screenshots
 # Wear OS 商店截圖：在手錶模擬器上跑示範模式的手錶羅盤（tools/wear/demo_patch.py，只用於此建置），每語 2 張。
 # 輸出打包成 Actions artifact wear-screenshots；upload=true 時上傳到 Play 商店資訊各語言（tools/store/play_wear_images.py）。手動觸發。
 on:
+  push:
+    branches: [claude/project-thread-8zln3n]
   workflow_dispatch:
     inputs:
       upload:
