@@ -1,16 +1,17 @@
 name: Wear screenshots
 
 # Wear OS 商店截圖：在手錶模擬器上跑示範模式的手錶羅盤（tools/wear/demo_patch.py，只用於此建置），每語 2 張。
-# 輸出打包成 Actions artifact wear-screenshots；upload=true 時上傳到 Play 商店資訊各語言（tools/store/play_wear_images.py）。手動觸發。
+# 輸出推到 wear-assets 分支並打包成 Actions artifact wear-screenshots；upload=true 時上傳到 Play 商店資訊各語言（tools/store/play_wear_images.py）。手動觸發。
 on:
-  push:
-    branches: [claude/project-thread-8zln3n]
   workflow_dispatch:
     inputs:
       upload:
         description: '產生後直接上傳到 Play 商店資訊（需已加入 Wear OS 板型規格）'
         type: boolean
         default: false
+
+permissions:
+  contents: write
 
 jobs:
   shots:
@@ -100,6 +101,16 @@ jobs:
               assert w == h and w >= 384, (p, w, h)
           print('::notice title=手錶截圖::', len(list(pathlib.Path('wear_shots').rglob('*.png'))), '張，', w, 'x', h)
           PYEOF
+
+      - name: 推到 wear-assets 分支
+        run: |
+          mkdir /tmp/out && cp -r wear_shots/. /tmp/out/
+          cd /tmp/out
+          git init -q -b wear-assets
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "wear screenshots ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" wear-assets
 
       - name: 打包
         uses: actions/upload-artifact@v4
