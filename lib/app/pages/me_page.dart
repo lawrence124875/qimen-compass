@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../features/course/course_page.dart';
@@ -33,8 +32,7 @@ class MePage extends StatelessWidget {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => builder(access == PremiumAccess.titleOnly)));
   }
 
-  static Future<void> open(BuildContext context, WidgetBuilder builder) =>
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
+  static Future<void> open(BuildContext context, WidgetBuilder builder) => Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
 
   @override
   Widget build(BuildContext context) {
@@ -52,26 +50,28 @@ class MePage extends StatelessWidget {
         );
     return Scaffold(
       appBar: AppBar(title: Text(l.tabMe)),
+      // 用 SingleChildScrollView＋Column，不用 ListView：ListView 會回收畫面外的項目、靠記住的位置算總長，
+      // 上方項目在畫面外變高（字型放大、Remote Config 晚到多出一格）時，最下面 LC Lab 會被底部列蓋住、拉上去又彈回（iOS 實機，2026-12-08）。
+      // 這頁項目少，全部一次排版，總長永遠準確。
       body: SafeArea(
-        child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 16), children: [
-          const _BirthTile(), // 生日（本命、個人運共用）：免費也能隨時修改
-          if (s.featureEnabled('move'))
-            tile(Icons.local_shipping_outlined, l.moveTitle, l.moveSub, () => openPeek(context, 'move', (locked) => MovePage(locked: locked))),
-          if (s.featureEnabled('house'))
-            tile(Icons.home_work_outlined, l.homeHouse, l.meHouseSub,
-                () => openPeek(context, 'house', (locked) => HousePage(locked: locked))),
-          if (s.featureEnabled('facing'))
-            tile(Icons.bed_outlined, l.facingTitle, l.facingSub, () => openPremium(context, 'facing', (_) => const FacingPage())),
-          if (s.featureEnabled('records'))
-            tile(Icons.bookmarks_outlined, l.recordsTitle, l.meRecordsSub, () => open(context, (_) => const RecordListPage())),
-          if (s.featureEnabled('course'))
-            tile(Icons.school_outlined, l.homeCourse, l.meCourseSub, () => open(context, (_) => const CoursePage())),
-          if (s.featureEnabled('widget'))
-            tile(Icons.widgets_outlined, l.widgetSettingsTitle, l.widgetSettingsSub,
-                () => open(context, (_) => const WidgetSettingsPage())),
-          tile(Icons.settings_outlined, l.settingsTitle, l.meSettingsSub, () => open(context, (_) => const SettingsPage())),
-          const OtherAppsSection(),
-        ]),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            const _BirthTile(), // 生日（本命、個人運共用）：免費也能隨時修改
+            if (s.featureEnabled('move'))
+              tile(Icons.local_shipping_outlined, l.moveTitle, l.moveSub, () => openPeek(context, 'move', (locked) => MovePage(locked: locked))),
+            if (s.featureEnabled('house'))
+              tile(Icons.home_work_outlined, l.homeHouse, l.meHouseSub, () => openPeek(context, 'house', (locked) => HousePage(locked: locked))),
+            if (s.featureEnabled('facing'))
+              tile(Icons.bed_outlined, l.facingTitle, l.facingSub, () => openPremium(context, 'facing', (_) => const FacingPage())),
+            if (s.featureEnabled('records')) tile(Icons.bookmarks_outlined, l.recordsTitle, l.meRecordsSub, () => open(context, (_) => const RecordListPage())),
+            if (s.featureEnabled('course')) tile(Icons.school_outlined, l.homeCourse, l.meCourseSub, () => open(context, (_) => const CoursePage())),
+            if (s.featureEnabled('widget'))
+              tile(Icons.widgets_outlined, l.widgetSettingsTitle, l.widgetSettingsSub, () => open(context, (_) => const WidgetSettingsPage())),
+            tile(Icons.settings_outlined, l.settingsTitle, l.meSettingsSub, () => open(context, (_) => const SettingsPage())),
+            const OtherAppsSection(),
+          ]),
+        ),
       ),
     );
   }
