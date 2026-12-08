@@ -44,6 +44,13 @@ jobs:
           if [ -d _content/app ]; then cp -r _content/app/. assets/content/; fi
           rm -rf _content
 
+      - name: 產生字型子集（pubspec 需要）
+        run: |
+          cp store/listing.json assets/content/store_listing.json
+          cp store/screenshot_captions.json assets/content/store_captions.json
+          pip install --quiet fonttools
+          python3 scripts/build_fonts.py
+
       - name: 產生示範資料
         env:
           TZ: Asia/Taipei
