@@ -13,6 +13,23 @@ def adb(*a, **k):
 
 adb('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
 adb('shell', 'svc', 'power', 'stayon', 'true')
+
+def launch(lang, heading):
+    """啟動並等到手錶羅盤真的在前景（剛開機時系統會先顯示 Starting…）。"""
+    for _ in range(10):
+        adb('shell', 'am', 'force-stop', PKG)
+        adb('shell', 'am', 'start', '-W', '-n', ACT, '--es', 'qm_demo', lang, '--ef', 'qm_heading', str(heading))
+        time.sleep(3)
+        focus = adb('shell', 'dumpsys', 'window', capture_output=True, text=True).stdout
+        if 'WearCompassActivity' in next((l for l in focus.splitlines() if 'mCurrentFocus' in l), ''):
+            time.sleep(1.5)
+            return
+        time.sleep(5)
+    raise SystemExit(f'{lang}：手錶羅盤沒有出現在前景')
+
+# 暖機：開機後第一次啟動常停在系統的 Starting… 畫面
+launch('zh-Hant', 0)
+time.sleep(10)
 now = int(time.time() * 1000)
 for f in sorted(src.glob('*.json')):
     d = json.loads(f.read_text(encoding='utf-8'))
@@ -22,9 +39,7 @@ for f in sorted(src.glob('*.json')):
     bad = next((i for i, t in enumerate(tones) if t < 0), (good + 4) % 8)
     (out / f.stem).mkdir(parents=True, exist_ok=True)
     for name, sector in (('1_good', good), ('2_bad', bad)):
-        adb('shell', 'am', 'force-stop', PKG)
-        adb('shell', 'am', 'start', '-W', '-n', ACT, '--es', 'qm_demo', f.stem, '--ef', 'qm_heading', str(sector * 45 + 8))
-        time.sleep(2.5)
+        launch(f.stem, sector * 45 + 8)
         png = adb('exec-out', 'screencap', '-p', capture_output=True).stdout
         (out / f.stem / f'{name}.png').write_bytes(png)
     print(f.stem, '吉方', good, '凶方', bad)
