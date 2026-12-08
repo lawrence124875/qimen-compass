@@ -188,7 +188,8 @@ jobs:
           set +e
           cp build/app/outputs/flutter-apk/app-release.apk /tmp/free.apk
           bash scripts/make_personal.sh || exit 1
-          flutter build apk --release --build-number=${{ github.run_number }} ${FORCE_LANG:+--dart-define=FORCE_LANG=$FORCE_LANG} --dart-define=FORCE_PREMIUM=true --dart-define=MAPS_ENABLED=${{ secrets.MAPS_API_KEY != '' }} --dart-define=REVENUECAT_API_KEY="$REVENUECAT_API_KEY" > /tmp/build_personal.log 2>&1
+          # versionCode＝2000000＋run：大於手錶私人版（1000000＋run），手錶 APK 誤點裝到手機時會被拒絕，也能直接覆蓋回來（資料保留）
+          flutter build apk --release --build-number=$((2000000 + ${{ github.run_number }})) ${FORCE_LANG:+--dart-define=FORCE_LANG=$FORCE_LANG} --dart-define=FORCE_PREMIUM=true --dart-define=MAPS_ENABLED=${{ secrets.MAPS_API_KEY != '' }} --dart-define=REVENUECAT_API_KEY="$REVENUECAT_API_KEY" > /tmp/build_personal.log 2>&1
           status=$?
           tail -n 20 /tmp/build_personal.log
           if [ $status -ne 0 ]; then
@@ -278,7 +279,7 @@ jobs:
               echo "- （本次手錶羅盤建置失敗，見 Actions）"
             fi
             echo
-            echo "私人解鎖版套件名稱為 com.lclab.qimen.personal，可與免費版同時安裝（資料各自獨立）。手錶 APK 需用 adb 經無線偵錯安裝。"
+            echo "私人解鎖版套件名稱為 com.lclab.qimen.personal，可與免費版同時安裝（資料各自獨立）。手錶 APK 需用 adb（或手機 Bugjaeger）經無線偵錯安裝到手錶，不要在手機上直接點開安裝。"
             echo
             echo "## 版本資訊（貼到 Play）"; echo; echo '```'; cat store/release_notes.txt; echo '```'; echo
             echo "commit ${{ github.sha }}；簽署：${SIGNING}"
