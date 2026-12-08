@@ -26,6 +26,9 @@ eid = edits.insert(packageName=PKG, body={}).execute()['id']
 # 已上傳過（例如先存草稿、確認後再送審）：不重傳，直接用 Play 上既有的同一 versionCode（＝Build Android 的 run 編號）
 existing = {str(x['versionCode']) for x in edits.bundles().list(packageName=PKG, editId=eid).execute().get('bundles', [])}
 run = os.environ.get('RUN', '').strip()
+# 手錶 AAB 的 versionCode＝1000000＋run（build_android.yml），測試軌名稱要用 wear: 前綴（例如 wear:internal）
+if run and os.environ.get('WEAR') == 'true':
+    run = str(1000000 + int(run))
 if run and run in existing:
     code = run
     print('Play 已有 versionCode', code, '，不重新上傳')

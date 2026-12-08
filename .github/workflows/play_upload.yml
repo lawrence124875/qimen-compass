@@ -17,6 +17,10 @@ on:
         description: 'draft＝存草稿（之後手動送審）；completed＝直接發布並送審'
         required: false
         default: 'draft'
+      wear:
+        description: '改傳手錶 AAB（_wear_play.aab，versionCode＝1000000＋run；測試軌用 wear:internal 等）'
+        type: boolean
+        default: false
 
 jobs:
   upload:
@@ -33,7 +37,11 @@ jobs:
           gh release download "qimen-android-run${{ inputs.run }}" --repo lawrence124875/qimen-content \
             --pattern '*_play.aab' --dir dist
           ls dist
-          f=$(ls dist/*_play.aab | grep -v wear | head -1)
+          if [ "${{ inputs.wear }}" = "true" ]; then
+            f=$(ls dist/*_wear_play.aab | head -1)
+          else
+            f=$(ls dist/*_play.aab | grep -v wear | head -1)
+          fi
           echo "AAB=$f" >> "$GITHUB_ENV"
 
       - name: 上傳（一次上傳，指派到各測試軌）
@@ -42,6 +50,7 @@ jobs:
           TRACKS: ${{ inputs.tracks }}
           STATUS: ${{ inputs.status }}
           RUN: ${{ inputs.run }}
+          WEAR: ${{ inputs.wear }}
         run: |
           if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
           pip install -q google-api-python-client google-auth
