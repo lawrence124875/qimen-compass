@@ -29,12 +29,12 @@ void main() {
       ));
       await tester.pumpAndSettle();
       final pos = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
-      await tester.drag(find.byType(ListView), const Offset(0, -2000));
+      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -2000));
       await tester.pumpAndSettle();
       final bottom = pos.pixels;
       debugPrint('ME_SCROLL $p bottom=$bottom max=${pos.maxScrollExtent}');
       expect(bottom, greaterThan(0));
-      await tester.drag(find.byType(ListView), const Offset(0, 2000));
+      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 2000));
       await tester.pumpAndSettle();
       debugPrint('ME_SCROLL $p after=${pos.pixels}');
       expect(pos.pixels, 0);
