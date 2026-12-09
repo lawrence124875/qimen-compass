@@ -84,11 +84,22 @@ class _MainShellState extends State<MainShell> {
     if (mounted) QimenHomeWidget.sync(context.l10n, premium: AppServices.of(context).isPremium);
   }
 
+  Route<void>? _travelRoute;
+
   void _onWidgetUri(Uri? u) {
     if (!mounted || u == null) return;
     switch (u.host) {
       case 'travel':
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const TravelPage()));
+        // 小工具連點：出行訣已開著就回到那一頁，不再疊新頁（2026-12-09 使用者回報）
+        final nav = Navigator.of(context);
+        final open = _travelRoute;
+        if (open != null && open.isActive) {
+          nav.popUntil((r) => r == open);
+        } else {
+          final r = MaterialPageRoute<void>(builder: (_) => const TravelPage());
+          _travelRoute = r;
+          nav.push(r);
+        }
       case 'paywall':
         openPaywall(context, source: 'widget');
       case 'me':
