@@ -128,14 +128,14 @@ struct RowView: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 1) {
-      Text(row.title).font(.system(size: 11)).foregroundColor(gold).lineLimit(1)
-      Text(row.main).font(.system(size: big ? 18 : 15, weight: .semibold)).foregroundColor(ink)
+      Text(row.title).font(.system(size: 13)).foregroundColor(gold).lineLimit(1)
+      Text(row.main).font(.system(size: big ? 21 : 18, weight: .semibold)).foregroundColor(ink)
         .lineLimit(2).minimumScaleFactor(0.6)
       if let c = row.countdown {
-        Text(c, style: .timer).font(.system(size: 11).monospacedDigit()).foregroundColor(gold).lineLimit(1)
+        Text(c, style: .timer).font(.system(size: 13).monospacedDigit()).foregroundColor(gold).lineLimit(1)
       }
       if !row.sub.isEmpty {
-        Text(row.sub).font(.system(size: 11)).foregroundColor(muted).lineLimit(2).minimumScaleFactor(0.7)
+        Text(row.sub).font(.system(size: 13)).foregroundColor(muted).lineLimit(2).minimumScaleFactor(0.7)
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -155,7 +155,7 @@ struct BoardView: View {
             let p = order[r][c]
             let cell = cells?[p - 1]
             Text(cell?.text ?? (p == 5 ? lock : ""))
-              .font(.system(size: 10)).foregroundColor(ink).multilineTextAlignment(.center)
+              .font(.system(size: 12)).foregroundColor(ink).multilineTextAlignment(.center)
               .lineLimit(3).minimumScaleFactor(0.6)
               .frame(maxWidth: .infinity, maxHeight: .infinity)
               .background(RoundedRectangle(cornerRadius: 4).fill(gold.opacity(cell?.hi == true ? 0.35 : 0.12)))
@@ -174,7 +174,7 @@ struct QimenWidgetView: View {
   @ViewBuilder
   func rows(big: Bool) -> some View {
     if entry.rows.isEmpty {
-      Text(entry.empty).font(.system(size: 13)).foregroundColor(muted)
+      Text(entry.empty).font(.system(size: 15)).foregroundColor(muted)
     }
     ForEach(Array(entry.rows.enumerated()), id: \.offset) { _, r in
       if let u = r.url, family != .systemSmall {
