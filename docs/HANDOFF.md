@@ -3,6 +3,7 @@
 > 2026-12-08：LC Lab 已建總部私人 repo `lawrence124875/lc-lab-hub`（OWNER-CONTEXT.md 共用規則、PROJECTS.md 專案索引）。開工前先讀總部，再讀本檔。
 
 > 每個新討論串、每次 Claude Code session 都先讀這份。完成的待辦直接刪除，只留現況。
+> **PR 一律自動合併**（Lawrence 2026-12-11 指示）：在分支開 PR、Actions 檢查全過就直接合併，不必再問；送審、上架仍要等 Lawrence 決定。
 > 工作分工：程式、文件、CI 都由 Claude Code 雲端 session 處理（commit 到 main）；chat 只做討論與後台設定。
 
 ## 0. 基本資料（暫定，可改）
@@ -116,5 +117,5 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- 手錶出行訣（2026-12-11，分支 `wear-travel`，PR 待 Lawrence 決定是否合併）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時預設訂閱（`qm_wear_travel_premium`）。手錶不計步；計時只在 App 開著時進行。合併後需出新版並重送手錶審查。
+- 手錶出行訣（2026-12-11，PR #75 已合併到 main）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時維持訂閱限定（Lawrence 12-11 決定，`qm_wear_travel_premium`＝1 不改）。手錶不計步；計時只在 App 開著時進行。**尚未送審**：等前一版（1.10.2 含手錶版）審查完成後，再上傳含此功能的新版手錶 AAB 送審。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
