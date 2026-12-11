@@ -14,6 +14,7 @@ class FreeLimits {
     this.familyMax = 1,
     this.alertClashFree = false,
     this.wearPremium = false,
+    this.wearTravelPremium = true,
     this.adUnlockPerDay = 1,
   });
 
@@ -47,6 +48,9 @@ class FreeLimits {
   /// 手錶羅盤是否需訂閱（預設免費）。
   final bool wearPremium;
 
+  /// 手錶出行訣的計時是否需訂閱（預設需要；方位與吉時免費，比照手機出行訣每天限次）。
+  final bool wearTravelPremium;
+
   /// 問事／擇時詳解、今日個人運：每項每天可看廣告解鎖幾次（0＝不開放）。
   final int adUnlockPerDay;
 
@@ -63,6 +67,7 @@ class FreeLimits {
     'qm_free_family_max': 1,
     'qm_free_alert_clash': 0,
     'qm_wear_premium': 0,
+    'qm_wear_travel_premium': 1,
     'qm_free_ad_unlock_per_day': 1,
   };
 
@@ -86,6 +91,7 @@ class FreeLimits {
       familyMax: v('qm_free_family_max', max: 100),
       alertClashFree: v('qm_free_alert_clash', max: 1) == 1,
       wearPremium: v('qm_wear_premium', max: 1) == 1,
+      wearTravelPremium: v('qm_wear_travel_premium', max: 1) == 1,
       adUnlockPerDay: v('qm_free_ad_unlock_per_day', max: 10),
     );
   }

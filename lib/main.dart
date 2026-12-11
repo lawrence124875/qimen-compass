@@ -98,6 +98,7 @@ Future<void> main() async {
   HouseMonthReminder.premium = premium.isPremium.value;
   DailyReminder.premium = premium.isPremium.value;
   _wearLocked = () => limits.wearPremium && !premium.isPremium.value;
+  _wearTimer = () => !limits.wearTravelPremium || premium.isPremium.value;
   premium.isPremium.addListener(syncPremium);
   HouseStore.onChanged = () => Future<void>.delayed(const Duration(milliseconds: 300), DoorHours.reschedule).catchError((_) {});
   // 家人改了：重排重要日提醒（沖生年那一行）
@@ -147,10 +148,11 @@ Future<void> main() async {
 }
 
 bool Function() _wearLocked = () => false;
+bool Function() _wearTimer = () => false;
 
 /// 手錶羅盤：每次啟動、訂閱狀態改變時同步 3 天資料（沒有手錶或 Play 服務時什麼都不做）。
 Future<void> _syncWear() async {
   try {
-    await WearSync.sync(L10n.current, locked: _wearLocked());
+    await WearSync.sync(L10n.current, locked: _wearLocked(), timer: _wearTimer());
   } catch (_) {}
 }

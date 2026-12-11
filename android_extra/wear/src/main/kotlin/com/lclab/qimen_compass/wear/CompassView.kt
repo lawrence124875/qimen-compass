@@ -11,12 +11,19 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-/** 圓形八門盤：外圈八個扇形（吉綠、平灰、凶紅），隨方位反向旋轉；上方固定指針，中央顯示前方的門與吉凶。 */
+/**
+ * 圓形八門盤：外圈八個扇形（吉綠、平灰、凶紅），隨方位反向旋轉；上方固定指針，中央顯示前方的門與吉凶。
+ * [travel] 為真時畫出行訣頁：只亮所選事類的吉方，中央顯示門、方位、等級、時段與計時。
+ */
 class CompassView(context: Context) : View(context) {
     var data: WearData? = null
     var slot: WearData.Slot? = null
     var heading = 0f
     var lowAccuracy = false
+    var travel = false
+    var event = 0
+    var timerEnd = 0L
+    var timerDone = false
 
     private val gold = Color.rgb(0xC9, 0xA8, 0x6A)
     private val good = Color.rgb(0x5F, 0xB3, 0x7A)
@@ -50,6 +57,11 @@ class CompassView(context: Context) : View(context) {
                 else -> d.s("open")
             }
             drawLines(canvas, if (d == null) listOf(msg, "📱 → ⌚") else listOf(msg), cx, cy, r * 0.13f)
+            return
+        }
+
+        if (travel) {
+            drawTravel(canvas, d, s, cx, cy, r, ring)
             return
         }
 
@@ -119,6 +131,95 @@ class CompassView(context: Context) : View(context) {
             text.textSize = r * 0.06f
             canvas.drawText(d.s("calib"), cx, cy + r * 0.36f, text)
         }
+        // 提示：點一下進出行訣
+        if (d.hasTravel) {
+            text.color = gold
+            text.textSize = r * 0.07f
+            canvas.drawText("${d.s("travel")} ›", cx, cy + r * 0.50f, text)
+        }
+    }
+
+    /** 出行訣頁。 */
+    private fun drawTravel(canvas: Canvas, d: WearData, s: WearData.Slot, cx: Float, cy: Float, r: Float, ring: Float) {
+        val ev = event.coerceIn(0, (d.events.size - 1).coerceAtLeast(0))
+        val target = d.nextGood(s, ev)
+        val t = target?.pick(ev)
+        val isNow = target === s
+        val oval = RectF(cx - r, cy - r, cx + r, cy + r)
+        for (i in 0 until 8) {
+            val center = i * 45f - heading - 90f
+            fill.color = if (t != null && i == t.dir) (if (isNow) good else gold) else neutral
+            fill.alpha = if (t != null && i == t.dir) 230 else 60
+            canvas.drawArc(oval, center - 22f, 44f, true, fill)
+        }
+        fill.color = Color.BLACK
+        fill.alpha = 255
+        canvas.drawCircle(cx, cy, r - ring, fill)
+        // 吉方的門名與方位
+        if (t != null) {
+            val a = Math.toRadians((t.dir * 45f - heading - 90f).toDouble())
+            val labelR = r - ring / 2f
+            text.color = Color.WHITE
+            text.textSize = ring * 0.42f
+            canvas.drawText(if (t.door in d.doors.indices) d.doors[t.door] else "·", cx + labelR * cos(a).toFloat(), cy + labelR * sin(a).toFloat() + text.textSize * 0.35f, text)
+        }
+        // 北方記號與上方指針
+        val na = Math.toRadians((-heading - 90f).toDouble())
+        fill.color = gold
+        canvas.drawCircle(cx + (r - ring - r * 0.05f) * cos(na).toFloat(), cy + (r - ring - r * 0.05f) * sin(na).toFloat(), r * 0.025f, fill)
+        val p = Path().apply {
+            moveTo(cx, cy - r + ring + r * 0.02f)
+            lineTo(cx - r * 0.06f, cy - r + ring + r * 0.13f)
+            lineTo(cx + r * 0.06f, cy - r + ring + r * 0.13f)
+            close()
+        }
+        canvas.drawPath(p, fill)
+
+        val maxW = r * 1.2f
+        // 上：事類（點一下換）
+        text.color = gold
+        fit("‹ ${d.events.getOrElse(ev) { "" }} ›", r * 0.09f, maxW * 0.9f)
+        canvas.drawText("‹ ${d.events.getOrElse(ev) { "" }} ›", cx, cy - r * 0.36f, text)
+        if (t == null || target == null) {
+            text.color = Color.WHITE
+            text.textSize = r * 0.15f
+            canvas.drawText("—", cx, cy, text)
+            return
+        }
+        // 方位・等級
+        text.color = Color.WHITE
+        val line = "${d.dirs.getOrElse(t.dir) { "" }}・${d.levels.getOrElse(t.level) { "" }}"
+        fit(line, r * 0.09f, maxW)
+        canvas.drawText(line, cx, cy - r * 0.17f, text)
+        // 中：門（面向吉方時亮綠）
+        val sector = (((heading + 22.5f) % 360) / 45f).toInt()
+        text.color = if (isNow && sector == t.dir) good else if (isNow) Color.WHITE else gold
+        text.textSize = r * 0.20f
+        canvas.drawText(if (t.door in d.doors.indices) d.doors[t.door] else "—", cx, cy + r * 0.05f, text)
+        // 時段：現在或下一個吉時
+        text.color = Color.LTGRAY
+        text.textSize = r * 0.075f
+        canvas.drawText(if (isNow) "${d.s("now")} ${target.range}" else "▸ ${target.range}", cx, cy + r * 0.22f, text)
+        // 下：計時
+        val bottom = when {
+            timerDone -> d.s("done")
+            timerEnd > 0 -> {
+                val left = ((timerEnd - System.currentTimeMillis()) / 1000).coerceAtLeast(0)
+                "%d:%02d  ■ %s".format(left / 60, left % 60, d.s("stop"))
+            }
+            d.timer -> d.s("start")
+            else -> "🔒 ${d.s("locked")}"
+        }
+        text.color = if (d.timer || timerDone) gold else Color.GRAY
+        fit(bottom, r * (if (d.timer || timerDone) 0.10f else 0.065f), maxW * 0.85f)
+        canvas.drawText(bottom, cx, cy + r * 0.44f, text)
+    }
+
+    /** 設定字級，超過 [maxW] 就縮小。 */
+    private fun fit(s: String, size: Float, maxW: Float) {
+        text.textSize = size
+        val w = text.measureText(s)
+        if (w > maxW) text.textSize = size * maxW / w
     }
 
     private fun drawLines(canvas: Canvas, lines: List<String>, cx: Float, cy: Float, lh: Float) {
