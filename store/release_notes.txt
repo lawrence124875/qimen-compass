@@ -1,5 +1,6 @@
 <zh-TW>
-奇門羅盤 1.10.3：
+奇門羅盤 1.10.4：
+• 手錶新增出行訣：選事類、看吉方與下一個吉時，面向吉方會震動（訂閱可在手錶計時）
 • 新增法文、義大利文、德文、土耳其文、波蘭文（介面、課程、問事、圖鑑）
 • 新手導覽：第一次開啟介紹羅盤、此刻、盤面、我的，可略過，設定裡可重看
 • 設定新增「為 App 評分」
@@ -11,10 +12,10 @@
 • 羅盤地圖可選時盤、日盤、月盤、年盤
 • 新增四堂課（五行生剋、五種盤分工、問事四步驟、居家心法）；圖鑑加八門宜忌與五行速查；點宮位看五行、擺放與化解；擇時新增道歉和解、拜見長輩、比賽、討債、宣傳；宅盤新增大門吉時與提醒
 • 羅盤地圖上的字更清楚；選過的地點可一鍵清除；目的地遇凶時附化解方式；出行訣各情境附涵蓋說明
-• 羅盤新增「建築座向」：大樓裡鋼筋、電箱干擾磁針時，在衛星地圖沿外牆畫一次線，之後手機貼牆按「對牆」就能準確找方位
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.10.3：
+奇门罗盘 1.10.4：
+• 手表新增出行诀：选事类、看吉方与下一个吉时，面向吉方会震动（订阅可在手表计时）
 • 新增法语、意大利语、德语、土耳其语、波兰语（界面、课程、问事、图鉴）
 • 新手导览：第一次打开介绍罗盘、此刻、盘面、我的，可跳过，设置里可重看
 • 设置新增“为 App 评分”
@@ -26,19 +27,19 @@
 • 罗盘地图可选时盘、日盘、月盘、年盘
 • 新增四堂课（五行生克、五种盘分工、问事四步骤、居家心法）；图鉴加八门宜忌与五行速查；点宫位看五行、摆放与化解；择时新增道歉和解、拜见长辈、比赛、讨债、宣传；宅盘新增大门吉时与提醒
 • 罗盘地图上的字更清楚；选过的地点可一键清除；目的地遇凶时附化解方式；出行诀各情境附涵盖说明
-• 罗盘新增「建筑座向」：大楼里钢筋、电箱干扰磁针时，在卫星地图沿外墙画一次线，之后手机贴墙按「对墙」就能准确找方位
 </zh-CN>
 <en-US>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Lucky Directions on Wear OS: pick a purpose, see the lucky direction and next lucky hour; the watch vibrates when you face it (timer for subscribers)
 • Now in French, Italian, German, Turkish and Polish (interface, lessons, questions, glossary)
 • Quick tour on first launch (skippable, replay it in Settings)
 • Rate this app in Settings
 • Back on the home screen now asks before exiting
 • Palace details and all bottom panels have a close button
-• On iPhone, map search now uses Apple Maps place search, so shops and landmarks are found too
 </en-US>
 <ja-JP>
-奇門コンパス 1.10.3：
+奇門コンパス 1.10.4：
+• Wear OS で出行訣：目的を選び、吉方位と次の吉時を表示。吉方位を向くと振動（タイマーは購読者向け）
 • フランス語・イタリア語・ドイツ語・トルコ語・ポーランド語に対応（画面、講座、問事、図鑑）
 • 初回起動時のはじめてガイド（スキップ可、設定から再表示）
 • 設定に「アプリを評価」を追加
@@ -49,10 +50,10 @@ Qimen Compass 1.10.3:
 • 羅盤・宅盤の盤面を上部に固定し、設定だけスクロール；「この方向を記録」を盤面の真下に
 • 羅盤地図で時・日・月・年盤を選択可
 • 新しい講座4つ。図鑑に八門の宜忌と五行早見表。宮をタップで五行・配置・化解。択時に謝罪・仲直りなど5場面。宅盤に玄関の吉時と通知
-• 羅盤地図の文字を見やすく；選んだ地点をワンタップで解除；目的地が凶の時の対処法；出行訣の各場面に適用範囲を表示
 </ja-JP>
 <ko-KR>
-기문 나침반 1.10.3:
+기문 나침반 1.10.4:
+• Wear OS 출행결: 목적을 고르면 길한 방향과 다음 길시를 표시, 그 방향을 향하면 진동(타이머는 구독자용)
 • 프랑스어·이탈리아어·독일어·터키어·폴란드어 지원(화면, 강좌, 문사, 도감)
 • 처음 실행 시 사용 안내(건너뛰기 가능, 설정에서 다시 보기)
 • 설정에 '앱 평가하기' 추가
@@ -65,105 +66,99 @@ Qimen Compass 1.10.3:
 • 새 강의 4개, 도감에 팔문 의기와 오행 요약표, 궁을 눌러 오행·배치·화해법 보기, 택시에 사과·화해 등 5가지 상황, 택반에 현관 길시와 알림
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.10.3:
+La bàn Kỳ Môn 1.10.4:
+• Xuất Hành Quyết trên Wear OS: chọn việc, xem hướng tốt và giờ tốt kế tiếp; đồng hồ rung khi quay đúng hướng (hẹn giờ cho người đăng ký)
 • Thêm tiếng Pháp, Ý, Đức, Thổ Nhĩ Kỳ và Ba Lan (giao diện, bài học, hỏi việc, từ điển)
 • Hướng dẫn nhanh khi mở lần đầu (có thể bỏ qua, xem lại trong Cài đặt)
 • Thêm Đánh giá ứng dụng trong Cài đặt
 • Nhấn Quay lại ở màn hình chính sẽ hỏi trước khi thoát
 • Giải thích cung và mọi bảng dưới đều có nút đóng
-• Trên iPhone, tìm kiếm bản đồ dùng Apple Maps nên tìm được cả cửa hàng, địa danh
 </vi>
 <es-ES>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Direcciones favorables en Wear OS: elige el propósito y ve la dirección y la próxima hora favorables; vibra al mirar hacia ella (temporizador para suscriptores)
 • Ahora en francés, italiano, alemán, turco y polaco (interfaz, lecciones, preguntas, glosario)
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
 • Atrás en la pantalla principal pide confirmar antes de salir
-• Los detalles del palacio y todos los paneles inferiores tienen botón de cerrar
-• En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 </es-ES>
 <es-US>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Direcciones favorables en Wear OS: elige el propósito y ve la dirección y la próxima hora favorables; vibra al mirar hacia ella (temporizador para suscriptores)
 • Ahora en francés, italiano, alemán, turco y polaco (interfaz, lecciones, preguntas, glosario)
 • Recorrido rápido al abrir por primera vez (se puede omitir y repetir en Ajustes)
 • Valorar la app en Ajustes
 • Atrás en la pantalla principal pide confirmar antes de salir
-• Los detalles del palacio y todos los paneles inferiores tienen botón de cerrar
-• En iPhone, la búsqueda usa Apple Maps y encuentra también tiendas y lugares
 </es-US>
 <pt-BR>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Direções favoráveis no Wear OS: escolha o propósito e veja a direção e a próxima hora favoráveis; vibra ao apontar para ela (temporizador para assinantes)
 • Agora em francês, italiano, alemão, turco e polonês (interface, lições, perguntas, glossário)
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
 • Voltar na tela inicial pede confirmação antes de sair
 • Detalhes do palácio e todos os painéis inferiores têm botão de fechar
-• No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Direções favoráveis no Wear OS: escolha o propósito e veja a direção e a próxima hora favoráveis; vibra ao apontar para ela (temporizador para assinantes)
 • Agora em francês, italiano, alemão, turco e polaco (interface, lições, perguntas, glossário)
 • Tour rápido na primeira abertura (pode pular e rever em Ajustes)
 • Avaliar o app em Ajustes
 • Voltar na tela inicial pede confirmação antes de sair
 • Detalhes do palácio e todos os painéis inferiores têm botão de fechar
-• No iPhone, a busca usa o Apple Maps e encontra lojas e pontos de referência
 </pt-PT>
 <id>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• Arah Baik di Wear OS: pilih tujuan, lihat arah baik dan jam baik berikutnya; jam bergetar saat menghadap arah itu (timer untuk pelanggan)
 • Kini tersedia dalam bahasa Prancis, Italia, Jerman, Turki, dan Polandia (antarmuka, pelajaran, tanya, glosarium)
 • Tur singkat saat pertama dibuka (bisa dilewati, ulangi di Pengaturan)
 • Beri nilai aplikasi di Pengaturan
 • Tombol Kembali di layar utama meminta konfirmasi sebelum keluar
-• Penjelasan istana dan semua panel bawah punya tombol tutup
-• Di iPhone, pencarian peta memakai Apple Maps sehingga toko dan landmark juga ditemukan
 </id>
 <th>
-Qimen Compass 1.10.3:
+Qimen Compass 1.10.4:
+• ทิศมงคลบน Wear OS: เลือกเรื่อง ดูทิศมงคลและยามมงคลถัดไป นาฬิกาสั่นเมื่อหันไปทิศนั้น (จับเวลาสำหรับสมาชิก)
 • รองรับภาษาฝรั่งเศส อิตาลี เยอรมัน ตุรกี และโปแลนด์ (หน้าจอ บทเรียน ถามเรื่อง อภิธานศัพท์)
 • แนะนำการใช้งานเมื่อเปิดครั้งแรก (ข้ามได้ ดูซ้ำในการตั้งค่า)
 • เพิ่ม “ให้คะแนนแอป” ในการตั้งค่า
 • กดย้อนกลับที่หน้าหลักจะถามก่อนออก
 • คำอธิบายวังและแผงด้านล่างทุกแผงมีปุ่มปิด
 • บน iPhone การค้นหาแผนที่ใช้ Apple Maps หาร้านและแลนด์มาร์กได้
-• ปรับปรุงการค้นหาแผนที่: เรียงตามระยะทาง แชร์หรือวางลิงก์ Google Maps เพื่อปักหมุดได้ (มีคำอธิบาย)
 </th>
 <ar>
-بوصلة تشيمن 1.10.3:
+بوصلة تشيمن 1.10.4:
+• الاتجاهات الميمونة على Wear OS: اختر الغرض واعرف الاتجاه والساعة الميمونة التالية، وتهتز الساعة عند مواجهته (المؤقت للمشتركين)
 • متوفر الآن بالفرنسية والإيطالية والألمانية والتركية والبولندية (الواجهة والدروس والأسئلة والمسرد)
 • جولة سريعة عند أول تشغيل (يمكن تخطيها وإعادتها من الإعدادات)
 • قيّم التطبيق من الإعدادات
 • زر الرجوع في الشاشة الرئيسية يطلب التأكيد قبل الخروج
 • شرح القصر وكل اللوحات السفلية بها زر إغلاق
-• على iPhone يستخدم البحث خرائط Apple فيعثر على المتاجر والمعالم أيضًا
-• بحث أفضل في الخريطة: نتائج حسب المسافة، ومشاركة أو لصق رابط خرائط Google لتحديد المكان (مع شرح)
 </ar>
 <fr-FR>
-Boussole Qimen 1.10.3 :
+Boussole Qimen 1.10.4 :
+• Directions favorables sur Wear OS : choisissez l’objectif, voyez la direction et la prochaine heure favorables ; la montre vibre face à elle (minuteur pour abonnés)
 • L'application est maintenant en français : interface, 17 leçons, questions et glossaire
 • Boussole Qimen : les huit portes tournent avec votre téléphone, avec orientation par le bâtiment à l'intérieur
 • Choix des dates (18 situations), almanach quotidien, couleurs du jour, carte natale et cycles de chance
-• Neuf palais de la maison, objets porte-bonheur et remèdes, widget d'écran d'accueil
-• Visite guidée au premier lancement
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.10.3:
+Bussola Qimen 1.10.4:
+• Direzioni favorevoli su Wear OS: scegli lo scopo, vedi direzione e prossima ora favorevoli; l’orologio vibra quando sei rivolto verso di essa (timer per abbonati)
 • L'app è ora in italiano: interfaccia, 17 lezioni, domande e glossario
 • Bussola Qimen: le otto porte ruotano con il telefono, con orientamento dell'edificio al chiuso
 • Scelta delle date (18 situazioni), almanacco quotidiano, colori del giorno, carta natale e cicli di fortuna
-• Nove palazzi della casa, oggetti portafortuna e rimedi, widget per la schermata Home
-• Tour guidato al primo avvio
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.10.3:
+Qimen-Kompass 1.10.4:
+• Glücksrichtungen auf Wear OS: Anliegen wählen, Glücksrichtung und nächste günstige Stunde sehen; die Uhr vibriert in Blickrichtung (Timer für Abonnenten)
 • Die App ist jetzt auf Deutsch: Oberfläche, 17 Lektionen, Fragen und Glossar
 • Qimen-Kompass: Die acht Tore drehen sich mit dem Handy, mit Gebäudeausrichtung für Innenräume
 • Terminwahl (18 Anlässe), tägliches Almanach, Glücksfarben, Geburtshoroskop und Glückszyklen
-• Neun Paläste fürs Zuhause, Glücksgegenstände und Abhilfen, Startbildschirm-Widget
-• Kurze Einführung beim ersten Start
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.10.3:
+Qimen Pusulası 1.10.4:
+• Wear OS’ta Uğurlu Yönler: amacı seçin, uğurlu yönü ve sonraki uğurlu saati görün; o yöne dönünce saat titrer (zamanlayıcı abonelere)
 • Uygulama artık Türkçe: arayüz, 17 ders, sorular ve sözlük
 • Qimen Pusulası: sekiz kapı telefonunuzla döner, iç mekân için bina yönü
 • Gün seçimi (18 durum), günlük almanak, uğurlu renkler, doğum haritası ve şans döngüleri
@@ -171,10 +166,9 @@ Qimen Pusulası 1.10.3:
 • İlk açılışta hızlı tur
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.10.3:
+Kompas Qimen 1.10.4:
+• Pomyślne kierunki na Wear OS: wybierz cel, zobacz pomyślny kierunek i następną pomyślną godzinę; zegarek wibruje po zwróceniu się w tę stronę (minutnik dla subskrybentów)
 • Aplikacja jest teraz po polsku: interfejs, 17 lekcji, pytania i słowniczek
 • Kompas Qimen: osiem bram obraca się razem z telefonem, z kierunkiem budynku w pomieszczeniach
 • Wybór dat (18 sytuacji), codzienny almanach, szczęśliwe kolory, horoskop urodzeniowy i cykle szczęścia
-• Dziewięć pałaców domu, przedmioty na szczęście i środki zaradcze, widżet na ekranie głównym
-• Krótki przewodnik przy pierwszym uruchomieniu
 </pl-PL>
