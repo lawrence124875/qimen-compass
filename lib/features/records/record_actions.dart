@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,6 +11,7 @@ import '../../app/services.dart';
 import '../../core/records/record_store.dart';
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
+import '../../services/rate_app.dart';
 import '../../shared/premium/paywall_page.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../../shared/widgets/qm_sheet.dart';
@@ -58,6 +60,7 @@ Future<bool> saveRecord(
     if (!ok) text = '$text\n${l.recordRemindDenied}';
   }
   messenger.showSnackBar(SnackBar(content: Text(text)));
+  unawaited(RateApp.afterPositive()); // 完成一次判讀並存下：條件到了才請求評分
   return true;
 }
 

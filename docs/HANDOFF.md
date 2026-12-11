@@ -105,6 +105,7 @@
 - 其他：應驗統計上鎖；課程 `CourseAccess.paywallEnabled = true`（main.dart 同步訂閱狀態）；推播則數上限 `TravelReminders.maxPerDay`；安裝後第 3、7 天各提示一次年訂 7 天試用（`trial_prompt.dart`）
 - Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`；功能開關另有 `qm_feature_family／alerts／wear`
 - 訂閱：去除廣告與以上全部。Play 商品 `qm_premium_monthly`（基本方案 monthly，USD 3.99／TWD 99）、`qm_premium_yearly`（yearly，USD 24.99／TWD 590，優惠 `trial-7d-yearly` 7 天試用），與謙卦同價。RevenueCat 專案 `qimen`：權限 `premium`、Offering `default`（$rc_monthly、$rc_annual）
+- 評分邀請（2026-12-11 改，`lib/services/rate_app.dart`）：開 App 只記使用天數；存下紀錄後、回顧選「應驗」後才請求（用滿 5 天、安裝滿 7 天、間隔 120 天）。不給任何評分獎勵。
 
 ## 11. 待決事項
 - [x] App 名稱：奇門羅盤／Qimen Compass（2026-11-18 定案）

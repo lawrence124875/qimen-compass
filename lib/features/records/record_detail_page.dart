@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../app/home_page.dart' show ChartInfo;
@@ -7,6 +9,7 @@ import '../../app/widgets/chart_board.dart';
 import '../../core/records/record_store.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
+import '../../services/rate_app.dart';
 import '../divination/divination_journal.dart';
 import '../divination/reading_page.dart';
 import 'record_list_page.dart';
@@ -52,6 +55,8 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
     await s.records.save(_r);
     if (first) s.analytics.log('qm_record_outcome', {'kind': _r.kind.name, 'outcome': _outcome!.name});
     if (mounted) Navigator.of(context).pop();
+    // 回顧說「應驗」＝心情好的時刻，條件到了才請求評分
+    if (first && _outcome == RecordOutcome.matched) unawaited(RateApp.afterPositive());
   }
 
   @override
