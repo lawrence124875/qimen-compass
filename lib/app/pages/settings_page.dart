@@ -165,7 +165,8 @@ class SettingsPage extends StatelessWidget {
                   subtitle: Text(l.wearSub),
                   onTap: () async {
                     final messenger = ScaffoldMessenger.of(context);
-                    final n = await WearSync.sync(l, locked: sv.limits.wearPremium && !sv.isPremium);
+                    final n = await WearSync.sync(l,
+                        locked: sv.limits.wearPremium && !sv.isPremium, timer: !sv.limits.wearTravelPremium || sv.isPremium);
                     messenger.showSnackBar(SnackBar(content: Text(n > 0 ? l.wearSynced : l.wearNoWatch)));
                   },
                 ),
