@@ -117,5 +117,5 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- 手錶出行訣（2026-12-11，PR #75 已合併到 main）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時維持訂閱限定（Lawrence 12-11 決定，`qm_wear_travel_premium`＝1 不改）。手錶不計步；計時只在 App 開著時進行。**尚未送審**：等前一版（1.10.2 含手錶版）審查完成後，再上傳含此功能的新版手錶 AAB 送審。
+- 手錶出行訣（2026-12-11，PR #75 已合併到 main）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時維持訂閱限定（Lawrence 12-11 決定，`qm_wear_travel_premium`＝1 不改）。手錶不計步；計時只在 App 開著時進行。版本名稱 2026-12-11 改為 **1.10.4**（pubspec、store/release_notes.txt 各語首行改寫為手錶出行訣），建置在 qimen-content Release。**尚未送審**：等前一版審查完成後，再由 Lawrence 決定上傳 1.10.4 手機＋手錶 AAB 送審。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
