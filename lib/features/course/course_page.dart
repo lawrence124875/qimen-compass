@@ -12,6 +12,7 @@ import '../travel/travel_page.dart';
 import '../zeshi/zeshi_page.dart';
 import '../lucky/glossary_page.dart';
 import 'course.dart';
+import '../bazhai/bazhai_page.dart';
 
 /// 課程目錄：課程名稱、簡介、各課（免費標記、已讀、鎖定）。
 class CoursePage extends StatefulWidget {
@@ -145,6 +146,8 @@ class LessonPage extends StatelessWidget {
         MePage.openPeek(context, 'house', (locked) => HousePage(locked: locked));
       case CourseActionType.glossary:
         nav.push(MaterialPageRoute<void>(builder: (_) => const GlossaryPage()));
+      case CourseActionType.bazhai:
+        MePage.openPeek(context, 'bazhai', (locked) => BaZhaiPage(locked: locked));
     }
   }
 

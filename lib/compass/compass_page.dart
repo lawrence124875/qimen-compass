@@ -21,6 +21,8 @@ import 'north_mode_sheet.dart';
 import '../app/services.dart';
 import '../features/map/map_page.dart';
 import '../features/personal/profile.dart';
+import '../features/bazhai/bazhai_page.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../shared/widgets/result_card.dart';
 
 /// 奇門羅盤（HANDOFF §4）：八門盤依手機朝向反向旋轉，對準現實方位。
@@ -76,6 +78,31 @@ class _CompassPageState extends State<CompassPage> {
   /// 盤面用哪一種盤（時／日／月／年）；時盤以外不做換盤倒數。
   PanUnit _unit = PanUnit.hour;
 
+  /// 八宅圖層（HANDOFF §13，免費）：用自己的命卦為八個扇區著色。[_bzKua] 為 null＝缺生日或性別。
+  static const _kBz = 'qm_compass_bazhai';
+  bool _bzOn = false;
+  int? _bzKua;
+  BaZhaiStar? _lastBz;
+
+  Future<void> _loadBz() async {
+    final prefs = await SharedPreferences.getInstance();
+    final p = await Profile.load();
+    final b = p?.birthInstant;
+    final kua = b == null || p?.male == null
+        ? null
+        : BaZhai.kuaOf(b, male: p!.male!, settings: AppSettings.instance.timeSettingsAt(b));
+    if (!mounted) return;
+    setState(() {
+      _bzOn = prefs.getBool(_kBz) ?? false;
+      _bzKua = kua;
+    });
+  }
+
+  Future<void> _setBz(bool on) async {
+    setState(() => _bzOn = on);
+    await (await SharedPreferences.getInstance()).setBool(_kBz, on);
+  }
+
   QimenChart _computeAt(DateTime t) => _engine.compute(t,
       settings: AppSettings.instance.timeSettingsAt(t), method: AppSettings.instance.juMethod, unit: _unit);
 
@@ -86,6 +113,7 @@ class _CompassPageState extends State<CompassPage> {
     _refreshCharts();
     _loadPrefs();
     _loadNatal();
+    _loadBz();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       final at = _nextAt;
@@ -360,7 +388,14 @@ class _CompassPageState extends State<CompassPage> {
       body: SafeArea(
         child: LayoutBuilder(builder: (context, box) {
           final wide = box.maxWidth > box.maxHeight && box.maxWidth > 600;
-          final dial = CompassDial(chart: chart, heading: heading ?? 0, target: _target, targetPalace: _palaceTarget, live: heading != null);
+          final bzOn = _bzOn && _bzKua != null && AppServices.of(context).featureEnabled('bazhai');
+          final dial = CompassDial(
+              chart: chart,
+              heading: heading ?? 0,
+              target: _target,
+              targetPalace: _palaceTarget,
+              live: heading != null,
+              bazhai: bzOn ? BaZhai.starsOf(_bzKua!) : null);
           final panel = _panel(context, heading, chart);
           if (wide) {
             return Row(children: [
@@ -407,6 +442,15 @@ class _CompassPageState extends State<CompassPage> {
           style: theme.textTheme.titleLarge,
         ),
       ));
+      if (_bzOn && _bzKua != null && AppServices.of(context).featureEnabled('bazhai')) {
+        final star = BaZhai.starsOf(_bzKua!)[palaceAtBearing(heading)]!;
+        if (star != _lastBz) {
+          if (_lastBz != null && star.good) HapticFeedback.selectionClick();
+          _lastBz = star;
+        }
+        widgets.add(Text(l.bzAhead(l.bzStarName(star), l.bzGrade(star)),
+            textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(color: context.qm.luck(star.luck))));
+      }
       widgets.add(Text(
           '${_dirLabel(l, palaceAtBearing(heading))} ${heading.round()}° · ${_showsMagnetic ? l.compassMagneticNorth : l.compassTrueNorth}',
           textAlign: TextAlign.center, style: theme.textTheme.bodyMedium));
@@ -431,6 +475,34 @@ class _CompassPageState extends State<CompassPage> {
         _refreshCharts();
       }),
     ));
+
+    // 八宅圖層開關（缺生日或性別時提示先設定，不猜）
+    if (AppServices.of(context).featureEnabled('bazhai')) {
+      widgets.add(SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: Text(l.bzCompassLayer),
+        subtitle: Text(_bzKua == null
+            ? l.bzCompassNeedProfile
+            : '${l.bzKua(bzGuaHanzi(_bzKua!), '$_bzKua')}・${l.bzGroup(_bzKua!)}'),
+        value: _bzOn && _bzKua != null,
+        onChanged: (v) async {
+          if (_bzKua == null) {
+            final p = await Profile.load();
+            if (!mounted) return;
+            if (p == null) {
+              await editProfile(context, null);
+            } else {
+              final g = await pickGender(context, p.male);
+              if (g != null) await p.withGender(g).save();
+            }
+            await _loadBz();
+            if (_bzKua != null) await _setBz(true);
+            return;
+          }
+          await _setBz(v);
+        },
+      ));
+    }
 
     // 北方基準：三個按鈕直接放在盤面下方，附一行說明；「?」開完整說明與地點管理
     widgets.add(const SizedBox(height: 8));
@@ -703,7 +775,17 @@ String _dirLabel(AppLocalizations l, int palace) => switch (palace) {
 /// 羅盤盤面（八門扇形隨方向轉、指針固定朝上）；地圖頁也疊同一個盤面。
 class CompassDial extends StatelessWidget {
   const CompassDial(
-      {super.key, required this.chart, required this.heading, this.target, this.targetPalace, required this.live, this.backdrop});
+      {super.key,
+      required this.chart,
+      required this.heading,
+      this.target,
+      this.targetPalace,
+      required this.live,
+      this.backdrop,
+      this.bazhai});
+
+  /// 八宅圖層：宮位 → 八星；有值時扇區改依八星吉凶著色、主字改成星名。
+  final Map<int, BaZhaiStar>? bazhai;
 
   /// 盤面底色（疊在地圖上時用半透明底色讓字看得清楚）。
   final Color? backdrop;
@@ -735,6 +817,7 @@ class CompassDial extends StatelessWidget {
           dirs: {for (final p in palaceBearing.keys) p: '${_dirLabel(l, p)}·${palaceElement[p]!.zh}'},
           live: live,
           backdrop: backdrop,
+          bazhai: bazhai == null ? null : {for (final e in bazhai!.entries) e.key: (bzHanzi(e.value), e.value.luck)},
         ),
       ),
     );
@@ -754,8 +837,11 @@ class _DialPainter extends CustomPainter {
     required this.dirs,
     required this.live,
     this.backdrop,
+    this.bazhai,
   });
 
+  /// 宮位 → （星名漢字、吉凶）。
+  final Map<int, (String, Luck)>? bazhai;
   final Color? backdrop;
   final QimenChart chart;
   final double heading;
@@ -789,7 +875,8 @@ class _DialPainter extends CustomPainter {
     for (final e in palaceBearing.entries) {
       final p = chart[e.key];
       final door = p.door!;
-      final color = qm.luck(door.luck);
+      final bz = bazhai?[e.key];
+      final color = qm.luck(bz?.$2 ?? door.luck);
       final start = _rad(e.value - 22.5 - 90);
       final sweep = _rad(45);
       final isTarget = e.key == tp;
@@ -813,7 +900,7 @@ class _DialPainter extends CustomPainter {
       // 文字沿半徑排列，字頭朝外。
       canvas.save();
       canvas.rotate(_rad(e.value));
-      _text(canvas, door.zh, Offset(0, -r * 0.62), r * 0.13, color, bold: true);
+      _text(canvas, bz?.$1 ?? door.zh, Offset(0, -r * 0.62), r * 0.13, color, bold: true);
       _text(canvas, '${p.name}${e.key}', Offset(0, -r * 0.83), r * 0.075, text);
       _text(canvas, dirs[e.key]!, Offset(0, -r * 0.43), r * 0.07, text.withValues(alpha: 0.7));
       canvas.restore();
@@ -877,5 +964,5 @@ class _DialPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DialPainter old) =>
-      old.heading != heading || old.chart != chart || old.target != target || old.targetPalace != targetPalace || old.qm != qm || old.live != live || old.backdrop != backdrop;
+      old.heading != heading || old.chart != chart || old.target != target || old.targetPalace != targetPalace || old.qm != qm || old.live != live || old.backdrop != backdrop || old.bazhai?.length != bazhai?.length;
 }

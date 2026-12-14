@@ -17,7 +17,8 @@ enum CourseActionType {
   zeshi, // 擇時分頁
   divination, // 問事
   house, // 宅盤
-  glossary; // 圖鑑
+  glossary, // 圖鑑
+  bazhai; // 我的命卦（八宅）
 
   static CourseActionType? parse(String? s) {
     for (final t in values) {
