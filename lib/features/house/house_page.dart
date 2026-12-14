@@ -55,7 +55,7 @@ class _HousePageState extends State<HousePage> {
   /// 本命盤（有生日時）；宅盤標出與你相合的宮、推薦房間座位。
   NatalReading? _natal;
 
-  /// 八宅模式（HANDOFF §15）：同一個中心點與房間，改用命卦的八星判讀。
+  /// 八宅模式（HANDOFF §13）：同一個中心點與房間，改用命卦的八星判讀。
   bool _bz = false;
   List<BzPerson>? _bzPeople;
   String _bzSel = 'me';

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/l10n.dart';
 
-/// 八宅說明與建議（HANDOFF §15）。內容在 qimen-content `app/bazhai/<語言>.json`，CI 複製到 `assets/content/bazhai/`。
+/// 八宅說明與建議（HANDOFF §13）。內容在 qimen-content `app/bazhai/<語言>.json`，CI 複製到 `assets/content/bazhai/`。
 /// 缺語言退回 en；讀不到時回傳 null（畫面只顯示 App 內的簡短文字）。
 class BaZhaiContent {
   BaZhaiContent._(this._m);

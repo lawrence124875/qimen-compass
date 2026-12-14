@@ -9,7 +9,7 @@ import '../family/family_store.dart';
 import '../personal/profile.dart';
 import 'bazhai_content.dart';
 
-/// 八宅命卦（HANDOFF §15）：我的命卦頁、說明頁、共用文字。
+/// 八宅命卦（HANDOFF §13）：我的命卦頁、說明頁、共用文字。
 
 const _hans = {'生氣': '生气', '天醫': '天医', '禍害': '祸害', '絕命': '绝命'};
 

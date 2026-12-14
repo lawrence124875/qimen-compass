@@ -63,6 +63,7 @@
 - 走路、跑步模式：15–30 分鐘計時加計步（`pedometer`）
 - 喝水法：在吉方靜置水杯的計時提醒
 - 吉時推播（`flutter_local_notifications`）
+- 手錶出行訣（2026-12-11，PR #75 已合併到 main）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時維持訂閱限定（Lawrence 12-11 決定，`qm_wear_travel_premium`＝1 不改）。手錶不計步；計時只在 App 開著時進行。
 
 ## 6. 宅盤九宮（V1.5）
 - 找門位只需要「中心點＋正北」；坐向只影響宅命判讀
@@ -104,7 +105,7 @@
 - 1.2.0 新功能：免費＝今日吉色（日干＋日支五行等權排序，1.10.5 起；個人吉色改用本命日主）、發訊息時機、神煞與十二長生圖鑑；訂閱＝個人吉色（`requirePremium('lucky_personal')`）、擇時靜坐冥想／營業時段（沿用擇時 peek）、開運擺件與化解（宅盤內）、談判座位與朝向化解（朝向內）
 - 1.3.0 新功能：家人盤免費，免費版可存 `qm_free_family_max`（預設 1）位家人、訂閱無限；節氣與重要日提醒免費，「日沖家人生年」那一行訂閱才有（`qm_free_alert_clash`=1 改免費）；手錶羅盤預設免費（`qm_wear_premium`=1 改訂閱，手錶顯示「訂閱後可用」）
 - 其他：應驗統計上鎖；課程 `CourseAccess.paywallEnabled = true`（main.dart 同步訂閱狀態）；推播則數上限 `TravelReminders.maxPerDay`；安裝後第 3、7 天各提示一次年訂 7 天試用（`trial_prompt.dart`）
-- Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`、`qm_wear_travel_premium`（1＝手錶出行訣計時需訂閱，預設 1）；功能開關另有 `qm_feature_family／alerts／wear`
+- Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`、`qm_wear_travel_premium`（1＝手錶出行訣計時需訂閱，預設 1）；功能開關另有 `qm_feature_family／alerts／wear／bazhai`
 - 訂閱：去除廣告與以上全部。Play 商品 `qm_premium_monthly`（基本方案 monthly，USD 3.99／TWD 99）、`qm_premium_yearly`（yearly，USD 24.99／TWD 590，優惠 `trial-7d-yearly` 7 天試用），與謙卦同價。RevenueCat 專案 `qimen`：權限 `premium`、Offering `default`（$rc_monthly、$rc_annual）
 - 評分邀請（2026-12-11 改，`lib/services/rate_app.dart`）：開 App 只記使用天數；存下紀錄後、回顧選「應驗」後才請求（用滿 5 天、安裝滿 7 天、間隔 120 天）。不給任何評分獎勵。
 
@@ -117,5 +118,13 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- 手錶出行訣（2026-12-11，PR #75 已合併到 main）：WearSync 資料 v2，每時辰附五事類吉方 `x`、`events`、`levels`、`timer`；手錶點一下進出行訣頁（上換事類、中回羅盤、下 15 分計時），非吉時顯示下一個吉時，面向吉方震動、計時結束長震。方位免費，計時維持訂閱限定（Lawrence 12-11 決定，`qm_wear_travel_premium`＝1 不改）。手錶不計步；計時只在 App 開著時進行。版本名稱 2026-12-11 改為 **1.10.4**（pubspec、store/release_notes.txt 各語首行改寫為手錶出行訣），建置在 qimen-content Release。**尚未送審**：等前一版審查完成後，再由 Lawrence 決定上傳 1.10.4 手機＋手錶 AAB 送審。
+- 1.11.0（八宅命卦＋今日吉色改進 #78）：合併後出 Android（_free／_personal／_play.aab／手錶）與 iOS 私人版，上傳 Play 並送審（Lawrence 12-14 指示）。正式版仍需用 Chrome 建版本（服務帳戶無正式版權限）。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
+
+## 13. 八宅命卦（1.11.0，2026-12-14）
+- 定位：與奇門宅盤（依時間起盤）並存、不取代。八宅只看出生年（立春為界）與性別，四吉四凶方位一輩子固定。
+- 引擎 `lib/engine/bazhai.dart`（純 Dart）：`BaZhai.kuaOfYear`（男 (2−r) mod 9、女 (r+4) mod 9，r＝年%9；0→9；5 男寄坤 2、女寄艮 8）、`pillarYear`（年柱干支對回西元年，立春前算前一年）、`starsOf`／`palaceOf`（八方表，宮位＝洛書數）、`isEast`、`houseKua`（坐方宮位＝宅卦）、`matches`。測試 `test/engine/bazhai_test.dart`。
+- 介面（`lib/features/bazhai/`）：「我」頁「我的命卦」（`BaZhaiPage`，peek 功能 id `bazhai`）；說明頁 `BaZhaiGuidePage` 三分頁「認識八宅｜選房子｜現有房子」；宅盤頂部「奇門｜八宅」切換（同一中心點、房間、平面圖，扇區改標八星，`bzSectorLabels`），可選自己或家人；羅盤「八宅圖層」開關（`qm_compass_bazhai`，`CompassDial.bazhai`，前方顯示星名）；家人盤每位家人可設性別（`FamilyMember.male`，JSON `g`）並從選單看命卦；課程第 18 課 `bazhai`（action type `bazhai`）。沒設性別一律提示先設定，不猜。
+- 免費：命卦、東西四命、最佳方位（生氣）、八方表星名與等級、羅盤八宅圖層、命卦／東西四命說明與常見問題。訂閱（peekPremium＋PremiumLockCard，第一次完整體驗）：八方詳解（適合／不適合）、兩種用法擺設建議、宅盤八宅房間判讀、宅命相配、家人命卦。宅盤內八宅鎖定沿用宅盤的 `locked`。
+- 內容：qimen-content `app/bazhai/<語言>.json`（16 語，結構見該資料夾 README；`test/meaning/bazhai_content_test.dart` 檢查）。Remote Config `qm_feature_bazhai`（預設開）。
+- 商店：`tools/store/aso_listing_bazhai.py` 在居家風水段插入八宅一行，超過 4000 字的語言拿掉該段最後一行（搬家方位）。

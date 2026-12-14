@@ -78,7 +78,7 @@ class _CompassPageState extends State<CompassPage> {
   /// 盤面用哪一種盤（時／日／月／年）；時盤以外不做換盤倒數。
   PanUnit _unit = PanUnit.hour;
 
-  /// 八宅圖層（HANDOFF §15，免費）：用自己的命卦為八個扇區著色。[_bzKua] 為 null＝缺生日或性別。
+  /// 八宅圖層（HANDOFF §13，免費）：用自己的命卦為八個扇區著色。[_bzKua] 為 null＝缺生日或性別。
   static const _kBz = 'qm_compass_bazhai';
   bool _bzOn = false;
   int? _bzKua;
@@ -91,7 +91,8 @@ class _CompassPageState extends State<CompassPage> {
     final kua = b == null || p?.male == null
         ? null
         : BaZhai.kuaOf(b, male: p!.male!, settings: AppSettings.instance.timeSettingsAt(b));
-    if (mounted) setState(() {
+    if (!mounted) return;
+    setState(() {
       _bzOn = prefs.getBool(_kBz) ?? false;
       _bzKua = kua;
     });
