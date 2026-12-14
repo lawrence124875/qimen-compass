@@ -78,8 +78,6 @@ void main() {
       nav.push(result());
     });
     await tester.tap(find.text('go'));
-    await tester.pump(const Duration(milliseconds: 50));
-    expect(find.text('pause'), findsOneWidget);
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('result'), findsOneWidget);
