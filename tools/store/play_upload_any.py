@@ -5,7 +5,8 @@
 服務帳戶沒有正式版權限：先傳內部測試軌，再到 Play Console 正式版「從程式庫新增」並送審。
   SA=... PKG=com.lclab.qiangua TRACKS=internal STATUS=completed CHECK_ONLY=false python3 play_upload_any.py app.aab
 """
-import json, os, sys
+import json, os, socket, sys
+socket.setdefaulttimeout(900)  # 120 MB 以上的 AAB 上傳會超過預設逾時
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
