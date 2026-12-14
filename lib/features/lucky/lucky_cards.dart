@@ -129,7 +129,7 @@ class _LuckyColorCardState extends State<LuckyColorCard> {
     } else {
       final s = AppSettings.instance;
       final birth = BirthInfo.fromInstant(p.birthInstant, settings: s.timeSettingsAt(p.birthInstant));
-      final (best, worst) = c.personal(birth.year.stem);
+      final (best, worst) = c.personal(birth.day.stem);
       personal = Column(children: [
         row(l.luckyPersonal, best, color: qm.primary, bold: true),
         row(l.luckyPersonalAvoid, worst, color: qm.bad),
