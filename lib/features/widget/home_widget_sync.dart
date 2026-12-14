@@ -219,11 +219,11 @@ class QimenHomeWidget {
       final c = LuckyColors.ofDay(a.day);
       colors.add(entry(date, end, l.luckyTitle, colorName(c.of(ColorRank.great)),
           sub: [
-            l.labelValue(l.luckyWealth, colorName(c.of(ColorRank.wealth))),
+            l.labelValue(l.luckyGood, colorName(c.of(ColorRank.good))),
             l.labelValue(l.luckyAvoid, colorName(c.of(ColorRank.avoid))),
           ].join(l.separator)));
       if (premium && birth != null) {
-        final (b, w) = c.personal(birth.year.stem);
+        final (b, w) = c.personal(birth.day.stem);
         pcolors.add(entry(date, end, l.luckyPersonal, colorName(b), sub: l.labelValue(l.luckyPersonalAvoid, colorName(w))));
       }
     }

@@ -101,7 +101,7 @@
   - 看廣告解鎖（`AdUnlock`）：問事、擇時詳解（本次進入有效）、今日個人運（當天有效），每項每天 `qm_free_ad_unlock_per_day`（預設 1，0＝關）。一次性功能不給看廣告。
   - 續訂點：本命報告流月（未來 12 個節）；宅盤流月提醒 `HouseMonthReminder`（訂閱、節前一晚、id 1310–1312、有存宅盤才排）；訂閱戶每日提醒多一行個人吉時（`DailyReminder.premium`）。
 - 「先給等級、詳解需訂閱」（`peekPremium` ＋ `PremiumLockCard`）：問事（決斷與等級可看，方位、應期、宜忌、盤面上鎖；免費重看紀錄也上鎖）、擇時（時間與等級可看，方位、理由、盤面、行事曆、存紀錄上鎖）
-- 1.2.0 新功能：免費＝今日吉色（日干五行）、發訊息時機、神煞與十二長生圖鑑；訂閱＝個人吉色（`requirePremium('lucky_personal')`）、擇時靜坐冥想／營業時段（沿用擇時 peek）、開運擺件與化解（宅盤內）、談判座位與朝向化解（朝向內）
+- 1.2.0 新功能：免費＝今日吉色（日干＋日支五行等權排序，1.10.5 起；個人吉色改用本命日主）、發訊息時機、神煞與十二長生圖鑑；訂閱＝個人吉色（`requirePremium('lucky_personal')`）、擇時靜坐冥想／營業時段（沿用擇時 peek）、開運擺件與化解（宅盤內）、談判座位與朝向化解（朝向內）
 - 1.3.0 新功能：家人盤免費，免費版可存 `qm_free_family_max`（預設 1）位家人、訂閱無限；節氣與重要日提醒免費，「日沖家人生年」那一行訂閱才有（`qm_free_alert_clash`=1 改免費）；手錶羅盤預設免費（`qm_wear_premium`=1 改訂閱，手錶顯示「訂閱後可用」）
 - 其他：應驗統計上鎖；課程 `CourseAccess.paywallEnabled = true`（main.dart 同步訂閱狀態）；推播則數上限 `TravelReminders.maxPerDay`；安裝後第 3、7 天各提示一次年訂 7 天試用（`trial_prompt.dart`）
 - Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`、`qm_wear_travel_premium`（1＝手錶出行訣計時需訂閱，預設 1）；功能開關另有 `qm_feature_family／alerts／wear`

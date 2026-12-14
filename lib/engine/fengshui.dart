@@ -9,11 +9,11 @@ Element _genBy(Element e) => Element.values[(e.index + 4) % 5]; // 生 e 者
 
 /// 穿搭顏色的五個等級（常見的每日五行穿衣分法）。
 enum ColorRank {
-  great, // 大吉：生當日五行
-  good, // 次吉：與當日同五行
-  wealth, // 招財：當日五行所剋
-  drain, // 消耗：當日五行所生
-  avoid, // 不宜：剋當日五行
+  great, // 大吉（綜合日干、日支後分數由高到低）
+  good, // 次吉
+  wealth, // 尚可
+  drain, // 少用
+  avoid, // 不宜
 }
 
 /// 某日五行下，五個五行顏色各屬哪一級。
@@ -25,41 +25,55 @@ Map<Element, ColorRank> colorRanks(Element day) => {
       Element.values[(day.index + 3) % 5]: ColorRank.avoid,
     };
 
-/// 今日吉色：以日干五行為準。
+int _rankScore(ColorRank r) => switch (r) {
+      ColorRank.great => 3,
+      ColorRank.good => 2,
+      ColorRank.wealth => 1,
+      ColorRank.drain => 0,
+      ColorRank.avoid => -3,
+    };
+
+/// [base] 五行對顏色 [e] 的分數（生我 3、同我 2、我剋 1、我生 0、剋我 -3）。
+int _score(Element base, Element e) => _rankScore(colorRanks(base)[e]!);
+
+/// 地支本氣五行（子水 丑土 寅卯木 辰土 巳午火 未土 申酉金 戌土 亥水）。
+const _branchElement = [
+  Element.water, Element.earth, Element.wood, Element.wood, Element.earth, Element.fire, //
+  Element.fire, Element.earth, Element.metal, Element.metal, Element.earth, Element.water,
+];
+
+/// 今日吉色：日干與日支五行同等加權後排序（60 日一輪），同分以日干為準。
 class LuckyColors {
-  LuckyColors.ofDay(GanZhi day) : dayElement = stemElement(day.stem), ranks = colorRanks(stemElement(day.stem));
+  factory LuckyColors.ofDay(GanZhi day) {
+    final stemEl = stemElement(day.stem);
+    final branchEl = _branchElement[day.branch];
+    final scores = {for (final e in Element.values) e: 3 * _score(stemEl, e) + 3 * _score(branchEl, e)};
+    final order = [...Element.values]..sort((a, b) {
+        final c = scores[b]!.compareTo(scores[a]!);
+        if (c != 0) return c;
+        final c2 = _score(stemEl, b).compareTo(_score(stemEl, a));
+        return c2 != 0 ? c2 : a.index.compareTo(b.index);
+      });
+    return LuckyColors._(stemEl, branchEl, scores, {for (var i = 0; i < 5; i++) order[i]: ColorRank.values[i]});
+  }
+  LuckyColors._(this.dayElement, this.branchElement, this._scores, this.ranks);
 
   final Element dayElement;
+  final Element branchElement;
+  final Map<Element, int> _scores;
   final Map<Element, ColorRank> ranks;
 
   Element of(ColorRank r) => ranks.entries.firstWhere((e) => e.value == r).key;
 
-  /// 個人吉色（結合年命）：同時看當日與年干五行，各打分取最高；最低者為個人忌色。
-  (Element best, Element worst) personal(int birthYearStem) {
-    final me = stemElement(birthYearStem);
-    int score(Element e) {
-      final d = switch (ranks[e]!) {
-        ColorRank.great => 3,
-        ColorRank.good => 2,
-        ColorRank.wealth => 1,
-        ColorRank.drain => 0,
-        ColorRank.avoid => -3,
-      };
-      final p = e == _genBy(me)
-          ? 3
-          : e == me
-              ? 2
-              : me.overcomes(e)
-                  ? 1
-                  : e.overcomes(me)
-                      ? -3
-                      : 0;
-      return d + p;
-    }
-
+  /// 個人吉色：今日分數再加本命日主（出生日干）五行的喜忌；最高為個人吉色、最低為個人忌色。
+  (Element best, Element worst) personal(int birthDayStem) {
+    final me = stemElement(birthDayStem);
+    int score(Element e) => _scores[e]! + _score(me, e);
     final sorted = [...Element.values]..sort((a, b) {
         final c = score(b).compareTo(score(a));
-        return c != 0 ? c : a.index.compareTo(b.index);
+        if (c != 0) return c;
+        final c2 = _score(me, b).compareTo(_score(me, a));
+        return c2 != 0 ? c2 : a.index.compareTo(b.index);
       });
     return (sorted.first, sorted.last);
   }

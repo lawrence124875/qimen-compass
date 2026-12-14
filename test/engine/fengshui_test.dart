@@ -2,20 +2,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qimen_compass/engine/engine.dart';
 
 void main() {
-  test('每日五行穿衣：木日 大吉水、次吉木、招財土、消耗火、不宜金', () {
+  test('今日吉色：甲子（木干水支）水 > 木 > 火 > 金 > 土', () {
     final c = LuckyColors.ofDay(GanZhi.parse('甲子'));
     expect(c.dayElement, Element.wood);
+    expect(c.branchElement, Element.water);
     expect(c.of(ColorRank.great), Element.water);
     expect(c.of(ColorRank.good), Element.wood);
-    expect(c.of(ColorRank.wealth), Element.earth);
-    expect(c.of(ColorRank.drain), Element.fire);
-    expect(c.of(ColorRank.avoid), Element.metal);
+    expect(c.of(ColorRank.wealth), Element.fire);
+    expect(c.of(ColorRank.drain), Element.metal);
+    expect(c.of(ColorRank.avoid), Element.earth);
   });
 
-  test('個人吉色：木日、金年命 → 土（生金）為佳、火（剋金）為忌', () {
+  test('今日吉色：加入日支後排序會變（戊午、甲寅）', () {
+    expect(LuckyColors.ofDay(GanZhi.parse('戊午')).of(ColorRank.great), Element.fire);
+    expect(LuckyColors.ofDay(GanZhi.parse('甲寅')).of(ColorRank.avoid), Element.metal);
+  });
+
+  test('個人吉色：甲子日、庚日主 → 水佳、土忌', () {
     final (best, worst) = LuckyColors.ofDay(GanZhi.parse('甲子')).personal(6);
-    expect(best, Element.earth);
-    expect(worst, Element.fire);
+    expect(best, Element.water);
+    expect(worst, Element.earth);
   });
 
   test('十二長生：甲長生亥、帝旺卯；乙長生午、帝旺寅；庚墓丑', () {
