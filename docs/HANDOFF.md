@@ -119,7 +119,7 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。下一步：上傳 Play 並送審（Lawrence 12-14 指示送審不用問）——若 1.11.0（較早的 run）還沒送審，直接改用 run 114；已送審就接著送 1.11.1。正式版仍需用 Chrome 建版本（服務帳戶無正式版權限）。iOS 私人版照舊另出。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
+- 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。12-14 已上傳 internal＋alpha、手錶 wear:internal；Chrome 建正式版 114＋Wear 正式版 1000114（各自一個版本，手錶 AAB 不能放手機正式版）並「重新開始審查」送審（取代審查中的 1.10.4）。iOS 私人版 run49。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
 
 ## 13. 八宅命卦（1.11.0，2026-12-14）
