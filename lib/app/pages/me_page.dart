@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../features/bazhai/bazhai_page.dart';
 import '../../features/course/course_page.dart';
 import '../../features/house/facing_page.dart';
 import '../../features/house/house_page.dart';
@@ -62,6 +63,8 @@ class MePage extends StatelessWidget {
               tile(Icons.local_shipping_outlined, l.moveTitle, l.moveSub, () => openPeek(context, 'move', (locked) => MovePage(locked: locked))),
             if (s.featureEnabled('house'))
               tile(Icons.home_work_outlined, l.homeHouse, l.meHouseSub, () => openPeek(context, 'house', (locked) => HousePage(locked: locked))),
+            if (s.featureEnabled('bazhai'))
+              tile(Icons.explore_outlined, l.bzTitle, l.bzSub, () => openPeek(context, 'bazhai', (locked) => BaZhaiPage(locked: locked))),
             if (s.featureEnabled('facing'))
               tile(Icons.bed_outlined, l.facingTitle, l.facingSub, () => openPremium(context, 'facing', (_) => const FacingPage())),
             if (s.featureEnabled('records')) tile(Icons.bookmarks_outlined, l.recordsTitle, l.meRecordsSub, () => open(context, (_) => const RecordListPage())),

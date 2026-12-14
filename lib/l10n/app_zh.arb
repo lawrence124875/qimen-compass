@@ -2220,5 +2220,125 @@
   "exitYes": "離開",
   "exitNo": "留下",
   "otherAppEnglishName": "智慧聽覺巡航",
-  "otherAppEnglishDesc": "背景朗讀英文核心單字，通勤、走路時雙語一起聽"
+  "otherAppEnglishDesc": "背景朗讀英文核心單字，通勤、走路時雙語一起聽",
+  "bzStar0": "生氣",
+  "bzStar1": "天醫",
+  "bzStar2": "延年",
+  "bzStar3": "伏位",
+  "bzStar4": "禍害",
+  "bzStar5": "六煞",
+  "bzStar6": "五鬼",
+  "bzStar7": "絕命",
+  "bzShort0": "財運、活力、事業衝勁",
+  "bzShort1": "健康、貴人、病後調養",
+  "bzShort2": "感情、婚姻、人緣、長壽",
+  "bzShort3": "穩定、平靜、讀書靜心",
+  "bzShort4": "口舌是非、小病小損",
+  "bzShort5": "桃花糾紛、官非、破財",
+  "bzShort6": "意外、火災、小人、失竊",
+  "bzShort7": "重病、重大損失",
+  "bzGrade0": "上吉",
+  "bzGrade1": "吉",
+  "bzGrade2": "小吉",
+  "bzGrade3": "小凶",
+  "bzGrade4": "次凶",
+  "bzGrade5": "大凶",
+  "bzTitle": "我的命卦",
+  "bzSub": "八宅：一輩子固定的四吉四凶方位",
+  "bzModeQimen": "奇門",
+  "bzModeBazhai": "八宅",
+  "bzKua": "命卦：{gua}卦（{num}）",
+  "@bzKua": {
+    "placeholders": {
+      "gua": {
+        "type": "String"
+      },
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "bzEast": "東四命",
+  "bzWest": "西四命",
+  "bzEastHouse": "東四宅",
+  "bzWestHouse": "西四宅",
+  "bzBest": "最佳方位：{dir}",
+  "@bzBest": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "bzNeedBirth": "命卦用出生年與性別計算，請先設定生日與性別。",
+  "bzNeedGender": "{name}還沒設定性別。命卦依性別計算，請先設定，App 不會自行猜測。",
+  "@bzNeedGender": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bzSetInFamily": "到「家人盤」編輯這位家人，設定性別。",
+  "bzMemberGender": "性別（八宅命卦用，選填）",
+  "bzGenderUnset": "未設定",
+  "bzTable": "八方吉凶",
+  "bzGuide": "八宅說明與建議",
+  "bzTabLearn": "認識八宅",
+  "bzTabChoose": "選房子",
+  "bzTabHome": "現有房子",
+  "bzWhatKua": "命卦是什麼",
+  "bzWhatGroup": "東四命與西四命",
+  "bzBadUse": "凶方怎麼用",
+  "bzFit": "適合",
+  "bzAvoid": "不適合",
+  "bzVsTitle": "八宅與奇門宅盤不同時",
+  "bzVsShort": "八宅定長期格局與個人方位，不隨時間變；奇門宅盤看時機與當年、當月的變化。兩者是不同層次。",
+  "bzFaq": "常見問題",
+  "bzLocked": "八方詳解、擺設建議、宅盤房間判讀、宅命相配與家人命卦，訂閱後可看。",
+  "bzDisclaimer": "八宅屬傳統信仰，沒有科學證據，不保證結果。",
+  "bzYourDirs": "你的方位",
+  "bzSumDoor": "大門",
+  "bzSumBed": "主臥、床頭",
+  "bzSumDesk": "書桌",
+  "bzSumStove": "灶口朝向",
+  "bzSumToilet": "廁所、灶座",
+  "bzHousePerson": "以{name}判讀",
+  "@bzHousePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bzHouseKua": "宅卦：{gua}宅（{group}）",
+  "@bzHouseKua": {
+    "placeholders": {
+      "gua": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "bzMatch": "宅命相配",
+  "bzNoMatch": "宅命不同組，用床位與朝向調整",
+  "bzNeedFacing": "設定坐向後可看宅卦與宅命相配。",
+  "bzHousePrimaryHint": "一家人命卦不同組時，傳統以宅主（主要負擔家計者）的命卦定房子，其他人用床位與朝向調整；上方可選以誰為主。",
+  "bzRoomGood": "吉方：適合大門、床頭、書桌、主臥",
+  "bzRoomBad": "凶方：適合廁所、浴室、儲藏、灶座；床位書桌避開",
+  "bzCompassLayer": "八宅圖層",
+  "bzCompassNeedProfile": "設定生日與性別後，用你的命卦為八方著色",
+  "bzAhead": "八宅：{star}（{grade}）",
+  "@bzAhead": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  }
 }

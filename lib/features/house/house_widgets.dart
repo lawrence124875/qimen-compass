@@ -12,6 +12,7 @@ import '../../compass/north_mode_selector.dart';
 import '../../compass/north_mode_sheet.dart' show addBuilding;
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
+import '../bazhai/bazhai_page.dart' show bzHanzi;
 import 'heading_tracker.dart';
 import 'house_geometry.dart';
 import '../../shared/widgets/qm_sheet.dart';
@@ -32,6 +33,16 @@ Map<int, SectorLabel> sectorLabels(BuildContext context, QimenChart? chart) {
   return {
     for (final p in palaceRing)
       p: SectorLabel('${palaceNames[p]}$p·${context.l10n.palaceDirection(p)}·${palaceElement[p]!.zh}', chart?[p].door?.zh ?? '', chart?[p].door == null ? qm.textMuted : qm.luck(chart![p].door!.luck)),
+  };
+}
+
+/// 八宅模式的各宮標籤（宮名＋八星，依吉凶上色）；[stars] 為 null（缺命卦）時只顯示宮名。
+Map<int, SectorLabel> bzSectorLabels(BuildContext context, Map<int, BaZhaiStar>? stars) {
+  final qm = context.qm;
+  return {
+    for (final p in palaceRing)
+      p: SectorLabel('${palaceNames[p]}$p·${context.l10n.palaceDirection(p)}·${palaceElement[p]!.zh}',
+          stars == null ? '' : bzHanzi(stars[p]!), stars == null ? qm.textMuted : qm.luck(stars[p]!.luck)),
   };
 }
 

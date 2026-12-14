@@ -21,6 +21,8 @@ import '../lucky/placement_page.dart';
 import '../personal/profile.dart';
 import '../travel/travel_text.dart';
 import 'house_model.dart';
+import '../bazhai/bazhai_page.dart';
+import '../../app/services.dart';
 import 'house_widgets.dart';
 import 'mark_rooms_page.dart';
 import 'plan_corners_page.dart';
@@ -53,6 +55,11 @@ class _HousePageState extends State<HousePage> {
   /// 本命盤（有生日時）；宅盤標出與你相合的宮、推薦房間座位。
   NatalReading? _natal;
 
+  /// 八宅模式（HANDOFF §15）：同一個中心點與房間，改用命卦的八星判讀。
+  bool _bz = false;
+  List<BzPerson>? _bzPeople;
+  String _bzSel = 'me';
+
   @override
   void initState() {
     super.initState();
@@ -76,7 +83,12 @@ class _HousePageState extends State<HousePage> {
   Future<void> _load() async {
     final h = await HouseStore.load();
     if (!mounted) return;
-    setState(() => _house = h);
+    final people = await loadBzPeople(context.l10n.familyMe);
+    if (!mounted) return;
+    setState(() {
+      _house = h;
+      _bzPeople = people;
+    });
     if (mounted) await showHouseIntro(context);
   }
 
@@ -402,7 +414,23 @@ class _HousePageState extends State<HousePage> {
     final qm = context.qm;
     final theme = Theme.of(context);
     final (chart, chartTitle) = _chart(context);
-    final labels = sectorLabels(context, chart);
+    final bzPeople = _bzPeople ?? const <BzPerson>[];
+    final bzPerson = bzPeople.where((p) => p.id == _bzSel).firstOrNull ?? bzPeople.firstOrNull;
+    // 家人命卦需訂閱：鎖住時只看自己
+    final bzKua = _bz ? ((_locked && bzPerson?.isMe == false) ? null : bzPerson?.kua) : null;
+    final bzStars = bzKua == null ? null : BaZhai.starsOf(bzKua);
+    final labels = _bz ? bzSectorLabels(context, bzStars) : sectorLabels(context, chart);
+    final modeSwitch = AppServices.of(context).featureEnabled('bazhai')
+        ? SegmentedButton<bool>(
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: false, label: Text(l.bzModeQimen)),
+              ButtonSegment(value: true, label: Text(l.bzModeBazhai)),
+            ],
+            selected: {_bz},
+            onSelectionChanged: (v) => setState(() => _bz = v.first),
+          )
+        : null;
 
     final overlay = Wrap(spacing: 6, runSpacing: 6, children: [
       for (final o in HouseOverlay.values)
@@ -504,10 +532,15 @@ class _HousePageState extends State<HousePage> {
       Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (modeSwitch != null) ...[Center(child: modeSwitch), const SizedBox(height: 6)],
+          if (_bz)
+            BzPersonChips(people: bzPeople, selected: bzPerson?.id ?? 'me', onSelected: (p) => setState(() => _bzSel = p.id))
+          else ...[
           overlay,
           const SizedBox(height: 6),
           Text(chartTitle, style: theme.textTheme.bodySmall?.copyWith(color: qm.textMuted)),
-          if (chart == null)
+          ],
+          if (!_bz && chart == null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(l.houseChartPending, style: theme.textTheme.bodySmall?.copyWith(color: qm.bad)),
@@ -539,12 +572,99 @@ class _HousePageState extends State<HousePage> {
       ),
       if (!_locked && _house != null) ...[const SizedBox(height: 8), DoorHoursCard(house: _house!)],
       const SizedBox(height: 12),
+      if (_bz)
+        ..._bzSection(context, h, bzPerson, bzKua, rooms)
+      else ...[
       bestCard,
       list,
+      ],
       const SizedBox(height: 12),
       Text(l.homeDisclaimer, textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: qm.textMuted)),
     ])),
     ]);
+  }
+
+  /// 八宅模式：宅命相配、各宮八星與房間判讀（訂閱；鎖住時只給星名與吉凶）。
+  List<Widget> _bzSection(BuildContext context, House h, BzPerson? person, int? kua, Map<int, List<String>> rooms) {
+    final l = context.l10n;
+    final qm = context.qm;
+    final text = Theme.of(context).textTheme;
+    final guide = Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(Icons.menu_book_outlined, color: qm.primary),
+        title: Text(l.bzGuide),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+            builder: (_) => BaZhaiGuidePage(kua: kua, locked: _locked, onUnlocked: () => setState(() => _locked = false)))),
+      ),
+    );
+    if (person == null) return [guide];
+    if (_locked && !person.isMe) {
+      return [PremiumLockCard(feature: 'bazhai', text: l.bzLocked, onUnlocked: () => setState(() => _locked = false)), guide];
+    }
+    if (kua == null) {
+      return [BzNeedProfile(person: person, onChanged: _load), guide];
+    }
+    final stars = BaZhai.starsOf(kua);
+    final facing = h.facing;
+    final houseKua = facing == null ? null : BaZhai.houseKua(palaceAtBearing(sittingOf(facing)));
+    return [
+      Card(
+        margin: const EdgeInsets.only(bottom: 8),
+        color: qm.primary.withValues(alpha: 0.10),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${l.bzHousePerson(person.name)}・${l.bzKua(bzGuaHanzi(kua), '$kua')}・${l.bzGroup(kua)}', style: text.titleSmall),
+            const SizedBox(height: 4),
+            if (houseKua == null)
+              Text(l.bzNeedFacing, style: text.bodySmall?.copyWith(color: qm.textMuted))
+            else if (_locked)
+              Text(l.bzHouseKua(bzGuaHanzi(houseKua), l.bzHouseGroup(houseKua)))
+            else
+              Text(
+                  '${l.bzHouseKua(bzGuaHanzi(houseKua), l.bzHouseGroup(houseKua))}${l.separator}'
+                  '${BaZhai.matches(kua, houseKua) ? l.bzMatch : l.bzNoMatch}',
+                  style: TextStyle(color: BaZhai.matches(kua, houseKua) ? qm.good : qm.bad)),
+            if (_bzPeople != null && _bzPeople!.length > 1)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(l.bzHousePrimaryHint, style: text.bodySmall?.copyWith(color: qm.textMuted)),
+              ),
+          ]),
+        ),
+      ),
+      if (_locked) PremiumLockCard(feature: 'bazhai', text: l.bzLocked, margin: const EdgeInsets.only(bottom: 8), onUnlocked: () => setState(() => _locked = false)),
+      for (final p in palaceRing)
+        Card(
+          margin: const EdgeInsets.only(bottom: 6),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(width: 64, child: Text(palaceLabel(context, p), style: serif(text.titleSmall).copyWith(color: qm.primary))),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('${l.bzStarName(stars[p]!)}（${l.bzGrade(stars[p]!)}）',
+                      style: TextStyle(color: qm.luck(stars[p]!.luck), fontWeight: FontWeight.w600)),
+                  Text((rooms[p] ?? const []).isEmpty ? l.houseNoRoomHere : rooms[p]!.join(l.separator),
+                      style: text.bodySmall?.copyWith(color: (rooms[p] ?? const []).isEmpty ? qm.textMuted : qm.text)),
+                  if (!_locked)
+                    Text('${l.bzStarShort(stars[p]!)}${l.separator}${stars[p]!.good ? l.bzRoomGood : l.bzRoomBad}',
+                        style: text.bodySmall?.copyWith(color: qm.textMuted)),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+      if ((rooms[5] ?? const []).isNotEmpty)
+        Card(
+          margin: const EdgeInsets.only(bottom: 6),
+          child: ListTile(title: Text(palaceLabel(context, 5)), subtitle: Text(rooms[5]!.join(l.separator))),
+        ),
+      guide,
+      const BzDisclaimer(),
+    ];
   }
 
   String _fmtMoveIn(House h) {

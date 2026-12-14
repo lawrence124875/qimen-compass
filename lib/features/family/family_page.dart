@@ -10,6 +10,8 @@ import '../../shared/widgets/result_card.dart';
 import '../personal/profile.dart';
 import '../travel/travel_text.dart';
 import 'family_store.dart';
+import '../../app/pages/me_page.dart';
+import '../bazhai/bazhai_page.dart';
 import '../../shared/widgets/ymd_date_picker.dart';
 
 /// 一位成員當天的結果（自己 [member] 為 null）。
@@ -153,9 +155,14 @@ class _FamilyPageState extends State<FamilyPage> {
                   IconButton(icon: const Icon(Icons.edit_outlined), tooltip: l.familyEdit, onPressed: _editMe)
                 else
                   PopupMenuButton<int>(
-                    onSelected: (v) => v == 0 ? _edit(r.member) : _delete(r.member!),
+                    onSelected: (v) => switch (v) {
+                      0 => _edit(r.member),
+                      2 => MePage.openPeek(context, 'bazhai', (locked) => BaZhaiPage(locked: locked, memberId: r.member!.id)),
+                      _ => _delete(r.member!),
+                    },
                     itemBuilder: (_) => [
                       PopupMenuItem(value: 0, child: Text(l.familyEdit)),
+                      if (AppServices.of(context).featureEnabled('bazhai')) PopupMenuItem(value: 2, child: Text(l.bzTitle)),
                       PopupMenuItem(value: 1, child: Text(l.familyDelete)),
                     ],
                   ),
@@ -241,6 +248,7 @@ class _MemberDialogState extends State<_MemberDialog> {
   late final _name = TextEditingController(text: widget.old?.name ?? '');
   late DateTime? _date = widget.old?.birthDate;
   late int? _min = widget.old?.birthMinutes;
+  late bool? _male = widget.old?.male;
 
   @override
   void dispose() {
@@ -295,6 +303,22 @@ class _MemberDialogState extends State<_MemberDialog> {
             setState(() => _min = t == null ? null : t.hour * 60 + t.minute);
           },
         ),
+        // 性別（選填，八宅命卦用）
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(l.bzMemberGender, style: Theme.of(context).textTheme.bodySmall),
+        ),
+        const SizedBox(height: 4),
+        SegmentedButton<int>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(value: 1, label: Text(l.genderMale)),
+            ButtonSegment(value: 0, label: Text(l.genderFemale)),
+            ButtonSegment(value: -1, label: Text(l.bzGenderUnset)),
+          ],
+          selected: {_male == null ? -1 : (_male! ? 1 : 0)},
+          onSelectionChanged: (v) => setState(() => _male = v.first == -1 ? null : v.first == 1),
+        ),
       ]),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
@@ -307,6 +331,7 @@ class _MemberDialogState extends State<_MemberDialog> {
                       name: _name.text.trim(),
                       birthDate: _date!,
                       birthMinutes: _min,
+                      male: _male,
                     ),
                   )
               : null,
