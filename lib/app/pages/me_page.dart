@@ -9,6 +9,7 @@ import '../../features/personal/profile.dart';
 import '../../features/records/record_list_page.dart';
 import '../../features/widget/widget_settings_page.dart';
 import '../../l10n/l10n.dart';
+import '../../shared/premium/onboard_trial.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../services.dart';
 import '../theme/app_theme.dart';
@@ -23,6 +24,10 @@ class MePage extends StatelessWidget {
   static Future<void> openPremium(BuildContext context, String feature, WidgetBuilder builder) async {
     final access = await requirePremium(context, feature: feature);
     if (access == PremiumAccess.titleOnly || !context.mounted) return;
+    if (access == PremiumAccess.preview) {
+      await OnboardTrial.arm(AppServices.of(context), from: feature); // 第一次完整體驗：離開時提示新手試用
+      if (!context.mounted) return;
+    }
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: builder));
   }
 

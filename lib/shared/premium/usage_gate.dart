@@ -8,6 +8,7 @@ import '../../app/theme/app_theme.dart';
 import '../../core/monetization/ad_service.dart';
 import '../../core/monetization/usage_quota.dart';
 import '../../l10n/l10n.dart';
+import 'onboard_trial.dart';
 import 'paywall_page.dart';
 import '../widgets/qm_sheet.dart';
 
@@ -31,7 +32,10 @@ Future<UsagePass?> ensureCanUse(BuildContext context, {required UsageQuota quota
   final allowance = await quota.check();
   if (allowance == UsageAllowance.free) {
     final r = await quota.recordUse();
-    if (r.firstEver) s.analytics.log('qm_first_use', {'type': type});
+    if (r.firstEver) {
+      s.analytics.log('qm_first_use', {'type': type});
+      await OnboardTrial.arm(s, from: type); // 離開結果頁時提示新手試用（一次）
+    }
     if (r.dailyFree) s.ads.preloadInterstitial();
     return UsagePass(interstitial: r.dailyFree);
   }
@@ -100,6 +104,7 @@ Future<PremiumAccess> peekPremium(BuildContext context, {required String feature
   if (s.limits.premiumPreviewOnce && !await s.previews.used(feature)) {
     await s.previews.markUsed(feature);
     s.analytics.log('qm_premium_preview', {'feature': feature});
+    await OnboardTrial.arm(s, from: feature); // peek 功能一律接著推結果頁：離開時提示新手試用（一次）
     return PremiumAccess.preview;
   }
   s.analytics.log('qm_premium_locked_view', {'feature': feature});
