@@ -1,0 +1,55 @@
+# 用奇門的 Play 服務帳戶，把 LC Lab 其他 App（謙卦、光穗塔羅、智慧聽覺巡航）的 AAB 傳到 Play 內部測試軌。
+# AAB 取自各 App 私人 repo 的 Release（需 BUILDS_REPO_TOKEN 能讀該 repo）。服務帳戶無正式版權限：
+# 傳完到 Play Console 正式版「建立新版本 → 從程式庫新增」再送審。check_only=true 只檢查權限、不上傳。
+name: Upload other LC Lab app to Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      pkg:
+        description: '套件名稱（com.lclab.qiangua／com.lclab.tarot／tw.bcc.englishapp）'
+        required: true
+      repo:
+        description: 'AAB 所在私人 repo（iching-content／tarot-content／english-app-builds）'
+        required: true
+      tag:
+        description: 'Release tag（例：iching-android-run207）'
+        required: true
+      pattern:
+        description: 'AAB 檔名樣式'
+        required: false
+        default: '*.aab'
+      tracks:
+        description: '測試軌'
+        required: false
+        default: 'internal'
+      check_only:
+        type: boolean
+        default: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下載 AAB
+        if: ${{ !inputs.check_only }}
+        env:
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "${{ inputs.tag }}" --repo "lawrence124875/${{ inputs.repo }}" --pattern "${{ inputs.pattern }}" --dir dist
+          ls -la dist
+          f=$(ls dist/*.aab | grep -v -i -E 'SELF-USE|personal|wear' | head -1)
+          echo "AAB=$f" >> "$GITHUB_ENV"
+      - name: 上傳
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PKG: ${{ inputs.pkg }}
+          TRACKS: ${{ inputs.tracks }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
+          pip install -q google-api-python-client google-auth
+          python3 tools/store/play_upload_any.py "${AAB:-none}"
