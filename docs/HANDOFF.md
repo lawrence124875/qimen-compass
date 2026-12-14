@@ -105,8 +105,9 @@
 - 1.2.0 新功能：免費＝今日吉色（日干＋日支五行等權排序，1.10.5 起；個人吉色改用本命日主）、發訊息時機、神煞與十二長生圖鑑；訂閱＝個人吉色（`requirePremium('lucky_personal')`）、擇時靜坐冥想／營業時段（沿用擇時 peek）、開運擺件與化解（宅盤內）、談判座位與朝向化解（朝向內）
 - 1.3.0 新功能：家人盤免費，免費版可存 `qm_free_family_max`（預設 1）位家人、訂閱無限；節氣與重要日提醒免費，「日沖家人生年」那一行訂閱才有（`qm_free_alert_clash`=1 改免費）；手錶羅盤預設免費（`qm_wear_premium`=1 改訂閱，手錶顯示「訂閱後可用」）
 - 其他：應驗統計上鎖；課程 `CourseAccess.paywallEnabled = true`（main.dart 同步訂閱狀態）；推播則數上限 `TravelReminders.maxPerDay`；安裝後第 3、7 天各提示一次年訂 7 天試用（`trial_prompt.dart`）
-- Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`、`qm_wear_travel_premium`（1＝手錶出行訣計時需訂閱，預設 1）；功能開關另有 `qm_feature_family／alerts／wear／bazhai`
+- Remote Config：`qm_free_travel_per_day`、`qm_free_rewarded_per_day`、`qm_free_record_max`、`qm_free_record_days`、`qm_premium_preview_once`、`qm_free_notify_per_day`、`qm_trial_prompt_day1/2`（0＝不提示）、`qm_free_family_max`、`qm_free_alert_clash`、`qm_wear_premium`、`qm_free_ad_unlock_per_day`、`qm_wear_travel_premium`（1＝手錶出行訣計時需訂閱，預設 1）、`qm_onboard_trial`（新手試用提示，預設 1）；功能開關另有 `qm_feature_family／alerts／wear／bazhai`
 - 訂閱：去除廣告與以上全部。Play 商品 `qm_premium_monthly`（基本方案 monthly，USD 3.99／TWD 99）、`qm_premium_yearly`（yearly，USD 24.99／TWD 590，優惠 `trial-7d-yearly` 7 天試用），與謙卦同價。RevenueCat 專案 `qimen`：權限 `premium`、Offering `default`（$rc_monthly、$rc_annual）
+- 新手試用提示（1.11.1，2026-12-14；約九成使用者第 7 天前就離開）：`lib/shared/premium/onboard_trial.dart`。免費版第一次完整結果（`ensureCanUse` 的 firstEver＝出行訣第一次、`peekPremium` 的 preview、`MePage.openPremium` 的 preview）呼叫 `OnboardTrial.arm` → `OnboardTrial.observer`（掛在 `app.dart` 的 navigatorObservers）把下一個推上的頁面當結果頁（過場插頁被 removeRoute 不算）→ 結果頁 pop、最上層是一般頁面才跳，一輩子一次（`qm_onboard_trial_shown`）。面板與文字沿用 `TrialPrompt.showSheet`（trialPrompt*），主按鈕 `openPaywall(source: 'onboard_trial')`。**不重複規則**：新手提示跳過 → 第 1 個天數（預設第 3 天）不提示、第 2 個（第 7 天）照常；天數提示已跳過 → 不再跳新手提示。準備狀態只在記憶體：在結果頁直接關 App 就不跳（天數提示當備援）。Remote Config `qm_onboard_trial`（預設 1，0＝關）；統計 `qm_onboard_trial`（action shown／tap／dismiss，from＝功能 id）。測試 `test/premium/onboard_trial_test.dart`、`free_plan_test.dart`。
 - 評分邀請（2026-12-11 改，`lib/services/rate_app.dart`）：開 App 只記使用天數；存下紀錄後、回顧選「應驗」後才請求（用滿 5 天、安裝滿 7 天、間隔 120 天）。不給任何評分獎勵。
 
 ## 11. 待決事項
@@ -118,7 +119,7 @@
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
-- 1.11.0（八宅命卦＋今日吉色改進 #78）：合併後出 Android（_free／_personal／_play.aab／手錶）與 iOS 私人版，上傳 Play 並送審（Lawrence 12-14 指示）。正式版仍需用 Chrome 建版本（服務帳戶無正式版權限）。
+- 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。下一步：上傳 Play 並送審（Lawrence 12-14 指示送審不用問）——若 1.11.0（較早的 run）還沒送審，直接改用 run 114；已送審就接著送 1.11.1。正式版仍需用 Chrome 建版本（服務帳戶無正式版權限）。iOS 私人版照舊另出。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
 
 ## 13. 八宅命卦（1.11.0，2026-12-14）
