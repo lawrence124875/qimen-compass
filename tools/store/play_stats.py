@@ -112,7 +112,6 @@ def plan_of(sku, base):
     return '其他'
 
 orders = {pkg: [] for pkg in APPS}
-sales_debug = {'headers': None, 'products': Counter()}
 for m in months:
     name = f'sales/salesreport_{m}.zip'
     if name not in inventory:
@@ -122,15 +121,13 @@ for m in months:
         for member in z.namelist():
             rdr = csv.DictReader(io.StringIO(text(z.read(member))))
             for row in rdr:
-                sales_debug['headers'] = rdr.fieldnames
-                sales_debug['products'][f"{m} {col(row, 'Product ID', 'Package Name')} | {col(row, 'Financial Status', 'Transaction Type')}"] += 1
-                pkg = col(row, 'Product ID', 'Package Name')
+                pkg = col(row, 'Package ID', 'Product ID', 'Package Name')
                 if pkg not in orders:
                     continue
                 orders[pkg].append({
                     'date': col(row, 'Order Charged Date', 'Transaction Date'),
                     'status': col(row, 'Financial Status', 'Transaction Type'),
-                    'plan': plan_of(col(row, 'SKU ID', 'Product id'), col(row, 'Base Plan ID')),
+                    'plan': plan_of(col(row, 'SKU ID', 'Product id'), col(row, 'Base Plan or Purchase Option ID', 'Base Plan ID')),
                     'sku': col(row, 'SKU ID', 'Product id'),
                     'country': col(row, 'Country of Buyer', 'Buyer Country') or '??',
                     'currency': col(row, 'Currency of Sale', 'Buyer Currency'),
@@ -203,8 +200,7 @@ for pkg, rows in orders.items():
 
 
 data = {'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
-        'installs': installs, 'sales': sales, 'subscriptions': subs,
-        'sales_debug': {'headers': sales_debug['headers'], 'products': dict(sales_debug['products'])}, 'errors': errors,
+        'installs': installs, 'sales': sales, 'subscriptions': subs, 'errors': errors,
         'inventory': sorted(n for n in inventory if any(p in n for p in APPS) or n.startswith(('sales/', 'earnings/')))}
 
 def fmt(d):
