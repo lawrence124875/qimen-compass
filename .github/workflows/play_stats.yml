@@ -1,0 +1,64 @@
+# 每天早晚各一次：讀 Play 報表（Cloud Storage），整理四款 App 各國安裝與訂單（月繳／年繳），
+# 結果推到私人 repo lc-lab-hub 的 play-stats 分支（latest.md／latest.json／history/）。
+# 公開 repo：日誌不印任何數字。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
+name: Play stats
+
+on:
+  schedule:
+    - cron: '20 23 * * *'   # 台北 07:20
+    - cron: '20 11 * * *'   # 台北 19:20
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/store/play_stats.py', '.github/workflows/play_stats.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 讀報表
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          BUCKET: pubsite_prod_8659083744892126194
+          OUT: ${{ runner.temp }}/out
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
+          pip install -q google-api-python-client google-auth
+          python3 tools/store/play_stats.py
+      - name: 推到私人 repo
+        env:
+          TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+          OUT: ${{ runner.temp }}/out
+        run: |
+          set -euo pipefail
+          d=$(TZ=Asia/Taipei date +%Y-%m-%d_%H)
+          for repo in lc-lab-hub qimen-content; do
+            rm -rf dest
+            url="https://x-access-token:${TOKEN}@github.com/lawrence124875/${repo}.git"
+            if git clone -q --depth 1 --branch play-stats "$url" dest 2>/dev/null; then :;
+            elif git clone -q --depth 1 "$url" dest 2>/dev/null; then
+              (cd dest && git checkout -q --orphan play-stats && git rm -rq . )
+            else echo "::warning::無法讀取 $repo"; continue; fi
+            mkdir -p dest/history
+            cp "$OUT/latest.md" "$OUT/latest.json" dest/
+            cp "$OUT/latest.json" "dest/history/${d}.json"
+            cd dest
+            git config user.name "play-stats-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -qm "play stats ${d}" || true
+            if git push -q origin play-stats 2>/dev/null; then
+              echo "::notice title=Play stats::已寫入 ${repo} 分支 play-stats"; exit 0
+            fi
+            cd ..
+            echo "::warning::無法推到 $repo"
+          done
+          echo "::error::兩個私人 repo 都推不上去"; exit 1
