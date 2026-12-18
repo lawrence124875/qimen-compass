@@ -39,7 +39,7 @@ grep -q "QimenWidgetProvider" "$MANIFEST" || sed -i 's#</application>#    <recei
 grep -q "QimenWidgetLargeProvider" "$MANIFEST" && grep -q "QimenWidgetConfigActivity" "$MANIFEST" && [ -f "$KT_DIR/MainActivity.kt" ] && echo "桌面小工具已加入" || { echo "::error::桌面小工具設定失敗（MainActivity 路徑可能改了）"; exit 1; }
 # 手錶羅盤同步（android_extra/kotlin/MainActivity.kt 取代 flutter create 的版本，用 Wearable Data Layer）
 grep -q "qm/wear" "$KT_DIR/MainActivity.kt" || { echo "::error::MainActivity 未換成手錶同步版"; exit 1; }
-printf '\ndependencies {\n    implementation("com.google.android.gms:play-services-wearable:19.0.0")\n}\n' >> "$GRADLE"
+printf '\ndependencies {\n    implementation("com.google.android.gms:play-services-wearable:19.0.0")\n    implementation("androidx.activity:activity-ktx:1.10.1")\n}\n' >> "$GRADLE"
 echo "手錶同步：play-services-wearable 已加入"
 
 # 從 Google 地圖「分享」地點到奇門羅盤（MainActivity 頻道 qm/share；Dart 端 lib/features/map/maps_link.dart）
