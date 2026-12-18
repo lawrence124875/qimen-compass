@@ -68,11 +68,13 @@ for p in ('stats/', 'sales/', 'earnings/', 'financial-stats/'):
         errors.append(f'list {p}: {type(e).__name__}')
 
 # ---------- 安裝（各國） ----------
+import re
+all_months = sorted({x for n in inventory for x in re.findall(r'_(\d{6})(?:_|\.)', n)})
 installs = {}
 for pkg, label in APPS.items():
     by_day = defaultdict(Counter)   # date -> country -> 每日使用者安裝
     active = defaultdict(float)     # date -> 有效裝置
-    for m in months:
+    for m in all_months:
         name = f'stats/installs/installs_{pkg}_{m}_country.csv'
         if name not in inventory:
             continue
@@ -99,6 +101,8 @@ for pkg, label in APPS.items():
         'prev_date': prev, 'prev_total': int(sum(by_day[prev].values())) if prev else 0,
         'month_total': int(sum(mtd.values())),
         'month_by_country': {k: int(v) for k, v in mtd.most_common() if v},
+        'all_total': int(sum(sum(c.values()) for c in by_day.values())),
+        'all_by_country': {k: int(v) for k, v in sum(by_day.values(), Counter()).most_common() if v},
         'active_devices': int(active[latest]) if latest else 0,
     }
 
@@ -112,7 +116,7 @@ def plan_of(sku, base):
     return '其他'
 
 orders = {pkg: [] for pkg in APPS}
-for m in months:
+for m in all_months:
     name = f'sales/salesreport_{m}.zip'
     if name not in inventory:
         continue
@@ -145,8 +149,6 @@ for pkg in APPS:
             continue
         sku_m = n[len(f'financial-stats/subscriptions/subscriptions_{pkg}_'):-len('_country.csv')]
         sku, m = sku_m.rsplit('_', 1)
-        if m not in months:
-            continue
         try:
             for row in csv.DictReader(io.StringIO(text(get(n)))):
                 d = col(row, 'Date')
@@ -169,6 +171,8 @@ for pkg in APPS:
                      'latest_new': {k: int(v) for k, v in e['by_day'][latest].most_common() if v} if latest else {},
                      'month_new': {k: int(v) for k, v in mtd.most_common() if v},
                      'month_cancel': int(sum(mc.values())),
+                     'all_new': {k: int(v) for k, v in sum(e['by_day'].values(), Counter()).most_common() if v},
+                     'all_cancel': int(sum(sum(c.values()) for c in e['cancel'].values())),
                      'active': {k: int(v) for k, v in e['active'][latest].most_common() if v} if latest else {}}
     subs[pkg] = out
 
@@ -186,6 +190,9 @@ for pkg, rows in orders.items():
         return {p: dict(c.most_common()) for p, c in s.items()}
 
     month_rows = [r for r in charged if r['date'][:7].replace('-', '') == months[0]]
+    tot_rev = defaultdict(float)
+    for r in charged:
+        tot_rev[r['currency']] += r['amount']
     rev = defaultdict(float)
     for r in month_rows:
         rev[r['currency']] += r['amount']
@@ -196,10 +203,12 @@ for pkg, rows in orders.items():
         'month_orders': len(month_rows),
         'month_refunds': len([r for r in refunds if r['date'][:7].replace('-', '') == months[0]]),
         'month_revenue_by_currency': {k: round(v, 2) for k, v in rev.items()},
+        'all': summarize(charged), 'all_orders': len(charged), 'all_refunds': len(refunds),
+        'all_revenue_by_currency': {k: round(v, 2) for k, v in tot_rev.items()},
     }
 
 
-data = {'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
+data = {'months_covered': [all_months[0], all_months[-1]] if all_months else [], 'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
         'installs': installs, 'sales': sales, 'subscriptions': subs, 'errors': errors,
         'inventory': sorted(n for n in inventory if any(p in n for p in APPS) or n.startswith(('sales/', 'earnings/')))}
 
@@ -207,7 +216,7 @@ def fmt(d):
     return '、'.join(f'{k} {v}' for k, v in d.items()) or '無'
 
 lines = [f'# 四款 App 每日數據（{data["generated_taipei"]} 台北）', '',
-         'Play 報表每天更新一次，通常落後 1–2 天；免費試用開始不算訂單，試用轉付費時才出現。', '']
+         'Play 報表每天更新一次，通常落後 1–2 天；免費試用開始不算訂單，試用轉付費時才出現。累計＝Play 匯出報表裡最早月份（' + (all_months[0] if all_months else '無') + '）至今。', '']
 for pkg in APPS:
     i, s = installs[pkg], sales[pkg]
     lines += [f'## {i["app"]}',
@@ -216,9 +225,12 @@ for pkg in APPS:
               f'- 訂單（{s["latest_date"] or "本月尚無"}）：' + ('；'.join(f'{p} {fmt(c)}' for p, c in s['latest'].items()) or '無'),
               f'- 本月訂單 {s["month_orders"]} 筆（退款 {s["month_refunds"]}）：' + ('；'.join(f'{p} {fmt(c)}' for p, c in s['month'].items()) or '無')
               + (f'｜金額 {fmt(s["month_revenue_by_currency"])}' if s['month_revenue_by_currency'] else ''),
+              f'- 累計安裝：{i["all_total"]}｜各國：{fmt(i["all_by_country"])}',
+              f'- 累計訂單 {s["all_orders"]} 筆（退款 {s["all_refunds"]}）：' + ('；'.join(f'{p} {fmt(c)}' for p, c in s['all'].items()) or '無')
+              + (f'｜金額 {fmt(s["all_revenue_by_currency"])}' if s['all_revenue_by_currency'] else ''),
               ]
     for plan, e in subs[pkg].items():
-        lines.append(f'- 訂閱{plan}：新訂閱（{e["latest_date"]}）{fmt(e["latest_new"])}｜本月新訂閱 {fmt(e["month_new"])}｜本月取消 {e["month_cancel"]}｜有效 {fmt(e["active"])}')
+        lines.append(f'- 訂閱{plan}：新訂閱（{e["latest_date"]}）{fmt(e["latest_new"])}｜本月新訂閱 {fmt(e["month_new"])}｜本月取消 {e["month_cancel"]}｜累計新訂閱 {fmt(e["all_new"])}｜累計取消 {e["all_cancel"]}｜有效 {fmt(e["active"])}')
     lines.append('')
 if errors:
     lines += ['## 讀取錯誤', *[f'- {e}' for e in errors]]
