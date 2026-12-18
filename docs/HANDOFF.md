@@ -132,7 +132,7 @@
 - 商店：`tools/store/aso_listing_bazhai.py` 在居家風水段插入八宅一行，超過 4000 字的語言拿掉該段最後一行（搬家方位）。
 
 ## 每日 Play 數據報表（2026-12-18）
-- `.github/workflows/play_stats.yml`＋`tools/store/play_stats.py`：每天台北 07:20、19:20 讀 Play 匯出報表（bucket `pubsite_prod_8659083744892126194`，服務帳戶 PLAY_SERVICE_ACCOUNT_JSON），四款 App 各國安裝、銷售訂單（月繳／年繳）、訂閱統計。
+- `.github/workflows/play_stats.yml`＋`tools/store/play_stats.py`：每天台北 07:20、19:20 讀 Play 匯出報表（bucket `pubsite_prod_8659083744892126194`，服務帳戶 PLAY_SERVICE_ACCOUNT_JSON），四款 App 各國安裝、銷售訂單（月繳／年繳）、訂閱統計；各項含當天、本月、累計（報表最早月份 202609 起）。
 - 結果寫到私人 repo qimen-content 的 `play-stats` 分支：`play-stats/latest.md`、`latest.json`、`history/`。公開 repo 日誌不印數字。BUILDS_REPO_TOKEN 寫不進 lc-lab-hub，所以用 qimen-content。
 - 銷售報表欄位是 `Package ID`、`Base Plan or Purchase Option ID`。Play 報表約落後 1–2 天。
 - 待辦：AdMob 廣告收入需 OAuth（AdMob API 不支援服務帳戶），等 Lawrence 授權後加 Secrets ADMOB_CLIENT_ID／ADMOB_CLIENT_SECRET／ADMOB_REFRESH_TOKEN。
