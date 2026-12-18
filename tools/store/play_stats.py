@@ -112,6 +112,7 @@ def plan_of(sku, base):
     return '其他'
 
 orders = {pkg: [] for pkg in APPS}
+sales_debug = {'headers': None, 'products': Counter()}
 for m in months:
     name = f'sales/salesreport_{m}.zip'
     if name not in inventory:
@@ -119,7 +120,10 @@ for m in months:
     try:
         z = zipfile.ZipFile(io.BytesIO(get(name)))
         for member in z.namelist():
-            for row in csv.DictReader(io.StringIO(text(z.read(member)))):
+            rdr = csv.DictReader(io.StringIO(text(z.read(member))))
+            for row in rdr:
+                sales_debug['headers'] = rdr.fieldnames
+                sales_debug['products'][f"{m} {col(row, 'Product ID', 'Package Name')} | {col(row, 'Financial Status', 'Transaction Type')}"] += 1
                 pkg = col(row, 'Product ID', 'Package Name')
                 if pkg not in orders:
                     continue
@@ -134,6 +138,42 @@ for m in months:
                 })
     except Exception as e:  # noqa
         errors.append(f'sales {m}: {type(e).__name__}')
+
+# ---------- 訂閱統計（各方案、各國：新訂閱／取消／有效） ----------
+subs = {}
+for pkg in APPS:
+    per = {}
+    for n in inventory:
+        if not (n.startswith(f'financial-stats/subscriptions/subscriptions_{pkg}_') and n.endswith('_country.csv')):
+            continue
+        sku_m = n[len(f'financial-stats/subscriptions/subscriptions_{pkg}_'):-len('_country.csv')]
+        sku, m = sku_m.rsplit('_', 1)
+        if m not in months:
+            continue
+        try:
+            for row in csv.DictReader(io.StringIO(text(get(n)))):
+                d = col(row, 'Date')
+                c = col(row, 'Country') or '??'
+                e = per.setdefault(plan_of(sku, ''), {'by_day': defaultdict(Counter), 'cancel': defaultdict(Counter), 'active': defaultdict(Counter)})
+                e['by_day'][d][c] += num(col(row, 'New Subscriptions'))
+                e['cancel'][d][c] += num(col(row, 'Cancelled Subscriptions'))
+                e['active'][d][c] += num(col(row, 'Active Subscriptions'))
+        except Exception as ex:  # noqa
+            errors.append(f'subs {pkg} {sku} {m}: {type(ex).__name__}')
+    out = {}
+    for plan, e in per.items():
+        days = sorted(e['by_day'])
+        latest = days[-1] if days else None
+        mtd, mc = Counter(), Counter()
+        for d in days:
+            if d[:7].replace('-', '') == months[0]:
+                mtd.update(e['by_day'][d]); mc.update(e['cancel'][d])
+        out[plan] = {'latest_date': latest,
+                     'latest_new': {k: int(v) for k, v in e['by_day'][latest].most_common() if v} if latest else {},
+                     'month_new': {k: int(v) for k, v in mtd.most_common() if v},
+                     'month_cancel': int(sum(mc.values())),
+                     'active': {k: int(v) for k, v in e['active'][latest].most_common() if v} if latest else {}}
+    subs[pkg] = out
 
 sales = {}
 for pkg, rows in orders.items():
@@ -163,7 +203,8 @@ for pkg, rows in orders.items():
 
 
 data = {'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
-        'installs': installs, 'sales': sales, 'errors': errors,
+        'installs': installs, 'sales': sales, 'subscriptions': subs,
+        'sales_debug': {'headers': sales_debug['headers'], 'products': dict(sales_debug['products'])}, 'errors': errors,
         'inventory': sorted(n for n in inventory if any(p in n for p in APPS) or n.startswith(('sales/', 'earnings/')))}
 
 def fmt(d):
@@ -179,7 +220,10 @@ for pkg in APPS:
               f'- 訂單（{s["latest_date"] or "本月尚無"}）：' + ('；'.join(f'{p} {fmt(c)}' for p, c in s['latest'].items()) or '無'),
               f'- 本月訂單 {s["month_orders"]} 筆（退款 {s["month_refunds"]}）：' + ('；'.join(f'{p} {fmt(c)}' for p, c in s['month'].items()) or '無')
               + (f'｜金額 {fmt(s["month_revenue_by_currency"])}' if s['month_revenue_by_currency'] else ''),
-              '']
+              ]
+    for plan, e in subs[pkg].items():
+        lines.append(f'- 訂閱{plan}：新訂閱（{e["latest_date"]}）{fmt(e["latest_new"])}｜本月新訂閱 {fmt(e["month_new"])}｜本月取消 {e["month_cancel"]}｜有效 {fmt(e["active"])}')
+    lines.append('')
 if errors:
     lines += ['## 讀取錯誤', *[f'- {e}' for e in errors]]
 
