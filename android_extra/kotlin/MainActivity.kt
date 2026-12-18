@@ -2,9 +2,10 @@ package com.lclab.qimen_compass
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
@@ -12,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
  * 取代 flutter create 產生的 MainActivity：加上手錶羅盤同步頻道 `qm/wear`（HANDOFF §12 1.3.0）。
  * Dart 端 lib/features/wear/wear_sync.dart 送 JSON → Wearable Data Layer `/qm/slots`；回傳已連線手錶數，失敗 -1。
  */
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterFragmentActivity() {
     /** 從 Google 地圖分享進來的文字：冷啟動時先存著，Dart 呼叫 `initial` 取走；App 已開時直接送 `shared`。 */
     private var pendingShare: String? = null
     private var shareChannel: MethodChannel? = null
@@ -21,6 +22,9 @@ class MainActivity : FlutterActivity() {
         if (i?.action == Intent.ACTION_SEND && i.type?.startsWith("text/") == true) i.getStringExtra(Intent.EXTRA_TEXT) else null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Play「可能不會向所有使用者顯示無邊框畫面」：targetSdk 35+ 在 Android 15 強制無邊框，
+        // 舊版 Android 也要明確開啟（需 ComponentActivity，故改繼承 FlutterFragmentActivity）。
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) sharedText(intent)?.let { pendingShare = it }
     }
