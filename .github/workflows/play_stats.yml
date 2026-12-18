@@ -35,30 +35,28 @@ jobs:
           python3 tools/store/play_stats.py
       - name: 推到私人 repo
         env:
-          TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
           OUT: ${{ runner.temp }}/out
         run: |
-          set -euo pipefail
+          set -uo pipefail
           d=$(TZ=Asia/Taipei date +%Y-%m-%d_%H)
+          put() {  # repo branch path file
+            sha=$(gh api "repos/lawrence124875/$1/contents/$3?ref=$2" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/lawrence124875/$1/contents/$3" -f message="play stats $d" -f branch="$2" \
+              -f content="$(base64 -w0 "$4")" ${sha:+-f sha="$sha"} --silent
+          }
           for repo in lc-lab-hub qimen-content; do
-            rm -rf dest
-            url="https://x-access-token:${TOKEN}@github.com/lawrence124875/${repo}.git"
-            if git clone -q --depth 1 --branch play-stats "$url" dest 2>/dev/null; then :;
-            elif git clone -q --depth 1 "$url" dest 2>/dev/null; then
-              (cd dest && git checkout -q --orphan play-stats && git rm -rq . )
-            else echo "::warning::無法讀取 $repo"; continue; fi
-            mkdir -p dest/history
-            cp "$OUT/latest.md" "$OUT/latest.json" dest/
-            cp "$OUT/latest.json" "dest/history/${d}.json"
-            cd dest
-            git config user.name "play-stats-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -qm "play stats ${d}" || true
-            if git push -q origin play-stats 2>/dev/null; then
-              echo "::notice title=Play stats::已寫入 ${repo} 分支 play-stats"; exit 0
+            if ! gh api "repos/lawrence124875/$repo/branches/play-stats" --silent 2>/dev/null; then
+              base=$(gh api "repos/lawrence124875/$repo" --jq .default_branch 2>/dev/null) || { echo "::warning::無法讀取 $repo"; continue; }
+              head=$(gh api "repos/lawrence124875/$repo/git/ref/heads/$base" --jq .object.sha)
+              gh api -X POST "repos/lawrence124875/$repo/git/refs" -f ref=refs/heads/play-stats -f sha="$head" --silent \
+                || { echo "::warning::無法在 $repo 建分支"; continue; }
             fi
-            cd ..
-            echo "::warning::無法推到 $repo"
+            if put "$repo" play-stats play-stats/latest.md "$OUT/latest.md" && \
+               put "$repo" play-stats play-stats/latest.json "$OUT/latest.json" && \
+               put "$repo" play-stats "play-stats/history/${d}.json" "$OUT/latest.json"; then
+              echo "::notice title=Play stats::已寫入 $repo 分支 play-stats"; exit 0
+            fi
+            echo "::warning::無法寫入 $repo"
           done
-          echo "::error::兩個私人 repo 都推不上去"; exit 1
+          echo "::error::私人 repo 都寫不進去"; exit 1
