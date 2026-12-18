@@ -1,4 +1,4 @@
-# 每天早晚各一次：讀 Play 報表（Cloud Storage），整理四款 App 各國安裝與訂單（月繳／年繳），
+# 每天早晚各一次：讀 Play 報表（Cloud Storage）與 AdMob，整理四款 App 各國安裝、訂單（月繳／年繳）與廣告收入，
 # 結果推到私人 repo lc-lab-hub 的 play-stats 分支（latest.md／latest.json／history/）。
 # 公開 repo：日誌不印任何數字。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
 name: Play stats
@@ -29,6 +29,9 @@ jobs:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           BUCKET: pubsite_prod_8659083744892126194
           OUT: ${{ runner.temp }}/out
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
         run: |
           if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
           pip install -q google-api-python-client google-auth
