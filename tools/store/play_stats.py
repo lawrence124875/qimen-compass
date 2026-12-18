@@ -161,7 +161,6 @@ for pkg, rows in orders.items():
         'month_revenue_by_currency': {k: round(v, 2) for k, v in rev.items()},
     }
 
-report_updated = {n: u for n, u in (names('stats/installs/') + names('sales/'))} if not errors else {}
 
 data = {'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
         'installs': installs, 'sales': sales, 'errors': errors,
