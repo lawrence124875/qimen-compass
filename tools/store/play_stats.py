@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每日讀 Play Console 匯出到 Cloud Storage 的報表，整理四款 App 的安裝（各國）與訂單（月繳／年繳、各國）。
+"""每日讀 Play Console 匯出到 Cloud Storage 的報表，整理四款 App 的安裝（各國）、訂單（月繳／年繳、各國）與 AdMob 廣告收入。
 由 .github/workflows/play_stats.yml 呼叫。公開 repo：本程式不在日誌印出任何數字，結果只寫進 OUT 目錄，
 再由 workflow 推到私人 repo。需 Secret PLAY_SERVICE_ACCOUNT_JSON（服務帳戶需有「查看財務資料」與下載報表權限）。
   SA=... BUCKET=pubsite_prod_xxx OUT=out python3 play_stats.py
@@ -208,8 +208,46 @@ for pkg, rows in orders.items():
     }
 
 
+# ---------- AdMob 廣告收入（OAuth：ADMOB_CLIENT_ID／ADMOB_CLIENT_SECRET／ADMOB_REFRESH_TOKEN） ----------
+admob = {}
+if os.environ.get('ADMOB_REFRESH_TOKEN'):
+    try:
+        from google.oauth2.credentials import Credentials
+        ac = Credentials(None, refresh_token=os.environ['ADMOB_REFRESH_TOKEN'],
+                         client_id=os.environ['ADMOB_CLIENT_ID'], client_secret=os.environ['ADMOB_CLIENT_SECRET'],
+                         token_uri='https://oauth2.googleapis.com/token',
+                         scopes=['https://www.googleapis.com/auth/admob.readonly'])
+        api = build('admob', 'v1', credentials=ac, cache_discovery=False)
+        acct = api.accounts().list().execute()['account'][0]['name']
+        today = now.date()
+        first = today.replace(day=1)
+        last_end = first - dt.timedelta(days=1)
+        periods = {'today': (today, today), 'yesterday': (today - dt.timedelta(days=1),) * 2,
+                   'month': (first, today), 'last_month': (last_end.replace(day=1), last_end),
+                   'all': (dt.date(2020, 1, 1), today)}
+        def ymd(d):
+            return {'year': d.year, 'month': d.month, 'day': d.day}
+        for key, (a, b) in periods.items():
+            rows = api.accounts().networkReport().generate(parent=acct, body={'reportSpec': {
+                'dateRange': {'startDate': ymd(a), 'endDate': ymd(b)},
+                'dimensions': ['APP'], 'metrics': ['ESTIMATED_EARNINGS', 'IMPRESSIONS'],
+                'localizationSettings': {'currencyCode': 'USD'}}}).execute()
+            per = {}
+            for r in rows:
+                if 'row' not in r:
+                    continue
+                app = r['row']['dimensionValues']['APP'].get('displayLabel') or r['row']['dimensionValues']['APP'].get('value')
+                m = r['row']['metricValues']
+                per[app] = {'usd': round(int(m.get('ESTIMATED_EARNINGS', {}).get('microsValue', 0)) / 1e6, 2),
+                            'impressions': int(m.get('IMPRESSIONS', {}).get('integerValue', 0))}
+            admob[key] = {'from': a.isoformat(), 'to': b.isoformat(), 'apps': per,
+                          'total_usd': round(sum(v['usd'] for v in per.values()), 2)}
+    except Exception as e:
+        errors.append(f'admob: {type(e).__name__}')
+
+
 data = {'months_covered': [all_months[0], all_months[-1]] if all_months else [], 'generated_taipei': now.strftime('%Y-%m-%d %H:%M'), 'month': months[0],
-        'installs': installs, 'sales': sales, 'subscriptions': subs, 'errors': errors,
+        'installs': installs, 'sales': sales, 'subscriptions': subs, 'admob': admob, 'errors': errors,
         'inventory': sorted(n for n in inventory if any(p in n for p in APPS) or n.startswith(('sales/', 'earnings/')))}
 
 def fmt(d):
@@ -231,6 +269,14 @@ for pkg in APPS:
               ]
     for plan, e in subs[pkg].items():
         lines.append(f'- 訂閱{plan}：新訂閱（{e["latest_date"]}）{fmt(e["latest_new"])}｜本月新訂閱 {fmt(e["month_new"])}｜本月取消 {e["month_cancel"]}｜累計新訂閱 {fmt(e["all_new"])}｜累計取消 {e["all_cancel"]}｜有效 {fmt(e["active"])}')
+    lines.append('')
+if admob:
+    names_ = {'today': '今天', 'yesterday': '昨天', 'month': '本月', 'last_month': '上月', 'all': '累計'}
+    lines += ['## 廣告收入（AdMob 預估，美元）',
+              '- ' + '｜'.join(f'{names_[k]} US${v["total_usd"]}' for k, v in admob.items())]
+    apps_ = sorted({a for v in admob.values() for a in v['apps']})
+    for a in apps_:
+        lines.append(f'- {a}：' + '｜'.join(f'{names_[k]} US${v["apps"].get(a, {}).get("usd", 0)}' for k, v in admob.items()))
     lines.append('')
 if errors:
     lines += ['## 讀取錯誤', *[f'- {e}' for e in errors]]

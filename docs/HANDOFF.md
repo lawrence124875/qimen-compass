@@ -135,4 +135,4 @@
 - `.github/workflows/play_stats.yml`＋`tools/store/play_stats.py`：每天台北 07:20、19:20 讀 Play 匯出報表（bucket `pubsite_prod_8659083744892126194`，服務帳戶 PLAY_SERVICE_ACCOUNT_JSON），四款 App 各國安裝、銷售訂單（月繳／年繳）、訂閱統計；各項含當天、本月、累計（報表最早月份 202609 起）。
 - 結果寫到私人 repo qimen-content 的 `play-stats` 分支：`play-stats/latest.md`、`latest.json`、`history/`。公開 repo 日誌不印數字。BUILDS_REPO_TOKEN 寫不進 lc-lab-hub，所以用 qimen-content。
 - 銷售報表欄位是 `Package ID`、`Base Plan or Purchase Option ID`。Play 報表約落後 1–2 天。
-- 待辦：AdMob 廣告收入需 OAuth（AdMob API 不支援服務帳戶），等 Lawrence 授權後加 Secrets ADMOB_CLIENT_ID／ADMOB_CLIENT_SECRET／ADMOB_REFRESH_TOKEN。
+- AdMob 廣告收入（2026-12-18 接上）：OAuth 用戶端「AdMob daily report」在 GCP 專案 learning-english-5ea8b（同意畫面 LC Lab Reports 已發布正式環境），Secrets ADMOB_CLIENT_ID／ADMOB_CLIENT_SECRET／ADMOB_REFRESH_TOKEN。報告列今天／昨天／本月／上月／累計（美元，依 App）。refresh token 失效時到 OAuth Playground 重新授權 admob.readonly 換新的。
