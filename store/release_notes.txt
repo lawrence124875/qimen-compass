@@ -1,126 +1,72 @@
 <zh-TW>
-奇門羅盤 1.11.1：
-• 新增「八宅命卦」：依出生年與性別算命卦，看四吉四凶方位；宅盤可切換奇門／八宅，羅盤加八宅圖層
-• 今日吉色改為綜合日干與日支五行，每天變化更多（60 日一輪）
-• 你的吉色改用本命日主（出生日干）結合當日計算，更貼近個人
-• 新用戶第一次用完功能後，可以領取年訂 7 天免費試用
+奇門羅盤 1.11.2：
+• 舊版 Android 手機也改為全螢幕無邊框顯示，畫面更完整
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.11.1：
-• 新增“八宅命卦”：依出生年与性别算命卦，看四吉四凶方位；宅盘可切换奇门／八宅，罗盘加八宅图层
-• 今日吉色改为综合日干与日支五行，每天变化更多（60 日一轮）
-• 你的吉色改用本命日主（出生日干）结合当日计算，更贴近个人
-• 新用户第一次用完功能后，可以领取年订 7 天免费试用
+奇门罗盘 1.11.2：
+• 旧版 Android 手机也改为全屏无边框显示，画面更完整
 </zh-CN>
 <en-US>
-Qimen Compass 1.11.1:
-• New: Eight Mansions Kua number – your four lucky and four unlucky directions from birth year and gender; switch the house chart to Eight Mansions, plus a compass layer
-• Today's lucky colors now combine the day stem and branch elements, so they change more from day to day (60-day cycle)
-• Your personal colors now use your Day Master (birth day stem) with today's energy
-• New users can start a 7-day free trial of the yearly plan right after their first reading
+Qimen Compass 1.11.2:
+• Edge-to-edge full-screen display now also on older Android versions
 </en-US>
 <ja-JP>
-奇門コンパス 1.11.1：
-• 新機能「八宅の命卦」：生まれ年と性別から四吉方・四凶方を表示。宅盤を奇門／八宅で切り替え、コンパスに八宅レイヤー
-• 今日の吉色を日干と日支の五行で総合判定。日ごとの変化が増えました（60日周期）
-• あなたの吉色は日主（生まれた日の日干）と当日の組み合わせで算出
-• 初めて機能を使った新規ユーザーは、年額プランの7日間無料体験を始められます
+奇門コンパス 1.11.2：
+• 旧バージョンの Android でも全画面（エッジツーエッジ）表示に対応
 </ja-JP>
 <ko-KR>
-기문 나침반 1.11.1:
-• 새 기능 「팔택 명괘」: 출생 연도와 성별로 네 길방·네 흉방 확인, 택반 기문/팔택 전환, 나침반 팔택 레이어
-• 오늘의 행운색이 일간과 일지 오행을 함께 반영해 날마다 더 다양해졌습니다(60일 주기)
-• 나의 행운색은 일주(태어난 날의 일간)와 당일을 함께 계산
-• 신규 사용자는 처음 기능을 사용한 뒤 연간 플랜 7일 무료 체험을 시작할 수 있습니다
+기문 나침반 1.11.2:
+• 이전 Android 버전에서도 전체 화면(엣지 투 엣지)으로 표시
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.11.1:
-• Mới: Quái mệnh Bát Trạch – bốn hướng tốt, bốn hướng xấu theo năm sinh và giới tính; trạch bàn chuyển Kỳ Môn/Bát Trạch, la bàn thêm lớp Bát Trạch
-• Màu may mắn hôm nay kết hợp ngũ hành can và chi ngày, thay đổi nhiều hơn (chu kỳ 60 ngày)
-• Màu riêng của bạn tính theo nhật chủ (can ngày sinh) kết hợp hôm nay
-• Người dùng mới có thể dùng thử miễn phí 7 ngày gói năm ngay sau lần dùng đầu tiên
+La bàn Kỳ Môn 1.11.2:
+• Hiển thị toàn màn hình tràn viền cả trên các phiên bản Android cũ
 </vi>
 <es-ES>
-Qimen Compass 1.11.1:
-• Nuevo: número Kua de Ocho Mansiones – tus cuatro direcciones favorables y cuatro desfavorables; carta de la casa en modo Ocho Mansiones y capa en la brújula
-• Los colores de hoy combinan los elementos del tronco y la rama del día: varían más (ciclo de 60 días)
-• Tus colores personales usan tu Maestro del Día (tronco del día de nacimiento)
-• Los nuevos usuarios pueden empezar una prueba gratuita de 7 días del plan anual tras su primera consulta
+Qimen Compass 1.11.2:
+• Pantalla completa de borde a borde también en versiones antiguas de Android
 </es-ES>
 <es-US>
-Qimen Compass 1.11.1:
-• Nuevo: número Kua de Ocho Mansiones – tus cuatro direcciones favorables y cuatro desfavorables; carta de la casa en modo Ocho Mansiones y capa en la brújula
-• Los colores de hoy combinan los elementos del tronco y la rama del día: varían más (ciclo de 60 días)
-• Tus colores personales usan tu Maestro del Día (tronco del día de nacimiento)
-• Los nuevos usuarios pueden empezar una prueba gratuita de 7 días del plan anual tras su primera consulta
+Qimen Compass 1.11.2:
+• Pantalla completa de borde a borde también en versiones anteriores de Android
 </es-US>
 <pt-BR>
-Qimen Compass 1.11.1:
-• Novo: número Kua das Oito Mansões – suas quatro direções favoráveis e quatro desfavoráveis; mapa da casa no modo Oito Mansões e camada na bússola
-• As cores de hoje combinam os elementos do tronco e do ramo do dia: variam mais (ciclo de 60 dias)
-• Suas cores pessoais usam seu Mestre do Dia (tronco do dia de nascimento)
-• Novos usuários podem começar um teste grátis de 7 dias do plano anual logo após o primeiro uso
+Qimen Compass 1.11.2:
+• Tela cheia de ponta a ponta também em versões antigas do Android
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.11.1:
-• Novo: número Kua das Oito Mansões – as suas quatro direções favoráveis e quatro desfavoráveis; mapa da casa no modo Oito Mansões e camada na bússola
-• As cores de hoje combinam os elementos do tronco e do ramo do dia: variam mais (ciclo de 60 dias)
-• Suas cores pessoais usam seu Mestre do Dia (tronco do dia de nascimento)
-• Novos utilizadores podem iniciar um teste gratuito de 7 dias do plano anual logo após a primeira utilização
+Qimen Compass 1.11.2:
+• Ecrã completo de margem a margem também em versões antigas do Android
 </pt-PT>
 <id>
-Qimen Compass 1.11.1:
-• Baru: angka Kua Delapan Rumah – empat arah baik dan empat arah buruk dari tahun lahir dan jenis kelamin; bagan rumah mode Delapan Rumah dan lapisan kompas
-• Warna hari ini menggabungkan unsur batang dan cabang hari, lebih bervariasi (siklus 60 hari)
-• Warna pribadi memakai Day Master (batang hari lahir) bersama hari ini
-• Pengguna baru bisa mulai uji coba gratis 7 hari paket tahunan setelah pemakaian pertama
+Qimen Compass 1.11.2:
+• Tampilan layar penuh edge-to-edge kini juga di versi Android lama
 </id>
 <th>
-Qimen Compass 1.11.1:
-• ใหม่: เลขกัวแปดคฤหาสน์ – สี่ทิศดีสี่ทิศร้ายจากปีเกิดและเพศ ผังบ้านสลับฉีเหมิน/แปดคฤหาสน์ และเลเยอร์บนเข็มทิศ
-• สีมงคลวันนี้รวมธาตุก้านวันและกิ่งวัน เปลี่ยนแปลงมากขึ้น (รอบ 60 วัน)
-• สีส่วนตัวคำนวณจากเจ้าวัน (ก้านวันเกิด) ร่วมกับวันนี้
-• ผู้ใช้ใหม่เริ่มทดลองใช้แพ็กเกจรายปีฟรี 7 วันได้ทันทีหลังใช้งานครั้งแรก
+Qimen Compass 1.11.2:
+• แสดงผลเต็มจอแบบไร้ขอบบน Android เวอร์ชันเก่าด้วย
 </th>
 <ar>
-بوصلة تشيمن 1.11.1:
-• جديد: رقم كوا للقصور الثمانية – جهاتك الأربع الجيدة والأربع السيئة من سنة الميلاد والجنس؛ وضع القصور الثمانية في خريطة المنزل وطبقة في البوصلة
-• ألوان اليوم تجمع عنصري جذع اليوم وفرعه فتتنوع أكثر (دورة 60 يومًا)
-• ألوانك الشخصية تعتمد على سيد اليوم (جذع يوم ميلادك) مع طاقة اليوم
-• يمكن للمستخدمين الجدد بدء تجربة مجانية لمدة 7 أيام للخطة السنوية بعد أول استخدام
+بوصلة تشيمن 1.11.2:
+• عرض بملء الشاشة من الحافة إلى الحافة على إصدارات Android الأقدم أيضًا
 </ar>
 <fr-FR>
-Boussole Qimen 1.11.1 :
-• Nouveau : nombre Kua des Huit Demeures – vos quatre bonnes et quatre mauvaises directions ; carte de la maison en mode Huit Demeures et calque sur la boussole
-• Les couleurs du jour combinent les éléments du tronc et de la branche du jour : plus de variété (cycle de 60 jours)
-• Vos couleurs personnelles utilisent votre Maître du jour (tronc du jour de naissance)
-• Nouveaux utilisateurs : essai gratuit de 7 jours du plan annuel dès la première utilisation
+Boussole Qimen 1.11.2 :
+• Affichage plein écran bord à bord aussi sur les anciennes versions d'Android
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.11.1:
-• Novità: numero Kua delle Otto Dimore – le tue quattro direzioni favorevoli e quattro sfavorevoli; carta della casa in modalità Otto Dimore e livello sulla bussola
-• I colori di oggi combinano gli elementi di tronco e ramo del giorno: più varietà (ciclo di 60 giorni)
-• I tuoi colori personali usano il Maestro del giorno (tronco del giorno di nascita)
-• I nuovi utenti possono avviare una prova gratuita di 7 giorni del piano annuale subito dopo il primo utilizzo
+Bussola Qimen 1.11.2:
+• Visualizzazione a schermo intero edge-to-edge anche sulle versioni Android meno recenti
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.11.1:
-• Neu: Kua-Zahl der Acht Häuser – Ihre vier günstigen und vier ungünstigen Richtungen; Hauskarte im Acht-Häuser-Modus und Kompass-Ebene
-• Die Tagesfarben kombinieren die Elemente von Tagesstamm und -zweig: mehr Abwechslung (60-Tage-Zyklus)
-• Deine persönlichen Farben nutzen deinen Tagesmeister (Stamm des Geburtstags)
-• Neue Nutzer können direkt nach der ersten Nutzung das Jahresabo 7 Tage kostenlos testen
+Qimen-Kompass 1.11.2:
+• Randloses Vollbild jetzt auch auf älteren Android-Versionen
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.11.1:
-• Yeni: Sekiz Konak Kua sayısı – doğum yılı ve cinsiyete göre dört uğurlu ve dört uğursuz yön; ev haritasında Sekiz Konak modu ve pusula katmanı
-• Bugünün renkleri gün gövdesi ve dalı elementlerini birleştirir, daha çok değişir (60 günlük döngü)
-• Kişisel renkleriniz gün efendinizi (doğum günü gövdesi) kullanır
-• Yeni kullanıcılar ilk kullanımın hemen ardından yıllık planı 7 gün ücretsiz deneyebilir
+Qimen Pusulası 1.11.2:
+• Eski Android sürümlerinde de kenardan kenara tam ekran görünüm
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.11.1:
-• Nowość: liczba Kua Ośmiu Rezydencji – cztery korzystne i cztery niekorzystne kierunki; mapa domu w trybie Ośmiu Rezydencji i warstwa na kompasie
-• Kolory dnia łączą żywioły pnia i gałęzi dnia – większa zmienność (cykl 60 dni)
-• Twoje kolory osobiste korzystają z Mistrza Dnia (pień dnia urodzenia)
-• Nowi użytkownicy mogą rozpocząć 7-dniowy bezpłatny okres próbny planu rocznego zaraz po pierwszym użyciu
+Kompas Qimen 1.11.2:
+• Pełnoekranowy widok od krawędzi do krawędzi także na starszych wersjach Androida
 </pl-PL>
