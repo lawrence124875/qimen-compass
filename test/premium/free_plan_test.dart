@@ -42,13 +42,13 @@ void main() {
   test('免費限制：推播則數與試用天數可由 Remote Config 調整', () {
     const d = FreeLimits();
     expect(d.notifyPerDay, 1);
-    expect((d.trialPromptDay1, d.trialPromptDay2), (3, 7));
+    expect((d.trialPromptDay1, d.trialPromptDay2), (1, 2));
     final l = FreeLimits.from((k, f) => switch (k) {
           'qm_free_notify_per_day' => 9, // 超出範圍用預設
-          'qm_trial_prompt_day1' => 2,
+          'qm_trial_prompt_day1' => 4,
           _ => f,
         });
     expect(l.notifyPerDay, 1);
-    expect(l.trialPromptDay1, 2);
+    expect(l.trialPromptDay1, 4);
   });
 }
