@@ -9,6 +9,10 @@ on:
         description: '產生後直接上傳到 Play 商店資訊（取代手機截圖）'
         type: boolean
         default: false
+      langs:
+        description: '只上傳這些語言（listing.json 的鍵，逗號分隔，如 nl,sv）；空白＝全部'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -94,6 +98,7 @@ jobs:
         if: inputs.upload
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          LANGS: ${{ inputs.langs }}
         run: |
           pip install -q google-api-python-client google-auth
           python3 tools/store/play_images.py test/store/goldens

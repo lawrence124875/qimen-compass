@@ -161,11 +161,14 @@ void main() {
   });
 
   final captions = jsonDecode(File('store/screenshot_captions.json').readAsStringSync()) as Map<String, dynamic>;
-  for (final lang in AppLanguages.enabled) {
+  // 只有商店資訊、App 沒有的語言（2026-12-21 荷、瑞）：英文 App 畫面配本語標題
+  final en = AppLanguages.enabled.firstWhere((l) => l.code == 'en');
+  final shotLangs = <(String, AppLanguage)>[for (final l in AppLanguages.enabled) (l.code, l), ('nl', en), ('sv', en)];
+  for (final (code, lang) in shotLangs) {
     var n = 0;
     for (final s in _screens.entries) {
-      final cap = (captions[lang.code] as List)[n++] as List;
-      testWidgets('${lang.code} ${s.key}', (tester) async {
+      final cap = (captions[code] as List)[n++] as List;
+      testWidgets('$code ${s.key}', (tester) async {
         tester.view.physicalSize = const Size(1080, 1920);
         tester.view.devicePixelRatio = 2.625;
         addTearDown(tester.view.reset);
@@ -191,7 +194,7 @@ void main() {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
           await tester.pump(const Duration(milliseconds: 300));
         }
-        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/${lang.code}/${s.key}.png'));
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$code/${s.key}.png'));
       });
     }
   }
@@ -199,12 +202,13 @@ void main() {
   // 主題圖片 1024×500（每語一張）：圖示＋名稱＋簡短說明，文字取自 store/listing.json
   final listing = jsonDecode(File('store/listing.json').readAsStringSync()) as Map<String, dynamic>;
   final iconBytes = File('branding/play_icon_512.png').readAsBytesSync();
-  for (final lang in AppLanguages.enabled) {
-    testWidgets('${lang.code} feature', (tester) async {
+  for (final (code, lang) in shotLangs) {
+    final storeOnly = code != lang.code;
+    testWidgets('$code feature', (tester) async {
       tester.view.physicalSize = const Size(1024, 500);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final l = listing[lang.code] as Map<String, dynamic>;
+      final l = listing[code] as Map<String, dynamic>;
       final theme = AppTheme.of(Brightness.dark);
       final icon = MemoryImage(iconBytes);
       await tester.pumpWidget(MaterialApp(
@@ -235,7 +239,7 @@ void main() {
                 const SizedBox(width: 56),
                 Expanded(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(lookupAppLocalizations(lang.locale).appTitle,
+                    Text(storeOnly ? (l['title'] as String).split(':').first : lookupAppLocalizations(lang.locale).appTitle,
                         style: serif(t.displaySmall)?.copyWith(fontWeight: FontWeight.w700, color: cs.onSurface)),
                     const SizedBox(height: 20),
                     Text(l['short'] as String,
@@ -249,7 +253,7 @@ void main() {
       ));
       await tester.runAsync(() => precacheImage(icon, tester.element(find.byType(Scaffold))));
       await tester.pump();
-      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/${lang.code}/0_feature.png'));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$code/0_feature.png'));
     });
   }
 }

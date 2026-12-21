@@ -13,6 +13,8 @@ PKG = 'com.lclab.qimen'
 root = pathlib.Path(sys.argv[1])
 listing = json.loads((pathlib.Path(__file__).resolve().parents[2] / 'store/listing.json').read_text(encoding='utf-8'))
 src_of = {'es-ES': 'es', 'es-US': 'es', 'pt-PT': 'pt-BR'}
+# LANGS=nl,sv：只更新這些語言（listing.json 的鍵），空白＝全部
+only = {x.strip() for x in os.environ.get('LANGS', '').split(',') if x.strip()}
 
 creds = service_account.Credentials.from_service_account_info(
     json.loads(os.environ['SA']), scopes=['https://www.googleapis.com/auth/androidpublisher'])
@@ -20,7 +22,7 @@ api = build('androidpublisher', 'v3', credentials=creds, cache_discovery=False)
 edits = api.edits()
 eid = edits.insert(packageName=PKG, body={}).execute()['id']
 for code, v in listing.items():
-    if code.startswith('_'):
+    if code.startswith('_') or (only and code not in only):
         continue
     play = v['play']
     # 文字（標題、簡短說明、完整說明）也一併以 listing.json 為準；新語言會自動建立商店資訊
@@ -41,4 +43,4 @@ for code, v in listing.items():
                               media_body=MediaFileUpload(str(feat), mimetype='image/png')).execute()
     print(play, len(shots), '張')
 edits.commit(packageName=PKG, editId=eid).execute()
-print('::notice title=Play 商店資訊::文字與截圖已更新', sum(1 for k in listing if not k.startswith('_')), '個語言')
+print('::notice title=Play 商店資訊::文字與截圖已更新', sum(1 for k in listing if not k.startswith('_') and (not only or k in only)), '個語言')
