@@ -11,7 +11,7 @@
 - Repo：`qimen-compass`（公開：程式碼＋本檔）／`qimen-content`（私人：判讀文句、規則 JSON、build Releases）
 - 技術：Flutter，Android 優先，保留 iOS 相容；架構模組化
 - 沿用現有資源、不額外花錢：GitHub、Play Console、Firebase 免費方案（與另外兩個 App 共用，Remote Config 用 `qm_` 前綴）、AdMob、RevenueCat
-- **多語：11 語**，語言清單與 i18n 架構比照謙卦（見 iching-cards HANDOFF）。先做 zh-TW＋en，其餘依序補上（語言數優先於細修）。奇門術語（八門、九星、八神、宮名）在非中文介面一律保留中文，加上拼音與一句意譯，例如「生門 Sheng Men（Gate of Life）」；判讀文句庫照語言分檔
+- **多語：16 語**（2026-12-07 起），語言清單與 i18n 架構比照謙卦（見 iching-content HANDOFF）。奇門術語（八門、九星、八神、宮名）在非中文介面一律保留中文，加上拼音與一句意譯，例如「生門 Sheng Men（Gate of Life）」；判讀文句庫照語言分檔
 - **App 內不使用 AI**：全部用規則引擎＋模板文字，可以離線使用
 - APK、AAB 絕對不放公開 repo 的 Artifacts；build 一律上傳到 `qimen-content` Releases（Secret `BUILDS_REPO_TOKEN`，做法比照謙卦）
 - 機械性工作（下載、測試、建置）交給 GitHub Actions 執行，只回報摘要
@@ -114,7 +114,7 @@
 - [x] App 名稱：奇門羅盤／Qimen Compass（2026-11-18 定案）
 - [x] 訂閱價格（2026-11-18 定案，同謙卦）
 - [ ] 手機實測付費牆與測試購買（run42 起含 RevenueCat key）
-- [ ] 封閉測試 12 人 × 14 天後才能上正式版（Testers Community 11-20 開始）。2026-12-01 收到回饋 4 點，1.9.0 全部處理；**正式版申請問卷需使用者在 Play Console 自填**，答案見專案檔案 `production-access/questionnaire.md`
+- 正式版 2026-12-11 已上架（封閉測試與正式版申請已完成）。
 - 共用上傳工具（2026-12-14）：`.github/workflows/play_upload_lclab.yml`＋`tools/store/play_upload_any.py`，workflow_dispatch 輸入 pkg／repo／tag，從私人 repo Release 下載 AAB 上傳到 Play（預設 internal，`check_only` 只查權限與最大 versionCode）。謙卦、塔羅、英文 App 都用它；服務帳戶 `PLAY_SERVICE_ACCOUNT_JSON` 沒有正式版權限（commit 403），正式版要在 Play Console 從程式庫新增。
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 - [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
