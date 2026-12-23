@@ -42,7 +42,7 @@
   - 中五宮寄坤二宮
   - 輸出：每宮的天干（天盤、地盤）、九星、八門、八神，加上空亡、馬星、伏吟、反吟、門迫、擊刑、入墓的標記
 - 時間設定：時區、**真太陽時**開關（依經度修正）、子時換日（早子時／晚子時）
-- **驗證**：建立 `test/golden/`，至少 30 組測試盤（跨陰陽遁交界、節氣交界、子時），用 CI 跑；參考盤由 Lawrence 從他信任的排盤軟體提供
+- **驗證**：建立 `test/golden/`，至少 30 組測試盤（跨陰陽遁交界、節氣交界、子時），用 CI 跑；已有 35 組，由開源 kinqimen 產生並交叉比對（見 `test/golden/README.md`），不需 Lawrence 另外指定軟體
 
 ## 4. 奇門羅盤（V1）
 - 套件：`flutter_compass`（方位角）、`sensors_plus`（磁力計）
@@ -113,11 +113,10 @@
 ## 11. 待決事項
 - [x] App 名稱：奇門羅盤／Qimen Compass（2026-11-18 定案）
 - [x] 訂閱價格（2026-11-18 定案，同謙卦）
-- [ ] 手機實測付費牆與測試購買（run42 起含 RevenueCat key）
+- [ ] 手機實測付費牆與測試購買（run42 起含 RevenueCat key）；2026-12-23 Lawrence 確認尚未做
 - 正式版 2026-12-11 已上架（封閉測試與正式版申請已完成）。
 - 共用上傳工具（2026-12-14）：`.github/workflows/play_upload_lclab.yml`＋`tools/store/play_upload_any.py`，workflow_dispatch 輸入 pkg／repo／tag，從私人 repo Release 下載 AAB 上傳到 Play（預設 internal，`check_only` 只查權限與最大 versionCode）。謙卦、塔羅、英文 App 都用它；服務帳戶 `PLAY_SERVICE_ACCOUNT_JSON` 沒有正式版權限（commit 403），正式版要在 Play Console 從程式庫新增。
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
-- [ ] 測試盤的參考軟體由誰提供（請 Lawrence 指定）
 
 ## 12. 下一步
 - 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。12-14 已上傳 internal＋alpha、手錶 wear:internal；Chrome 建正式版 114＋Wear 正式版 1000114（各自一個版本，手錶 AAB 不能放手機正式版）並「重新開始審查」送審（取代審查中的 1.10.4）。iOS 私人版 run49。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
