@@ -1,0 +1,48 @@
+# 每週一台北 05:40（週報 06:17 前）讀 GA4：網站 Play 連結點擊、App 首次開啟來源（含 utm_source=website）。
+# 結果推到私人 repo qimen-content 的 play-stats 分支 ga4/latest.json 與 ga4/history/。
+# 公開 repo：日誌不印任何數字或帳號。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
+name: GA4 stats
+
+on:
+  schedule:
+    - cron: '40 21 * * 0'  # 台北週一 05:40
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/store/ga4_stats.py', '.github/workflows/ga4_stats.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ga4-stats
+  cancel-in-progress: false
+
+jobs:
+  ga4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 讀 GA4
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          OUT: ${{ runner.temp }}/out
+        run: |
+          if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
+          pip install -q google-auth requests
+          python3 tools/store/ga4_stats.py
+      - name: 推到私人 repo
+        env:
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+          OUT: ${{ runner.temp }}/out
+        run: |
+          set -euo pipefail
+          d=$(TZ=Asia/Taipei date +%Y-%m-%d_%H)
+          put() {  # path file
+            sha=$(gh api "repos/lawrence124875/qimen-content/contents/$1?ref=play-stats" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/lawrence124875/qimen-content/contents/$1" -f message="ga4 stats $d" -f branch=play-stats \
+              -f content="$(base64 -w0 "$2")" ${sha:+-f sha="$sha"} --silent
+          }
+          put play-stats/ga4/latest.json "$OUT/ga4.json"
+          put "play-stats/ga4/history/${d}.json" "$OUT/ga4.json"
+          echo "::notice title=GA4 stats::已寫入 qimen-content 分支 play-stats"

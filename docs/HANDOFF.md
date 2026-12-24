@@ -132,6 +132,7 @@
 
 ## 每日 Play 數據報表（2026-12-18）
 - `.github/workflows/play_stats.yml`＋`tools/store/play_stats.py`：每天台北 07:20、19:20 讀 Play 匯出報表（bucket `pubsite_prod_8659083744892126194`，服務帳戶 PLAY_SERVICE_ACCOUNT_JSON），四款 App 各國安裝、銷售訂單（月繳／年繳）、訂閱統計；各項含當天、本月、累計（報表最早月份 202609 起）。
+- `.github/workflows/ga4_stats.yml`＋`tools/store/ga4_stats.py`（2026-12-24）：每週一台北 05:40 用同一服務帳戶讀 GA4（網站 LC Lab 的 play_click、App 共用 Firebase 屬性 first_open 的首次來源，含 utm_source=website），寫到 qimen-content 分支 play-stats 的 `play-stats/ga4/`。服務帳戶要在 GA4 加為檢視者、GCP 專案要開 Analytics Admin／Data API；沒權限時 ga4/latest.json 會記錯誤與服務帳戶信箱。自訂參數 app／lang 要在 GA4 註冊成自訂維度才分得出，否則用 pagePath／linkUrl 備援。
 - 結果寫到私人 repo qimen-content 的 `play-stats` 分支：`play-stats/latest.md`、`latest.json`、`history/`。公開 repo 日誌不印數字。BUILDS_REPO_TOKEN 寫不進 lc-lab-hub，所以用 qimen-content。
 - 銷售報表欄位是 `Package ID`、`Base Plan or Purchase Option ID`。Play 報表約落後 1–2 天。
 - AdMob 廣告收入（2026-12-18 接上）：OAuth 用戶端「AdMob daily report」在 GCP 專案 learning-english-5ea8b（同意畫面 LC Lab Reports 已發布正式環境），Secrets ADMOB_CLIENT_ID／ADMOB_CLIENT_SECRET／ADMOB_REFRESH_TOKEN。報告列今天／昨天／本月／上月／累計（美元，依 App）。refresh token 失效時到 OAuth Playground 重新授權 admob.readonly 換新的。
