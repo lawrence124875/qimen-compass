@@ -1,11 +1,11 @@
-# 每週一台北 09:40（週報 10:17 前）讀 GA4：網站 Play 連結點擊、App 首次開啟來源（含 utm_source=website）。
+# 每週一台北 05:40（週報 06:17 前）讀 GA4：網站 Play 連結點擊、App 首次開啟來源（含 utm_source=website）。
 # 結果推到私人 repo qimen-content 的 play-stats 分支 ga4/latest.json 與 ga4/history/。
 # 公開 repo：日誌不印任何數字或帳號。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
 name: GA4 stats
 
 on:
   schedule:
-    - cron: '40 1 * * 1'   # 台北週一 09:40
+    - cron: '40 21 * * 0'  # 台北週一 05:40
   workflow_dispatch:
   push:
     branches: [main]
