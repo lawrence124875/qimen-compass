@@ -27,6 +27,25 @@ void main() {
     expect(stemPatterns(_cell(h: [1], e: [1])), isEmpty);
   });
 
+  test('具名干格', () {
+    for (final (h, e, g) in [
+      (4, 2, StemGeJu.qingLongFanShou),
+      (2, 4, StemGeJu.feiNiaoDieXue),
+      (1, 7, StemGeJu.qingLongTaoZou),
+      (7, 1, StemGeJu.baiHuChangKuang),
+      (3, 9, StemGeJu.zhuQueTouJiang),
+      (9, 3, StemGeJu.tengSheYaoJiao),
+      (6, 2, StemGeJu.taiBaiRuYing),
+      (2, 6, StemGeJu.yingRuTaiBai),
+    ]) {
+      expect(namedStemPatterns(_cell(h: [h], e: [e])), [g], reason: '$h加$e');
+    }
+    expect(namedStemPatterns(_cell(h: [2], e: [3], d: Door.sheng)), [StemGeJu.tianDun]);
+    expect(namedStemPatterns(_cell(h: [1], e: [5], d: Door.kai)), [StemGeJu.diDun]);
+    expect(namedStemPatterns(_cell(h: [3], e: [8], d: Door.xiu, g: God.taiYin)), [StemGeJu.renDun]);
+    expect(namedStemPatterns(_cell(h: [1], e: [1])), isEmpty);
+  });
+
   test('九星吉凶，吉凶同宮相抵', () {
     expect(starLuck(_cell(s: [Star.xin])), GeJu.goodStar);
     expect(starLuck(_cell(s: [Star.peng])), GeJu.badStar);

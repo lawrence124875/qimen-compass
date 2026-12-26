@@ -303,8 +303,8 @@ class _PalaceDetailState extends State<PalaceDetail> {
           if (door != null)
             row(l.labelDoor,
                 vm('${QimenTerms.door(door, lang)}  ${l.luck(door.luck)}', [mean?.lookup('door', door.zh)], color: qm.luck(door.luck))),
-          row(l.labelHeaven, vm(stemsText(pc.heavenStems), stemNotes(pc.heavenStems))),
-          row(l.labelEarth, vm(stemsText(pc.earthStems), stemNotes(pc.earthStems))),
+          row(l.labelHeaven, vm(l.stemsWithElement(pc.heavenStems), stemNotes(pc.heavenStems))),
+          row(l.labelEarth, vm(l.stemsWithElement(pc.earthStems), stemNotes(pc.earthStems))),
           if (palace != 5 && pc.heavenStems.isNotEmpty)
             row(
               l.labelChangSheng,
@@ -363,6 +363,16 @@ class _PalaceDetailState extends State<PalaceDetail> {
             small(t, color: rel == DoorPalaceRelation.menPo || rel == DoorPalaceRelation.palaceKe ? qm.bad : null),
         ]),
       ),
+      if (pc.heavenStems.isNotEmpty && pc.earthStems.isNotEmpty)
+        row(
+          l.labelStemPair,
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final h in pc.heavenStems)
+              for (final e in pc.earthStems) v(l.stemPairLine(h, e)),
+            for (final g in namedStemPatterns(pc))
+              small('${l.stemGeJu(g)}  ${l.luck(g.good ? Luck.good : Luck.bad)}', color: qm.luck(g.good ? Luck.good : Luck.bad)),
+          ]),
+        ),
       if (mean?.lookup('place', door.zh) case final t?) row(l.labelPlace, v(t)),
       row(
         l.labelUse,

@@ -52,3 +52,36 @@ List<GeJu> geJuOf(PalaceChart c) => [
       if (starLuck(c) case final s?) s,
       ...stemPatterns(c),
     ];
+
+/// 天盤干加地盤干的具名格局（宮位詳情說明用，不參與計分）。
+enum StemGeJu {
+  qingLongFanShou(true),
+  feiNiaoDieXue(true),
+  tianDun(true),
+  diDun(true),
+  renDun(true),
+  qingLongTaoZou(false),
+  baiHuChangKuang(false),
+  zhuQueTouJiang(false),
+  tengSheYaoJiao(false),
+  taiBaiRuYing(false),
+  yingRuTaiBai(false);
+
+  const StemGeJu(this.good);
+  final bool good;
+}
+
+/// 一宮的具名干格；條件與 [stemPatterns] 相同，另含青龍返首、飛鳥跌穴。
+List<StemGeJu> namedStemPatterns(PalaceChart c) => [
+      if (_on(c, 4, 2)) StemGeJu.qingLongFanShou,
+      if (_on(c, 2, 4)) StemGeJu.feiNiaoDieXue,
+      if (c.door == Door.sheng && _on(c, 2, 3)) StemGeJu.tianDun,
+      if (c.door == Door.kai && _on(c, 1, 5)) StemGeJu.diDun,
+      if (c.door == Door.xiu && c.heavenStems.contains(3) && c.god == God.taiYin) StemGeJu.renDun,
+      if (_on(c, 1, 7)) StemGeJu.qingLongTaoZou,
+      if (_on(c, 7, 1)) StemGeJu.baiHuChangKuang,
+      if (_on(c, 3, 9)) StemGeJu.zhuQueTouJiang,
+      if (_on(c, 9, 3)) StemGeJu.tengSheYaoJiao,
+      if (_on(c, 6, 2)) StemGeJu.taiBaiRuYing,
+      if (_on(c, 2, 6)) StemGeJu.yingRuTaiBai,
+    ];

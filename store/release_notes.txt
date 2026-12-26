@@ -1,72 +1,72 @@
 <zh-TW>
-奇門羅盤 1.11.2：
-• 舊版 Android 手機也改為全螢幕無邊框顯示，畫面更完整
+奇門羅盤 1.11.3：
+• 宮位詳情新增天盤干、地盤干的五行與生剋說明，並列出青龍返首、太白入熒等格局名稱
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.11.2：
-• 旧版 Android 手机也改为全屏无边框显示，画面更完整
+奇门罗盘 1.11.3：
+• 宫位详情新增天盘干、地盘干的五行与生克说明，并列出青龙返首、太白入荧等格局名称
 </zh-CN>
 <en-US>
-Qimen Compass 1.11.2:
-• Edge-to-edge full-screen display now also on older Android versions
+Qimen Compass 1.11.3:
+• Palace details now show the element of each Heaven and Earth stem, how they interact, and any named pattern
 </en-US>
 <ja-JP>
-奇門コンパス 1.11.2：
-• 旧バージョンの Android でも全画面（エッジツーエッジ）表示に対応
+奇門コンパス 1.11.3：
+• 宮の詳細に天盤干・地盤干の五行と相生相剋、格局の名称を表示
 </ja-JP>
 <ko-KR>
-기문 나침반 1.11.2:
-• 이전 Android 버전에서도 전체 화면(엣지 투 엣지)으로 표시
+기문 나침반 1.11.3:
+• 궁 상세 화면에 천반·지반 천간의 오행과 생극 관계, 격국 이름을 표시
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.11.2:
-• Hiển thị toàn màn hình tràn viền cả trên các phiên bản Android cũ
+La bàn Kỳ Môn 1.11.3:
+• Chi tiết cung nay hiển thị ngũ hành của can thiên bàn và địa bàn, quan hệ sinh khắc và tên cách cục
 </vi>
 <es-ES>
-Qimen Compass 1.11.2:
-• Pantalla completa de borde a borde también en versiones antiguas de Android
+Qimen Compass 1.11.3:
+• El detalle del palacio muestra el elemento de los troncos de Cielo y Tierra, su relación y los patrones con nombre
 </es-ES>
 <es-US>
-Qimen Compass 1.11.2:
-• Pantalla completa de borde a borde también en versiones anteriores de Android
+Qimen Compass 1.11.3:
+• El detalle del palacio muestra el elemento de los troncos de Cielo y Tierra, su relación y los patrones con nombre
 </es-US>
 <pt-BR>
-Qimen Compass 1.11.2:
-• Tela cheia de ponta a ponta também em versões antigas do Android
+Qimen Compass 1.11.3:
+• Os detalhes do palácio mostram o elemento dos troncos do Céu e da Terra, a relação entre eles e os padrões com nome
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.11.2:
-• Ecrã completo de margem a margem também em versões antigas do Android
+Qimen Compass 1.11.3:
+• Os detalhes do palácio mostram o elemento dos troncos do Céu e da Terra, a relação entre eles e os padrões com nome
 </pt-PT>
 <id>
-Qimen Compass 1.11.2:
-• Tampilan layar penuh edge-to-edge kini juga di versi Android lama
+Qimen Compass 1.11.3:
+• Detail istana kini menampilkan unsur batang Langit dan Bumi, hubungan keduanya, dan nama polanya
 </id>
 <th>
-Qimen Compass 1.11.2:
-• แสดงผลเต็มจอแบบไร้ขอบบน Android เวอร์ชันเก่าด้วย
+Qimen Compass 1.11.3:
+• รายละเอียดวังแสดงธาตุของก้านฟ้าและก้านดิน ความสัมพันธ์ส่งเสริมหรือข่ม และชื่อรูปแบบ
 </th>
 <ar>
-بوصلة تشيمن 1.11.2:
-• عرض بملء الشاشة من الحافة إلى الحافة على إصدارات Android الأقدم أيضًا
+بوصلة تشيمن 1.11.3:
+• تعرض تفاصيل القصر الآن عنصر جذعي السماء والأرض والعلاقة بينهما وأسماء الأنماط
 </ar>
 <fr-FR>
-Boussole Qimen 1.11.2 :
-• Affichage plein écran bord à bord aussi sur les anciennes versions d'Android
+Boussole Qimen 1.11.3 :
+• Le détail du palais affiche l'élément des troncs du Ciel et de la Terre, leur relation et le nom des configurations
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.11.2:
-• Visualizzazione a schermo intero edge-to-edge anche sulle versioni Android meno recenti
+Bussola Qimen 1.11.3:
+• I dettagli del palazzo mostrano l'elemento dei tronchi di Cielo e Terra, la loro relazione e il nome delle configurazioni
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.11.2:
-• Randloses Vollbild jetzt auch auf älteren Android-Versionen
+Qimen-Kompass 1.11.3:
+• Palastdetails zeigen jetzt das Element der Himmels- und Erdstämme, ihre Beziehung und benannte Muster
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.11.2:
-• Eski Android sürümlerinde de kenardan kenara tam ekran görünüm
+Qimen Pusulası 1.11.3:
+• Saray ayrıntıları artık Gök ve Yer gövdelerinin elementini, ilişkilerini ve düzen adlarını gösteriyor
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.11.2:
-• Pełnoekranowy widok od krawędzi do krawędzi także na starszych wersjach Androida
+Kompas Qimen 1.11.3:
+• Szczegóły pałacu pokazują żywioł pni Nieba i Ziemi, ich relację oraz nazwy wzorów
 </pl-PL>

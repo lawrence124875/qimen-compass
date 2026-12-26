@@ -2340,5 +2340,75 @@
         "type": "String"
       }
     }
-  }
+  },
+  "elementWood": "木",
+  "elementFire": "火",
+  "elementEarth": "土",
+  "elementMetal": "金",
+  "elementWater": "水",
+  "labelStemPair": "天地盤",
+  "stemPairSame": "天盤 {heaven} 與地盤 {earth} 比和",
+  "@stemPairSame": {
+    "placeholders": {
+      "heaven": {
+        "type": "String"
+      },
+      "earth": {
+        "type": "String"
+      }
+    }
+  },
+  "stemPairEarthFeeds": "天盤 {heaven} 受地盤 {earth} 所生",
+  "@stemPairEarthFeeds": {
+    "placeholders": {
+      "heaven": {
+        "type": "String"
+      },
+      "earth": {
+        "type": "String"
+      }
+    }
+  },
+  "stemPairHeavenFeeds": "天盤 {heaven} 生地盤 {earth}",
+  "@stemPairHeavenFeeds": {
+    "placeholders": {
+      "heaven": {
+        "type": "String"
+      },
+      "earth": {
+        "type": "String"
+      }
+    }
+  },
+  "stemPairEarthControls": "天盤 {heaven} 受地盤 {earth} 所剋",
+  "@stemPairEarthControls": {
+    "placeholders": {
+      "heaven": {
+        "type": "String"
+      },
+      "earth": {
+        "type": "String"
+      }
+    }
+  },
+  "stemPairHeavenControls": "天盤 {heaven} 剋地盤 {earth}",
+  "@stemPairHeavenControls": {
+    "placeholders": {
+      "heaven": {
+        "type": "String"
+      },
+      "earth": {
+        "type": "String"
+      }
+    }
+  },
+  "gejuTianDun": "天遁",
+  "gejuDiDun": "地遁",
+  "gejuRenDun": "人遁",
+  "gejuQingLongTaoZou": "青龍逃走",
+  "gejuBaiHuChangKuang": "白虎猖狂",
+  "gejuZhuQueTouJiang": "朱雀投江",
+  "gejuTengSheYaoJiao": "螣蛇夭矯",
+  "gejuTaiBaiRuYing": "太白入熒",
+  "gejuYingRuTaiBai": "熒入太白"
 }

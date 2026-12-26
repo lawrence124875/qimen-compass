@@ -51,6 +51,22 @@ void main() {
     L10n.language = AppLanguages.zhHant;
   });
 
+  testWidgets('宮位詳情標天干五行與天地盤生剋', (tester) async {
+    final l = lookupAppLocalizations(const Locale('zh'));
+    expect(l.stemWithElement(6), '庚（金）');
+    expect(l.stemPairLine(6, 2), '天盤 庚（金） 受地盤 丙（火） 所剋');
+    expect(l.stemPairLine(2, 6), '天盤 丙（火） 剋地盤 庚（金）');
+    expect(l.stemPairLine(2, 1), '天盤 丙（火） 受地盤 乙（木） 所生');
+    expect(l.stemPairLine(1, 2), '天盤 乙（木） 生地盤 丙（火）');
+    expect(l.stemPairLine(4, 5), '天盤 戊（土） 與地盤 己（土） 比和');
+    for (final p in const [1, 2, 3, 4, 6, 7, 8, 9]) {
+      await tester.pumpWidget(_wrap(PalaceDetail(key: ValueKey(p), chart: chart, palace: p), Brightness.light));
+      final pc = chart[p];
+      expect(find.text(l.stemPairLine(pc.heavenStems.first, pc.earthStems.first)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('小尺寸不溢位', (tester) async {
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.of(Brightness.light),

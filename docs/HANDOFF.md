@@ -119,6 +119,7 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 1.11.3（2026-12-26）：宮位詳情的天盤干、地盤干標五行，「五行與化解」加天地盤生剋與具名格局（`namedStemPatterns`、`stemPairLine`）。生剋只作說明、不計分；盤面維持不變（Lawrence 定案）。坑：`l10n.py hans` 用 opencc-python-reimplemented 會改壞既有簡中，只併入新鍵即可。
 - 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。12-14 已上傳 internal＋alpha、手錶 wear:internal；Chrome 建正式版 114＋Wear 正式版 1000114（各自一個版本，手錶 AAB 不能放手機正式版）並「重新開始審查」送審（取代審查中的 1.10.4）。iOS 私人版 run49。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
 - 16 語（2026-12-07 加法 fr、義 it、德 de、土 tr、波 pl，1.10.x）：五語商店文案 `tools/store/aso_listing_eu.py`；`store_screenshots.yml` upload=true 同時更新各語商店文字與截圖。
 
