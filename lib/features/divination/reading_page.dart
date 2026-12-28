@@ -214,7 +214,7 @@ class _ReadingPageState extends State<ReadingPage> {
           ),
         ],
       ),
-      body: ListView(
+      body: SafeArea(top: false, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           if (r.rule.disclaimer)
@@ -272,7 +272,7 @@ class _ReadingPageState extends State<ReadingPage> {
           if (!r.rule.disclaimer)
             Text(l.homeDisclaimer, textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: qm.textMuted)),
         ],
-      ),
+      )),
     );
   }
 }

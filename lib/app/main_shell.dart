@@ -183,7 +183,8 @@ class _MainShellState extends State<MainShell> {
         ],
       ),
       bottomNavigationBar: Column(mainAxisSize: MainAxisSize.min, children: [
-        const AdBanner(),
+        // 導覽列高度由下方 NavigationBar 留，廣告自己的 SafeArea 不再重複留一次
+        MediaQuery.removePadding(context: context, removeBottom: true, child: const AdBanner()),
         NavigationBar(
           selectedIndex: tabs.indexOf(_tab),
           onDestinationSelected: (i) => _select(tabs[i]),

@@ -141,7 +141,7 @@ class _TravelPageState extends State<TravelPage> {
       ),
       body: _prefs == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(
+          : SafeArea(top: false, child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 Wrap(
@@ -201,7 +201,7 @@ class _TravelPageState extends State<TravelPage> {
                 const SizedBox(height: 8),
                 Text(l.homeDisclaimer, style: theme.textTheme.bodySmall),
               ],
-            ),
+            )),
     );
   }
 }

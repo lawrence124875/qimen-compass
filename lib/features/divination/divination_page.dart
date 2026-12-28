@@ -166,7 +166,7 @@ class _DivinationPageState extends State<DivinationPage> {
           ? const Center(child: CircularProgressIndicator())
           : content == null
               ? Center(child: Text(l.divContentMissing, textAlign: TextAlign.center))
-              : ListView(
+              : SafeArea(top: false, child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
                     Text(l.divTopic, style: theme.textTheme.titleMedium),
@@ -220,7 +220,7 @@ class _DivinationPageState extends State<DivinationPage> {
                     Text(l.homeDisclaimer,
                         textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: context.qm.textMuted)),
                   ],
-                ),
+                )),
     );
   }
 }

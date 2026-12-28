@@ -26,7 +26,7 @@ Future<void> showTravelNotifyOptions(BuildContext context, TravelPrefs p, {VoidC
       }
 
       return SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(l.travelNotifyOptions, style: Theme.of(sheet).textTheme.titleMedium),
