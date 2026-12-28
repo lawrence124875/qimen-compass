@@ -295,7 +295,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
       isScrollControlled: true,
       showDragHandle: true,
       builder: (context) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(ZeShiText.when(context.l10n, s), style: Theme.of(context).textTheme.titleMedium),

@@ -76,7 +76,7 @@ class TrialPrompt {
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(28, 0, 28, 20),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(l.trialPromptTitle, style: Theme.of(sheet).textTheme.titleMedium, textAlign: TextAlign.center),
