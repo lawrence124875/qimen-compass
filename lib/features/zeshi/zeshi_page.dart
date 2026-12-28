@@ -332,7 +332,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
       ]),
       body: _prefs == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(
+          : SafeArea(top: false, child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 Wrap(spacing: 8, runSpacing: 8, children: [
@@ -464,7 +464,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
                 const SizedBox(height: 4),
                 Text(l.homeDisclaimer, style: theme.textTheme.bodySmall?.copyWith(color: context.qm.textMuted)),
               ],
-            ),
+            )),
     );
   }
 }

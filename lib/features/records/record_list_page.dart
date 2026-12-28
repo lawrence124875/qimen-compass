@@ -106,7 +106,8 @@ class _RecordListPageState extends State<RecordListPage> {
           ),
         ],
       ),
-      bottomNavigationBar: const AdBanner(),
+      // 沒有廣告（訂閱／未載入）時 AdBanner 高度為 0，仍要留出系統導覽列的高度
+      bottomNavigationBar: const SafeArea(top: false, child: AdBanner()),
       body: ValueListenableBuilder<int>(
         valueListenable: s.records.changes,
         builder: (context, _, __) => FutureBuilder<List<QimenRecord>>(

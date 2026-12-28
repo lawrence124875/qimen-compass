@@ -44,7 +44,7 @@ class _CoursePageState extends State<CoursePage> {
           if (course.isEmpty) return Center(child: Text(l.courseEmpty));
           return ListenableBuilder(
             listenable: Listenable.merge([CourseProgress.instance, CourseAccess.premium]),
-            builder: (context, _) => ListView(
+            builder: (context, _) => SafeArea(top: false, child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 Text(course.title, style: serif(Theme.of(context).textTheme.headlineSmall)),
@@ -65,7 +65,7 @@ class _CoursePageState extends State<CoursePage> {
                   ),
                 ),
               ],
-            ),
+            )),
           );
         },
       ),

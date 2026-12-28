@@ -158,7 +158,7 @@ class _TravelSessionPageState extends State<TravelSessionPage> {
     };
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: ListView(
+      body: SafeArea(top: false, child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(l.travelGoTo(dir, slot.bearing.round()), style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
@@ -196,7 +196,7 @@ class _TravelSessionPageState extends State<TravelSessionPage> {
                 : FilledButton(onPressed: _start, child: Text(_done ? l.travelAgain : l.travelStart)),
           ),
         ],
-      ),
+      )),
     );
   }
 }

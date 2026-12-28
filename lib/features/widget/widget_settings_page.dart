@@ -60,7 +60,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
       appBar: AppBar(title: Text(l.widgetSettingsTitle)),
       body: d == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 24), children: [
+          : SafeArea(top: false, child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 24), children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
                 child: Text(l.widgetSettingsHint, style: text.bodyMedium?.copyWith(color: qm.textMuted)),
@@ -107,7 +107,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                   if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.widgetApplied)));
                 },
               ),
-            ]),
+            ])),
     );
   }
 }
