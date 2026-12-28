@@ -5,7 +5,7 @@
 需 Secret PLAY_SERVICE_ACCOUNT_JSON；該服務帳戶要在 Search Console 被加為使用者（受限即可），
 其 GCP 專案要啟用 Google Search Console API。沒權限時也會寫出錯誤與服務帳戶信箱。
 """
-import datetime as dt, json, os, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import concurrent.futures as cf, datetime as dt, json, os, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 
@@ -28,7 +28,7 @@ def err(where, r):
     res['errors'].append({'where': where, 'status': r.status_code, 'message': m[:500]})
 
 API = 'https://searchconsole.googleapis.com'
-r = s.get(f'{API}/webmasters/v3/sites')
+r = s.get(f'{API}/webmasters/v3/sites', timeout=30)
 sites = [x['siteUrl'] for x in r.json().get('siteEntry', [])] if r.ok else []
 if not r.ok:
     err('sites', r)
@@ -51,7 +51,7 @@ res['periods'] = {'d7': [str(cur[0]), str(cur[1])], 'prev7': [str(prev[0]), str(
 
 def query(rng, dims, limit=25):
     body = {'startDate': str(rng[0]), 'endDate': str(rng[1]), 'dimensions': dims, 'rowLimit': limit}
-    rr = s.post(f'{API}/webmasters/v3/sites/{enc}/searchAnalytics/query', json=body)
+    rr = s.post(f'{API}/webmasters/v3/sites/{enc}/searchAnalytics/query', json=body, timeout=60)
     if not rr.ok:
         err(f'query {dims}', rr); return []
     return [{'keys': x.get('keys', []), 'clicks': x['clicks'], 'impressions': x['impressions'],
@@ -62,7 +62,7 @@ res['top_queries'] = query(cur, ['query'])
 res['top_pages'] = query(cur, ['page'])
 res['by_country'] = query(cur, ['country'], 15)
 
-rr = s.get(f'{API}/webmasters/v3/sites/{enc}/sitemaps')
+rr = s.get(f'{API}/webmasters/v3/sites/{enc}/sitemaps', timeout=30)
 res['sitemaps'] = rr.json().get('sitemap', []) if rr.ok else []
 if not rr.ok:
     err('sitemaps', rr)
@@ -87,24 +87,40 @@ while todo:
     else:
         urls += [x.text.strip() for x in root.iter(ns + 'loc')]
 urls = sorted(set(urls))
-states, indexed_by_lang, failed = {}, {}, 0
-for u in urls[:1500]:
-    rr = s.post(f'{API}/v1/urlInspection/index:inspect', json={'inspectionUrl': u, 'siteUrl': site})
-    if not rr.ok:
-        failed += 1
-        if failed <= 3:
-            err('inspect', rr)
-        if rr.status_code in (403, 429):
-            break
-        continue
-    ir = rr.json().get('inspectionResult', {}).get('indexStatusResult', {})
-    st = ir.get('coverageState', 'unknown')
-    states[st] = states.get(st, 0) + 1
-    if ir.get('verdict') == 'PASS':
-        seg = urllib.parse.urlparse(u).path.strip('/').split('/')[0] or '(root)'
-        indexed_by_lang[seg] = indexed_by_lang.get(seg, 0) + 1
-    time.sleep(0.15)
-res['index'] = {'sitemap_urls': len(urls), 'inspected': sum(states.values()),
+states, indexed_by_lang, fails = {}, {}, []
+deadline = time.time() + 20 * 60  # 最多 20 分鐘，週報 06:17 前一定寫得出檔案
+
+def inspect(u):
+    if time.time() > deadline:
+        return u, None, 'skipped'
+    for attempt in range(3):
+        try:
+            rr = s.post(f'{API}/v1/urlInspection/index:inspect', json={'inspectionUrl': u, 'siteUrl': site}, timeout=30)
+        except Exception as e:  # noqa
+            last = str(e)[:200]; time.sleep(2); continue
+        if rr.status_code == 429:
+            time.sleep(10 * (attempt + 1)); last = '429'; continue
+        if not rr.ok:
+            return u, None, rr
+        return u, rr.json().get('inspectionResult', {}).get('indexStatusResult', {}), None
+    return u, None, last
+
+with cf.ThreadPoolExecutor(max_workers=8) as ex:
+    for u, ir, e in ex.map(inspect, urls[:1500]):
+        if ir is None:
+            fails.append(e)
+            continue
+        st = ir.get('coverageState', 'unknown')
+        states[st] = states.get(st, 0) + 1
+        if ir.get('verdict') == 'PASS':
+            seg = urllib.parse.urlparse(u).path.strip('/').split('/')[0] or '(root)'
+            indexed_by_lang[seg] = indexed_by_lang.get(seg, 0) + 1
+for e in [f for f in fails if not isinstance(f, str)][:3]:
+    err('inspect', e)
+skipped = sum(1 for f in fails if f == 'skipped')
+if any(isinstance(f, str) and f != 'skipped' for f in fails):
+    res['errors'].append({'where': 'inspect', 'status': 0, 'message': next(f for f in fails if isinstance(f, str) and f != 'skipped')})
+res['index'] = {'sitemap_urls': len(urls), 'inspected': sum(states.values()), 'skipped_for_time': skipped,
                 'indexed': sum(indexed_by_lang.values()), 'by_state': states, 'indexed_by_section': indexed_by_lang}
 save()
 print('done')
