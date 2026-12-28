@@ -50,6 +50,11 @@ QUERIES = {
     'play_click_by_page': {'dimensions': ['pagePath'], 'filter': ev('play_click')},
     'outbound_play_links': {'dimensions': ['linkUrl'], 'filter': {'filter': {
         'fieldName': 'linkUrl', 'stringFilter': {'matchType': 'CONTAINS', 'value': 'play.google.com'}}}},
+    'play_click_by_app_lang_source': {'dimensions': ['customEvent:app', 'customEvent:lang', 'sessionSource'],
+                                      'filter': ev('play_click')},
+    # 網站：總瀏覽、使用者、工作階段，以及流量來源
+    'site_totals': {'dimensions': [], 'metrics': ['screenPageViews', 'activeUsers', 'sessions']},
+    'site_by_source': {'dimensions': ['sessionSource', 'sessionMedium'], 'metrics': ['sessions', 'activeUsers', 'screenPageViews']},
     # App：首次開啟的來源（Play 安裝參照 utm_source=website 會記在 first_open 的首次來源）
     'first_open_by_source': {'dimensions': ['streamName', 'firstUserSource', 'firstUserMedium', 'firstUserCampaignName'],
                              'filter': ev('first_open')},
@@ -58,8 +63,11 @@ QUERIES = {
 for p in props:
     out = dict(p, reports={})
     for key, q in QUERIES.items():
+        mets = q.get('metrics', ['eventCount'])
         body = {'dateRanges': RANGES, 'dimensions': [{'name': d} for d in q['dimensions']],
-                'metrics': [{'name': 'eventCount'}], 'dimensionFilter': q['filter'], 'limit': 1000}
+                'metrics': [{'name': m} for m in mets], 'limit': 1000}
+        if q.get('filter'):
+            body['dimensionFilter'] = q['filter']
         rr = s.post(f"https://analyticsdata.googleapis.com/v1beta/{p['property']}:runReport", json=body)
         if not rr.ok:
             err(f"{p['property']} {key}", rr)
@@ -68,8 +76,9 @@ for p in props:
         for row in rr.json().get('rows', []):
             dims = [d.get('value', '') for d in row.get('dimensionValues', [])]
             # 有兩個日期區間時，GA4 會在最後多一欄 dateRange
-            rows.append({'dims': dims, 'count': int(row['metricValues'][0]['value'])})
-        out['reports'][key] = {'dimensions': q['dimensions'] + ['dateRange'], 'rows': rows}
+            vals = [float(m.get('value', 0)) for m in row.get('metricValues', [])]
+            rows.append({'dims': dims, 'count': int(vals[0]) if vals else 0, 'metrics': dict(zip(mets, vals))})
+        out['reports'][key] = {'dimensions': q['dimensions'] + ['dateRange'], 'metrics': mets, 'rows': rows}
     res['properties'].append(out)
 
 json.dump(res, open(os.path.join(OUT, 'ga4.json'), 'w'), ensure_ascii=False, indent=1)
