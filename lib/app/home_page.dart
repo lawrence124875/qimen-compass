@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/engine.dart' hide Element;
 import '../features/almanac/almanac_page.dart';
+import '../features/personal/annual_report_page.dart';
 import '../features/personal/natal_report_page.dart';
 import '../features/personal/personal_page.dart';
 import '../features/family/family_page.dart';
@@ -185,17 +186,22 @@ class _HomePageState extends State<HomePage> {
           );
           final board = ChartBoard(chart: _chart);
           final svc = AppServices.of(context);
-          final report = svc.featureEnabled('natal_report')
+          Widget reportButton(IconData icon, String label, VoidCallback onPressed) => Expanded(
+                child: FilledButton.tonalIcon(
+                  icon: Icon(icon),
+                  onPressed: onPressed,
+                  label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+              );
+          final natal = svc.featureEnabled('natal_report'), annual = svc.featureEnabled('annual_report');
+          final report = natal || annual
               ? Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.tonalIcon(
-                      icon: const Icon(Icons.auto_stories_outlined),
-                      onPressed: () => NatalReportPage.open(context),
-                      label: Text(l.reportTitle),
-                    ),
-                  ),
+                  child: Row(children: [
+                    if (natal) reportButton(Icons.auto_stories_outlined, l.reportTitle, () => NatalReportPage.open(context)),
+                    if (natal && annual) const SizedBox(width: 8),
+                    if (annual) reportButton(Icons.auto_awesome_outlined, l.annualTitle, () => AnnualReportPage.open(context)),
+                  ]),
                 )
               : const SizedBox.shrink();
           final actionsRow = Row(children: [

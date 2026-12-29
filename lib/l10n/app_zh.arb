@@ -2450,5 +2450,119 @@
   "gejuZhuQueTouJiang": "朱雀投江",
   "gejuTengSheYaoJiao": "螣蛇夭矯",
   "gejuTaiBaiRuYing": "太白入熒",
-  "gejuYingRuTaiBai": "熒入太白"
+  "gejuYingRuTaiBai": "熒入太白",
+  "annualTitle": "年度運勢報告",
+  "annualYear": "{year} 年度運勢",
+  "@annualYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "annualSub": "全年重點、12 個月起伏與吉方",
+  "annualCounts": "順月 {good} 個、留意月 {care} 個",
+  "@annualCounts": {
+    "placeholders": {
+      "good": {
+        "type": "int"
+      },
+      "care": {
+        "type": "int"
+      }
+    }
+  },
+  "annualFocus": "各方面重點",
+  "annualFocusHint": "事業看開門、財運看生門、感情看乙庚或六合在年盤的落宮；與你的關係依日干所在的宮而定",
+  "annualDirs": "全年吉方",
+  "annualDirsHint": "你的本命吉方中，這一年也順的方位",
+  "annualDirsNone": "這一年沒有特別順的方位，以每月吉方為準",
+  "annualAvoid": "少往：{dirs}",
+  "@annualAvoid": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      }
+    }
+  },
+  "annualMonths": "12 個月重點",
+  "annualMonthsHint": "依節氣換月，看月盤上你的年命宮與當月最有利的事",
+  "annualMonthFocus": "宜重點：{topic}",
+  "@annualMonthFocus": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "annualMonthDir": "吉方：{dir}",
+  "@annualMonthDir": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "annualBest": "較順的月份",
+  "annualCare": "留意的月份",
+  "annualNone": "沒有特別突出的月份",
+  "annualDaYunChange": "這一年交大運，生活重心容易轉換，重大決定宜放慢腳步",
+  "annualLocked": "訂閱看完整年度報告：各方面重點、全年吉方與 12 個月重點",
+  "reviewTitle": "每月應驗回顧",
+  "reviewSub": "看每個月記了什麼、哪一類最符合",
+  "reviewEmpty": "這個月沒有紀錄\n問事、擇時或盤面存下紀錄後，就能在這裡回顧",
+  "reviewCount": "共 {total} 則，已回饋 {judged} 則",
+  "@reviewCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "judged": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewPending": "還沒填結果：{n} 則",
+  "@reviewPending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewPendingHint": "點一下，補上事情後來怎麼樣",
+  "reviewRate": "符合率",
+  "reviewRateHint": "符合算 1、部分符合算半，只計已回饋的紀錄",
+  "reviewPrev": "上個月：{rate}%",
+  "@reviewPrev": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewByKind": "各類符合率",
+  "reviewBest": "最符合的一類：{name}（{rate}%）",
+  "@reviewBest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewNeedMore": "同一類回饋滿 {n} 則才會比較",
+  "@reviewNeedMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewLocked": "訂閱看符合率、各類比較與上月對照",
+  "reviewReminder": "每月 1 日提醒我回顧上個月",
+  "reviewRemindTitle": "上個月的紀錄，後來如何？",
+  "reviewRemindBody": "花一分鐘補上結果，看看哪一類最符合"
 }

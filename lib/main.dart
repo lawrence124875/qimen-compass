@@ -17,6 +17,8 @@ import 'core/telemetry/usage_sharing.dart';
 import 'features/course/course.dart';
 import 'features/family/family_store.dart';
 import 'features/reminders/day_alert_reminder.dart';
+import 'features/records/monthly_review_page.dart';
+import 'features/reminders/monthly_review_reminder.dart';
 import 'features/reminders/natal_alert_reminder.dart';
 import 'features/reminders/house_month_reminder.dart';
 import 'features/reminders/daily_reminder.dart';
@@ -30,7 +32,7 @@ import 'features/map/maps_link.dart';
 import 'services/notifications.dart';
 
 /// 功能 id（Remote Config `qm_feature_<id>`，預設開）。
-const featureIds = ['compass', 'travel', 'divination', 'zeshi', 'house', 'records', 'course', 'map', 'destination', 'almanac', 'personal', 'synastry', 'move', 'facing', 'widget', 'family', 'alerts', 'wear', 'natal_report', 'personal_day', 'bazhai'];
+const featureIds = ['compass', 'travel', 'divination', 'zeshi', 'house', 'records', 'course', 'map', 'destination', 'almanac', 'personal', 'synastry', 'move', 'facing', 'widget', 'family', 'alerts', 'wear', 'natal_report', 'personal_day', 'bazhai', 'annual_report', 'monthly_review'];
 
 Future<void> main() async {
   final startup = Stopwatch()..start();
@@ -116,6 +118,10 @@ Future<void> main() async {
     feedback: const FirestoreFeedbackSender(),
   );
   Notifications.routes[TravelReminders.payload] = () => MaterialPageRoute(builder: (_) => const TravelPage());
+  Notifications.routes[MonthlyReviewReminder.payload] = () => MaterialPageRoute(builder: (_) => const MonthlyReviewPage());
+  if (services.featureEnabled('monthly_review')) MonthlyReviewReminder.store = services.records;
+  // 紀錄增減：當月第一則存下後才排月初回顧提醒
+  services.records.changes.addListener(() => MonthlyReviewReminder.reschedule().catchError((_) {}));
   // 通常早就回來了；最多等 200 ms，沒等到就照舊由 MainShell 之後處理
   await widgetLaunch.timeout(const Duration(milliseconds: 200), onTimeout: () => null);
   runApp(AppServices(services: services, child: const QimenApp()));
@@ -161,6 +167,7 @@ Future<void> _refreshJobs() async {
       DayAlertReminder.reschedule,
       NatalAlertReminder.reschedule,
       HouseMonthReminder.reschedule,
+      MonthlyReviewReminder.reschedule,
       DoorHours.reschedule,
       _syncWear,
     ]) {

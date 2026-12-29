@@ -16,6 +16,7 @@ import 'package:qimen_compass/features/records/record_actions.dart';
 import 'package:qimen_compass/features/reminders/daily_reminder.dart';
 import 'package:qimen_compass/features/reminders/day_alert_reminder.dart';
 import 'package:qimen_compass/features/reminders/house_month_reminder.dart';
+import 'package:qimen_compass/features/reminders/monthly_review_reminder.dart';
 import 'package:qimen_compass/features/reminders/natal_alert_reminder.dart';
 import 'package:qimen_compass/features/travel/travel_log.dart';
 import 'package:qimen_compass/features/travel/travel_reminders.dart';
@@ -39,6 +40,7 @@ void main() {
       (NatalAlertReminder.idFrom, NatalAlertReminder.idTo),
       (HouseMonthReminder.idFrom, HouseMonthReminder.idTo),
       (DoorHours.idFrom, DoorHours.idTo),
+      (MonthlyReviewReminder.idFrom, MonthlyReviewReminder.idTo),
       (SlotReminders.idFrom, SlotReminders.idTo),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     for (var i = 1; i < ranges.length; i++) {
