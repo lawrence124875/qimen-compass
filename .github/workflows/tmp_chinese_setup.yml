@@ -1,0 +1,71 @@
+# 暫時：用既有 google-services.json 產生中文背景朗讀（com.lclab.chineseaudio）的設定，存到私人 repo chinese-app-builds 分支；
+# 並讀智慧聽覺巡航目前訂閱價格。用完刪分支，不併 main。日誌不印任何金鑰。
+name: tmp chinese setup
+on:
+  push:
+    branches: [claude/chinese-app-setup]
+    paths: ['.github/workflows/tmp_chinese_setup.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: google-services.json
+        env:
+          B64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'P'
+          import base64, copy, json, os
+          d = json.loads(base64.b64decode(os.environ['B64']))
+          assert d['project_info']['project_id'] == 'learning-english-5ea8b', 'project mismatch'
+          pkg = lambda c: c['client_info']['android_client_info']['package_name']
+          cs = {pkg(c): c for c in d['client']}
+          keys = {tuple(k['current_key'] for k in c['api_key']) for c in d['client']}
+          print('::notice title=clients::', sorted(cs), 'distinct api key sets:', len(keys))
+          c = copy.deepcopy(cs['com.lclab.qimen'])
+          c['client_info'] = {'mobilesdk_app_id': '1:851981694646:android:e4420c9819984e6bc61817',
+                              'android_client_info': {'package_name': 'com.lclab.chineseaudio'}}
+          c['oauth_client'] = []
+          c['services'] = {'appinvite_service': {'other_platform_oauth_client': []}}
+          json.dump({'project_info': d['project_info'], 'client': [c], 'configuration_version': d.get('configuration_version', '1')},
+                    open('/tmp/gs.json', 'w'), indent=2)
+          P
+          r=repos/lawrence124875/chinese-app-builds; b=claude/app-config
+          sha=$(gh api $r/git/ref/heads/main --jq .object.sha)
+          gh api $r/git/ref/heads/$b --silent 2>/dev/null || gh api -X POST $r/git/refs -f ref=refs/heads/$b -f sha=$sha --silent
+          old=$(gh api "$r/contents/config/google-services.json?ref=$b" --jq .sha 2>/dev/null || true)
+          case "$old" in *message*) old="";; esac
+          gh api -X PUT $r/contents/config/google-services.json -f message='Firebase 設定檔（中文背景朗讀）' -f branch=$b \
+            -f content="$(base64 -w0 /tmp/gs.json)" ${old:+-f sha=$old} --silent
+          echo '::notice title=firebase::已存到 chinese-app-builds'
+      - name: 英文版訂閱價格與中文版 Play 狀態
+        if: ${{ always() }}
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python3 - <<'P'
+          import json, os
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          c = service_account.Credentials.from_service_account_info(json.loads(os.environ['SA']), scopes=['https://www.googleapis.com/auth/androidpublisher'])
+          api = build('androidpublisher', 'v3', credentials=c, cache_discovery=False)
+          for p in ('premium_monthly', 'premium_yearly'):
+              try:
+                  s = api.monetization().subscriptions().get(packageName='tw.bcc.englishapp', productId=p).execute()
+                  for bp in s['basePlans']:
+                      pr = {r['regionCode']: r['price'] for r in bp.get('regionalConfigs', []) if 'price' in r}
+                      f = lambda x: f"{x['currencyCode']} {int(x.get('units', 0)) + x.get('nanos', 0) / 1e9:g}"
+                      print(f"::notice title={p}::{bp['basePlanId']} {bp['state']} " + ' / '.join(f"{k} {f(pr[k])}" for k in ('TW', 'US', 'JP', 'KR', 'VN') if k in pr) + f" 共 {len(pr)} 區")
+                  o = api.monetization().subscriptions().basePlans().offers().list(packageName='tw.bcc.englishapp', productId=p, basePlanId='-').execute()
+                  print(f"::notice title={p} offers::" + ', '.join(f"{x['offerId']} {x['state']}" for x in o.get('subscriptionOffers', [])))
+              except Exception as e:
+                  print(f'::warning title={p}::{type(e).__name__} {str(e)[:200]}')
+          try:
+              api.edits().insert(packageName='com.lclab.chineseaudio', body={}).execute(); print('::notice title=play::中文版已存在')
+          except Exception as e:
+              print(f'::notice title=play::中文版 {str(e)[:160]}')
+          P
