@@ -57,13 +57,22 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
+          # Secret 貼上時可能帶換行：Gradle 的 properties 會自動去掉，jarsigner 不會，所以先去掉（新值也遮蔽）
+          for v in KS_PASS KEY_PASS KEY_ALIAS; do
+            t=$(printf '%s' "${!v}" | tr -d '\r\n')
+            echo "::add-mask::$t"
+            export "$v=$t"
+          done
           ks="$RUNNER_TEMP/upload.jks"
           trap 'rm -f "$ks"' EXIT
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$ks"
           zip -q -d "$AAB" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/MANIFEST.MF' || true
           jarsigner -keystore "$ks" -storepass:env KS_PASS -keypass:env KEY_PASS \
-            -sigalg SHA256withRSA -digestalg SHA-256 "$AAB" "$KEY_ALIAS" > /dev/null
-          jarsigner -verify "$AAB" | grep -q 'jar verified' && echo '::notice title=簽署::已用上傳金鑰重簽'
+            -sigalg SHA256withRSA -digestalg SHA-256 "$AAB" "$KEY_ALIAS" > "$RUNNER_TEMP/sign.log" 2>&1 \
+            || { grep -i '^jarsigner' "$RUNNER_TEMP/sign.log" || true; echo '::error title=簽署::jarsigner 簽署失敗'; exit 1; }
+          jarsigner -verify "$AAB" > "$RUNNER_TEMP/verify.log" 2>&1 || true
+          grep -q 'jar verified' "$RUNNER_TEMP/verify.log" || { echo '::error title=簽署::簽章驗證失敗'; exit 1; }
+          echo '::notice title=簽署::已用上傳金鑰重簽'
 
       - name: 上傳
         env:
