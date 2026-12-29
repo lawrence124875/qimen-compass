@@ -2,7 +2,7 @@
 """把一個 App 的 Play 訂閱（各國價格、試用優惠）原樣複製到另一個 App（play_subscriptions.yml mode=dump／copy）。
 
   SA=... SRC=tw.bcc.englishapp DST=com.lclab.chineseaudio MODE=dump|copy python3 tools/store/play_clone_subs.py
-dump 只讀 SRC 並列出各國價格；copy 逐國照抄（不做匯率換算），商品文字取自 store/subs_<DST>.json，
+dump 只讀 SRC 並列出各國價格；copy 逐國照抄（不做匯率換算），商品文字取自 store/subs_<DST>.json（沒有就沿用 SRC），
 已存在的商品不覆蓋。copy 完會再讀回 DST 和 SRC 逐國比對。
 """
 import json, os, pathlib, sys
@@ -55,17 +55,16 @@ dump(SRC)
 if MODE != 'copy':
     sys.exit(0)
 
-texts = json.loads((pathlib.Path(__file__).resolve().parents[2] / f'store/subs_{DST}.json').read_text(encoding='utf-8'))
+tf = pathlib.Path(__file__).resolve().parents[2] / f'store/subs_{DST}.json'  # 可省略；沒有就沿用 SRC 的文字
+texts = json.loads(tf.read_text(encoding='utf-8')) if tf.exists() else {}
 have = {s['productId'] for s in subs.list(packageName=DST).execute().get('subscriptions', [])}
 for s in subs.list(packageName=SRC).execute()['subscriptions']:
     pid = s['productId']
-    if pid not in texts:
-        print('略過', pid); continue
     active = [b for b in s['basePlans'] if b.get('state') == 'ACTIVE']
     if pid in have:
         print(pid, '已存在，不覆蓋')
     else:
-        body = {'packageName': DST, 'productId': pid, 'listings': texts[pid],
+        body = {'packageName': DST, 'productId': pid, 'listings': texts.get(pid) or s['listings'],
                 'basePlans': [{k: v for k, v in b.items() if k != 'state'} for b in active]}
         if s.get('taxAndComplianceSettings'):
             body['taxAndComplianceSettings'] = s['taxAndComplianceSettings']
