@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qimen_compass/app/services.dart';
 import 'package:qimen_compass/app/settings/app_settings.dart';
 import 'package:qimen_compass/app/theme/app_theme.dart';
 import 'package:qimen_compass/features/calendar/add_to_calendar.dart';
@@ -56,13 +57,13 @@ void main() {
     tester.view.physicalSize = const Size(360, 4000);
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(MaterialApp(
+    await tester.pumpWidget(AppServices(services: Services(), child: MaterialApp(
       theme: AppTheme.of(Brightness.dark),
       locale: const Locale('zh'),
       supportedLocales: const [Locale('zh'), Locale('en')],
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: const ZeShiPage(joint: true),
-    ));
+    )));
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
