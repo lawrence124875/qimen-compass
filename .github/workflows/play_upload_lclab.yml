@@ -23,6 +23,10 @@ on:
         description: '測試軌'
         required: false
         default: 'internal'
+      draft_tracks:
+        description: '同一版另存草稿的測試軌（例：alpha；不發布、不送審）'
+        required: false
+        default: ''
       check_only:
         type: boolean
         default: false
@@ -79,6 +83,7 @@ jobs:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           PKG: ${{ inputs.pkg }}
           TRACKS: ${{ inputs.tracks }}
+          DRAFT_TRACKS: ${{ inputs.draft_tracks }}
           CHECK_ONLY: ${{ inputs.check_only }}
         run: |
           if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
