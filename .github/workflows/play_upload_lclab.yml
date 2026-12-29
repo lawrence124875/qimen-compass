@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       pkg:
-        description: '套件名稱（com.lclab.qiangua／com.lclab.tarot／tw.bcc.englishapp）'
+        description: '套件名稱（com.lclab.qiangua／com.lclab.tarot／tw.bcc.englishapp／com.lclab.chineseaudio）'
         required: true
       repo:
         description: 'AAB 所在私人 repo（iching-content／tarot-content／english-app-builds）'
@@ -24,6 +24,10 @@ on:
         required: false
         default: 'internal'
       check_only:
+        type: boolean
+        default: false
+      resign:
+        description: '先用本 repo 的上傳金鑰重簽 AAB（來源是 debug 簽署時用，例：中文背景朗讀）'
         type: boolean
         default: false
 
@@ -43,6 +47,24 @@ jobs:
           ls -la dist
           f=$(ls dist/*.aab | grep -v -i -E 'SELF-USE|personal|wear' | head -1)
           echo "AAB=$f" >> "$GITHUB_ENV"
+      # Lawrence 2026-12-29：中文背景朗讀共用奇門的上傳金鑰。先拿掉原簽章再簽，金鑰只在 runner 暫存。
+      - name: 重簽 AAB
+        if: ${{ inputs.resign && !inputs.check_only }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          ks="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$ks"' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$ks"
+          zip -q -d "$AAB" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/MANIFEST.MF' || true
+          jarsigner -keystore "$ks" -storepass:env KS_PASS -keypass:env KEY_PASS \
+            -sigalg SHA256withRSA -digestalg SHA-256 "$AAB" "$KEY_ALIAS" > /dev/null
+          jarsigner -verify "$AAB" | grep -q 'jar verified' && echo '::notice title=簽署::已用上傳金鑰重簽'
+
       - name: 上傳
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
