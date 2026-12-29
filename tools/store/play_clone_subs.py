@@ -16,7 +16,21 @@ creds = service_account.Credentials.from_service_account_info(
 subs = build('androidpublisher', 'v3', credentials=creds, cache_discovery=False).monetization().subscriptions()
 plans = subs.basePlans()
 offers = plans.offers()
-RV = os.environ.get('REGIONS_VERSION', '2025/03')
+# 各國幣別依「地區版本」而定；從新到舊試，用第一個和來源幣別相符的
+VERSIONS = ['2025/03', '2025/02', '2025/01', '2022/02', '2022/01']
+
+
+def by_version(call):
+    for i, v in enumerate(VERSIONS):
+        try:
+            r = call(v)
+            VERSIONS[:] = [v]
+            print('地區版本', v)
+            return r
+        except HttpError as e:
+            print('地區版本', v, '不合：', str(e)[-160:])
+            if e.resp.status != 400 or i == len(VERSIONS) - 1:
+                raise
 
 
 def money(p):
@@ -68,7 +82,7 @@ for s in subs.list(packageName=SRC).execute()['subscriptions']:
                 'basePlans': [{k: v for k, v in b.items() if k != 'state'} for b in active]}
         if s.get('taxAndComplianceSettings'):
             body['taxAndComplianceSettings'] = s['taxAndComplianceSettings']
-        subs.create(packageName=DST, productId=pid, regionsVersion_version=RV, body=body).execute()
+        by_version(lambda v: subs.create(packageName=DST, productId=pid, regionsVersion_version=v, body=body).execute())
         print(pid, '已建立')
     cur = subs.get(packageName=DST, productId=pid).execute()
     for b in cur['basePlans']:
@@ -83,8 +97,8 @@ for s in subs.list(packageName=SRC).execute()['subscriptions']:
             if oid not in got:
                 nb = {k: v for k, v in o.items() if k != 'state'}
                 nb['packageName'] = DST
-                offers.create(packageName=DST, productId=pid, basePlanId=b['basePlanId'], offerId=oid,
-                              regionsVersion_version=RV, body=nb).execute()
+                by_version(lambda v: offers.create(packageName=DST, productId=pid, basePlanId=b['basePlanId'], offerId=oid,
+                                                   regionsVersion_version=v, body=nb).execute())
                 got[oid] = {'state': 'DRAFT'}
             if got[oid].get('state') != 'ACTIVE':
                 offers.activate(packageName=DST, productId=pid, basePlanId=b['basePlanId'], offerId=oid, body={}).execute()
