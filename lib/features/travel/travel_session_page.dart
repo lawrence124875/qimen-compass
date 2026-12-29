@@ -145,16 +145,18 @@ class _TravelSessionPageState extends State<TravelSessionPage> {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
     await TravelRunning.start(_record(end, 0));
     if (!_running) return; // 剛開始就停止
-    if (await Notifications.enabled()) {
-      await Notifications.schedule(
-        id: TravelReminders.sessionEnd,
-        title: l.travelSessionDoneTitle,
-        body: widget.mode == SessionMode.water ? l.travelWaterDoneBody : l.travelSessionDoneBody,
-        atUtc: end.toUtc(),
-        channelId: TravelReminders.channelId,
-        channelName: l.travelChannelName,
-      );
-    }
+    try {
+      if (await Notifications.enabled()) {
+        await Notifications.schedule(
+          id: TravelReminders.sessionEnd,
+          title: l.travelSessionDoneTitle,
+          body: widget.mode == SessionMode.water ? l.travelWaterDoneBody : l.travelSessionDoneBody,
+          atUtc: end.toUtc(),
+          channelId: TravelReminders.channelId,
+          channelName: l.travelChannelName,
+        );
+      }
+    } catch (_) {} // 排不了通知時照樣計時
     if (widget.mode != SessionMode.water) await _startSteps();
   }
 
@@ -191,7 +193,11 @@ class _TravelSessionPageState extends State<TravelSessionPage> {
     final end = _endsAt;
     await _stepSub?.cancel();
     _stepSub = null;
-    if (!completed) await Notifications.cancel(TravelReminders.sessionEnd);
+    if (!completed) {
+      try {
+        await Notifications.cancel(TravelReminders.sessionEnd);
+      } catch (_) {} // 通知服務失敗不影響停止與離開
+    }
     if (completed) {
       await TravelLog.add(_record(end ?? DateTime.now(), _steps));
     }
