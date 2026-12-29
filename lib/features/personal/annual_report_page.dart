@@ -149,7 +149,11 @@ class _AnnualReportPageState extends State<AnnualReportPage> {
         Relation.biHe => l.reportRelBiHe,
       };
 
-  Widget _badge(AppLocalizations l, TravelLevel v) => ToneBadge(tone: toneOfLevel(v), label: TravelText.level(l, v));
+  /// 德文等長字等級加上大字時縮小，不擠掉左邊文字。
+  Widget _badge(AppLocalizations l, TravelLevel v) => ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 140),
+        child: FittedBox(fit: BoxFit.scaleDown, child: ToneBadge(tone: toneOfLevel(v), label: TravelText.level(l, v))),
+      );
 
   Widget _body(BuildContext context, AnnualReport r) {
     final l = context.l10n;
@@ -276,7 +280,12 @@ class _AnnualReportPageState extends State<AnnualReportPage> {
       Text(l.annualYear('${r.year} ${r.pillar}'), textAlign: TextAlign.center, style: serif(text.titleMedium)),
       Text('${_date(r.startUtc)} – ${_date(r.endUtc)}', textAlign: TextAlign.center, style: muted),
       const SizedBox(height: 12),
-      Center(child: ToneBadge(tone: toneOfLevel(r.overall.level), label: TravelText.level(l, r.overall.level), large: true)),
+      Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: ToneBadge(tone: toneOfLevel(r.overall.level), label: TravelText.level(l, r.overall.level), large: true),
+        ),
+      ),
       const SizedBox(height: 8),
       Text(_advice(l, r.overall.level), textAlign: TextAlign.center, style: text.bodyLarge),
       const SizedBox(height: 4),

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qimen_compass/app/services.dart';
 import 'package:qimen_compass/app/settings/app_settings.dart';
@@ -13,6 +16,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// 年度運勢報告、每月應驗回顧：上鎖與未上鎖都排得下（窄螢幕、大字、長文字語言），上鎖時不露出詳解。
 void main() {
+  // 用真字型量寬度；測試預設字型每個字母都是方塊，長文字語言會誤報
+  setUpAll(() async {
+    for (final f in ['QmSans', 'QmSerif']) {
+      final l = FontLoader(f);
+      for (final w in ['Regular', 'Bold']) {
+        l.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$f-$w.otf').readAsBytesSync())));
+      }
+      await l.load();
+    }
+    await (FontLoader('QmFbAR')..addFont(Future.value(ByteData.sublistView(File('assets/fonts/QmFbAR-Regular.ttf').readAsBytesSync())))).load();
+  });
   setUp(() async {
     SharedPreferences.setMockInitialValues({'qm_birth_date': '1990-05-20', 'qm_birth_time': 600, 'qm_gender': 'm'});
     await AppSettings.instance.load();
