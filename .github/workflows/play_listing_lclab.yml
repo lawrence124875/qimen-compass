@@ -28,6 +28,8 @@ jobs:
           set -euo pipefail
           mode="${{ inputs.mode }}"; [ -n "$mode" ] || mode=$(sed -n 1p tools/store/listing_mode.txt)
           echo "MODE=$mode" >> "$GITHUB_ENV"
+          plain="${{ inputs.allow_plain_commit }}"; [ -n "$plain" ] || plain=$(sed -n 2p tools/store/listing_mode.txt)
+          echo "ALLOW_PLAIN_COMMIT=$plain" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/s/img"; cd "$RUNNER_TEMP/s"
           for f in listing.json icon_512.png; do gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/store/$f" > "$f"; done
           case "$mode" in images|all) gh release download store-raw --repo "$REPO" --pattern store-final.zip; unzip -q store-final.zip -d img;; esac
@@ -37,7 +39,6 @@ jobs:
           PKG: ${{ inputs.pkg || 'com.lclab.chineseaudio' }}
           CONTACT_EMAIL: lawrence124875@gmail.com
           CONTACT_WEBSITE: https://lawrence124875.github.io/
-          ALLOW_PLAIN_COMMIT: ${{ inputs.allow_plain_commit }}
         run: |
           pip install -q google-api-python-client google-auth
           python3 tools/store/play_listing_any.py "$RUNNER_TEMP/s/listing.json" "$RUNNER_TEMP/s/img" "$RUNNER_TEMP/s/icon_512.png" 2>&1 | tee /tmp/l.log; s=${PIPESTATUS[0]}
