@@ -77,6 +77,8 @@ jobs:
           status=$?
           sed 's/\x1b\[[0-9;]*m//g' /tmp/t.log | grep -E "The following|overflowed|Error|exception" | grep -v "EXCEPTION CAUGHT\|stack:\|See exception" | sort | uniq -c | sort -rn | head -40 | while IFS= read -r l; do echo "::warning::$l"; done
           echo "::notice title=截圖::$(find test/store/goldens -name '*.png' | wc -l) 張；exit=$status"
+          # 畫面還停在載入圈就不上傳（1.13.0 時出行訣曾整批拍到載入圈）
+          if grep -a "STILL_LOADING" /tmp/t.log; then echo "::error::有截圖停在載入圈"; exit 1; fi
 
       - name: 推到 store-assets 分支
         run: |
