@@ -1,0 +1,42 @@
+# LC Lab 其他 App 的商店文字與圖片寫進 Play 商店資訊（只存檔，不送審）。來源在各 App 私人 repo：
+# store/listing.json、store/icon_512.png，圖片在 Release「store-raw」的 store-final.zip。
+name: Play listing (other LC Lab app)
+on:
+  workflow_dispatch:
+    inputs:
+      pkg: { description: '套件名稱', default: 'com.lclab.chineseaudio' }
+      repo: { description: '私人 repo', default: 'chinese-app-builds' }
+      mode: { description: 'show＝只看／text／images／all', default: 'show' }
+      allow_plain_commit:
+        description: 'App 還是草稿時，Play 不收「不送審」參數就用一般存檔'
+        type: boolean
+        default: false
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+      REPO: lawrence124875/${{ inputs.repo || 'chinese-app-builds' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: 取得商店資料
+        run: |
+          set -euo pipefail
+          mode="${{ inputs.mode }}"
+          echo "MODE=$mode" >> "$GITHUB_ENV"
+          echo "ALLOW_PLAIN_COMMIT=${{ inputs.allow_plain_commit }}" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/s/img"; cd "$RUNNER_TEMP/s"
+          for f in listing.json icon_512.png; do gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/store/$f" > "$f"; done
+          case "$mode" in images|all) gh release download store-raw --repo "$REPO" --pattern store-final.zip; unzip -q store-final.zip -d img;; esac
+      - name: 寫進 Play
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PKG: ${{ inputs.pkg || 'com.lclab.chineseaudio' }}
+          CONTACT_EMAIL: lawrence124875@gmail.com
+          CONTACT_WEBSITE: https://lawrence124875.github.io/
+        run: |
+          pip install -q google-api-python-client google-auth
+          python3 tools/store/play_listing_any.py "$RUNNER_TEMP/s/listing.json" "$RUNNER_TEMP/s/img" "$RUNNER_TEMP/s/icon_512.png" 2>&1 | tee /tmp/l.log; s=${PIPESTATUS[0]}
+          [ $s -eq 0 ] || echo "::error::$(tail -3 /tmp/l.log | tr '\n' ' ' | cut -c1-600)"
+          exit $s
