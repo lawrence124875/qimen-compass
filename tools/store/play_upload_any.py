@@ -15,6 +15,7 @@ from googleapiclient.http import MediaFileUpload
 pkg = os.environ['PKG']
 tracks = [t.strip() for t in os.environ.get('TRACKS', 'internal').split(',') if t.strip()]
 status = os.environ.get('STATUS', 'completed')
+draft_tracks = [t.strip() for t in os.environ.get('DRAFT_TRACKS', '').split(',') if t.strip()]  # 同一版另存草稿，不發布、不送審
 check_only = os.environ.get('CHECK_ONLY', 'false') == 'true'
 
 creds = service_account.Credentials.from_service_account_info(
@@ -37,6 +38,10 @@ def assign(st):
         edits.tracks().update(packageName=pkg, editId=eid, track=t, body={
             'track': t, 'releases': [{'versionCodes': [code], 'status': st}]}).execute()
         print('指派到', t, st)
+    for t in draft_tracks:
+        edits.tracks().update(packageName=pkg, editId=eid, track=t, body={
+            'track': t, 'releases': [{'versionCodes': [code], 'status': 'draft'}]}).execute()
+        print('存草稿到', t)
 
 
 assign(status)
