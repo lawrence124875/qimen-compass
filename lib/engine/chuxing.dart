@@ -93,7 +93,7 @@ class ChuXingPlanner {
     final slots = <TravelSlot>[];
     var start = slotStart(from, settings);
     for (var i = 0; i < count; i++) {
-      final end = start.add(const Duration(hours: 2));
+      final end = slotEnd(start, settings);
       slots.add(evaluate(start, end, event, settings: settings, method: method));
       start = end;
     }
@@ -116,7 +116,7 @@ class ChuXingPlanner {
         .where((s) => s.startUtc.isAfter(from));
     final byDay = <int, List<TravelSlot>>{};
     for (final s in all) {
-      final clock = engine.calendar.clockTime(s.startUtc, settings);
+      final clock = engine.calendar.wallTime(s.startUtc, settings);
       if (clock.hour < fromHour || clock.hour >= toHour) continue;
       if (!s.recommended) continue;
       final key = DateTime.utc(clock.year, clock.month, clock.day).millisecondsSinceEpoch;
@@ -150,6 +150,19 @@ class ChuXingPlanner {
       }
     }
     return day.add(Duration(hours: h)).subtract(offset);
+  }
+
+  /// 從 [startUtc] 開始的時辰的結束時刻。平常是兩小時；排盤時差在中間改變時（沒扣夏令時間、遇到換時間日）
+  /// 重新對齊鐘面，否則之後每個時辰都會差 1 小時。
+  DateTime slotEnd(DateTime startUtc, TimeSettings settings) {
+    const two = Duration(hours: 2);
+    final end = startUtc.add(two);
+    if (settings.trueSolarTime || settings.offsetAt == null) return end;
+    if (settings.offsetOf(startUtc) == settings.offsetOf(end)) return end;
+    int branch(DateTime t) => (engine.calendar.clockTime(t, settings).hour + 1) ~/ 2 % 12;
+    final next = branch(end) == branch(startUtc) ? startUtc.add(const Duration(hours: 3)) : end;
+    final aligned = slotStart(next, settings);
+    return aligned.isAfter(startUtc) ? aligned : end;
   }
 
   /// 評估一個時辰（以時辰中點起局）。

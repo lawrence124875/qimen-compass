@@ -5,6 +5,7 @@ import '../../app/settings/app_settings.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
+import '../../services/notify_permission.dart';
 import '../family/family_store.dart';
 import '../personal/profile.dart';
 import 'natal_alert_reminder.dart';
@@ -148,7 +149,7 @@ Future<void> showDayAlertDialog(BuildContext context) async {
     ),
   );
   if (saved != true) return;
-  if (on && !await Notifications.enabled()) await Notifications.requestPermission();
+  if (on && context.mounted) await ensureNotifyPermission(context);
   await DayAlertReminder.set(on: on, at: at);
   await NatalAlertReminder.reschedule().catchError((_) {});
 }

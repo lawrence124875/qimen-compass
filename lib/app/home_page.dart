@@ -281,10 +281,13 @@ class _HomePageState extends State<HomePage> {
 
 /// 盤頭資訊：時間與節氣、四柱、局數、值符值使、旬首、伏吟反吟。
 class ChartInfo extends StatelessWidget {
-  const ChartInfo({super.key, required this.chart, required this.instant});
+  const ChartInfo({super.key, required this.chart, required this.instant, this.dst});
 
   final QimenChart chart;
   final DateTime instant;
+
+  /// 是否扣了夏令時間；null＝依目前設定判斷。
+  final bool? dst;
 
   @override
   Widget build(BuildContext context) {
@@ -308,6 +311,7 @@ class ChartInfo extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(l.homeTime(time, QimenTerms.solarTerm(c.termIndex, lang)), style: muted),
+          if (dst ?? AppSettings.instance.dstDeductedAt(instant)) Text(l.dstDeducted, style: muted),
           const SizedBox(height: 4),
           Text(l.homePillars('${c.year}', '${c.month}', '${c.day}', '${c.hour}'),
               style: serif(text.titleMedium).copyWith(color: qm.text)),

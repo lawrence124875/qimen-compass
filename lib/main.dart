@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
+import 'app/app_refresh.dart';
 import 'app/services.dart';
 import 'app/settings/app_settings.dart';
 import 'features/travel/travel_page.dart';
@@ -118,6 +119,7 @@ Future<void> main() async {
   // 通常早就回來了；最多等 200 ms，沒等到就照舊由 MainShell 之後處理
   await widgetLaunch.timeout(const Duration(milliseconds: 200), onTimeout: () => null);
   runApp(AppServices(services: services, child: const QimenApp()));
+  AppRefresh.instance.start();
   SharedPlaceInbox.start(); // Android：從 Google 地圖分享地點進來
   final runAppMs = startup.elapsedMilliseconds;
   WidgetsBinding.instance.addPostFrameCallback((_) => Notifications.handleLaunch().catchError((_) {}));
@@ -134,6 +136,25 @@ Future<void> main() async {
     syncAds();
     AppSettings.instance.refreshGps().catchError((_) {});
     // 吉時推播、每日提醒：每次啟動重排未來 7 天（通知權限未允許時不排，啟動時也不請求）。
+    await _refreshJobs();
+    // 之後留在背景再回來、換日、改排盤設定或生日：重排推播、重新同步手錶（小工具由 MainShell 處理）
+    AppRefresh.stale.addListener(() => unawaited(_refreshJobs()));
+    // 廣告同意或初始化當時沒完成（例如沒網路）：回到 App 時再試
+    AppRefresh.resumed.addListener(syncAds);
+  }());
+}
+
+bool _refreshing = false, _refreshAgain = false;
+
+/// 推播與手錶資料依序重算；執行中又收到要求時，做完再跑一次。
+Future<void> _refreshJobs() async {
+  if (_refreshing) {
+    _refreshAgain = true;
+    return;
+  }
+  _refreshing = true;
+  do {
+    _refreshAgain = false;
     for (final job in <Future<void> Function()>[
       TravelReminders.reschedule,
       DailyReminder.reschedule,
@@ -148,7 +169,8 @@ Future<void> main() async {
       } catch (_) {}
       await Future<void>.delayed(const Duration(milliseconds: 300));
     }
-  }());
+  } while (_refreshAgain);
+  _refreshing = false;
 }
 
 bool Function() _wearLocked = () => false;

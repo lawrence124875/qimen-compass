@@ -64,10 +64,11 @@ class Notifications {
     return false;
   }
 
-  /// 通知是否已允許（iOS 無法查詢時視為允許）。
+  /// 通知是否已允許（查不到時視為允許）。
   static Future<bool> enabled() async {
     await init();
     if (Platform.isAndroid) return await _android?.areNotificationsEnabled() ?? false;
+    if (Platform.isIOS) return (await _ios?.checkPermissions())?.isEnabled ?? true;
     return true;
   }
 
@@ -102,11 +103,20 @@ class Notifications {
     await _plugin.cancel(id);
   }
 
-  /// 取消 id 在 [from]–[to]（含）之間、已排程的通知。
-  static Future<void> cancelRange(int from, int to) async {
+  /// 取消 id 在 [from]–[to]（含）之間、已排程的通知；有 [payload] 時只取消 payload 相同的。
+  static Future<void> cancelRange(int from, int to, {String? payload}) async {
     await init();
     for (final r in await _plugin.pendingNotificationRequests()) {
-      if (r.id >= from && r.id <= to) await _plugin.cancel(r.id);
+      if (r.id >= from && r.id <= to && (payload == null || r.payload == payload)) await _plugin.cancel(r.id);
     }
+  }
+
+  /// 已排程、id 在 [from]–[to]（含）之間的通知：id → payload。
+  static Future<Map<int, String?>> pending(int from, int to) async {
+    await init();
+    return {
+      for (final r in await _plugin.pendingNotificationRequests())
+        if (r.id >= from && r.id <= to) r.id: r.payload,
+    };
   }
 }

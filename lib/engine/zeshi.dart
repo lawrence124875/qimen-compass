@@ -246,8 +246,8 @@ class ZeShiPlanner {
     var start = chuXing.slotStart(from, settings);
     final end = from.toUtc().add(Duration(days: days));
     while (start.isBefore(end)) {
-      final next = start.add(const Duration(hours: 2));
-      final clock = engine.calendar.clockTime(start, settings);
+      final next = chuXing.slotEnd(start, settings);
+      final clock = engine.calendar.wallTime(start, settings);
       if (start.isAfter(from) && clock.hour >= fromHour && clock.hour < toHour) {
         out.add(evaluate(start, next, event, birth: birth, spec: spec, settings: settings, method: method));
       }
@@ -268,7 +268,7 @@ class ZeShiPlanner {
     final out = <ZeShiSlot>[];
     var start = chuXing.slotStart(from, settings);
     for (var i = 0; i < count; i++) {
-      final next = start.add(const Duration(hours: 2));
+      final next = chuXing.slotEnd(start, settings);
       out.add(evaluate(start, next, event, birth: birth, settings: settings, method: method));
       start = next;
     }
@@ -366,7 +366,7 @@ class ZeShiPlanner {
   static bool _generates(Element a, Element b) => b.index == (a.index + 1) % 5;
 
   int _dayKey(DateTime utc, TimeSettings s) {
-    final c = engine.calendar.clockTime(utc, s);
+    final c = engine.calendar.wallTime(utc, s);
     return c.year * 10000 + c.month * 100 + c.day;
   }
 

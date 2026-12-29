@@ -44,13 +44,14 @@ class PersonalDay {
         .toList();
     // 今天 7–21 點各時辰盤（時辰中點）
     final planner = ChuXingPlanner(engine: engine);
-    final clockNow = engine.calendar.clockTime(now, settings);
-    var start = planner.slotStart(now.subtract(Duration(hours: clockNow.hour, minutes: clockNow.minute)), settings);
+    final wallNow = engine.calendar.wallTime(now, settings);
+    var start = planner.slotStart(now.subtract(Duration(hours: wallNow.hour, minutes: wallNow.minute)), settings);
     final charts = <QimenChart>[];
     for (var i = 0; i < 13; i++) {
-      final c = engine.calendar.clockTime(start, settings);
-      if (c.hour >= 7 && c.hour < 21) charts.add(engine.compute(start.add(const Duration(hours: 1)), settings: settings, method: method));
-      start = start.add(const Duration(hours: 2));
+      final c = engine.calendar.wallTime(start, settings);
+      final end = planner.slotEnd(start, settings);
+      if (c.hour >= 7 && c.hour < 21) charts.add(engine.compute(start.add(end.difference(start) ~/ 2), settings: settings, method: method));
+      start = end;
     }
     DirectionVerdict? median(int stem) {
       final vs = [

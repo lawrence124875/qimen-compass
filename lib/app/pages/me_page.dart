@@ -12,6 +12,7 @@ import '../../l10n/l10n.dart';
 import '../../shared/premium/onboard_trial.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../services.dart';
+import '../settings/app_settings.dart';
 import '../theme/app_theme.dart';
 import '../widgets/other_apps.dart';
 import 'settings_page.dart';
@@ -99,9 +100,18 @@ class _BirthTileState extends State<_BirthTile> {
   @override
   void initState() {
     super.initState();
-    Profile.load().then((p) {
-      if (mounted) setState(() => _p = p);
-    });
+    Profile.changed.addListener(_load);
+    _load();
+  }
+
+  void _load() => Profile.load().then((p) {
+        if (mounted) setState(() => _p = p);
+      });
+
+  @override
+  void dispose() {
+    Profile.changed.removeListener(_load);
+    super.dispose();
   }
 
   static String _d(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -114,7 +124,9 @@ class _BirthTileState extends State<_BirthTile> {
       child: ListTile(
         leading: Icon(Icons.cake_outlined, color: context.qm.primary),
         title: Text(p == null ? l.profileTitle : l.zeshiBirthSet(_d(p.birthDate))),
-        subtitle: p == null ? Text(l.profileNeedBirth.replaceAll('\n', ' ')) : null,
+        subtitle: p == null
+            ? Text(l.profileNeedBirth.replaceAll('\n', ' '))
+            : (AppSettings.instance.dstDeductedAt(p.birthInstant) ? Text(l.dstDeducted) : null),
         trailing: const Icon(Icons.edit_calendar_outlined),
         onTap: () async {
           final np = await editProfile(context, p);

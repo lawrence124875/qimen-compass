@@ -26,6 +26,7 @@ class _PersonalPageState extends State<PersonalPage> {
   @override
   void initState() {
     super.initState();
+    Profile.changed.addListener(_reload);
     Profile.load().then((p) {
       if (!mounted) return;
       setState(() {
@@ -36,6 +37,16 @@ class _PersonalPageState extends State<PersonalPage> {
     MeaningContent.load(L10n.language).then((m) {
       if (mounted) setState(() => _meaning = m);
     });
+  }
+
+  void _reload() => Profile.load().then((p) {
+        if (mounted) setState(() => _profile = p);
+      });
+
+  @override
+  void dispose() {
+    Profile.changed.removeListener(_reload);
+    super.dispose();
   }
 
   Future<void> _edit() async {
@@ -153,6 +164,8 @@ class _NatalView extends StatelessWidget {
       Text(l.homeJu(QimenTerms.dun(r.chart.dun, lang), r.chart.ju, QimenTerms.yuan(r.chart.yuan, lang)),
           textAlign: TextAlign.center, style: TextStyle(color: qm.textMuted)),
       if (m == null) Text(l.natalNoTime, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: qm.bad)),
+      if (s.dstDeductedAt(at))
+        Text(l.dstDeducted, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: qm.textMuted)),
       const SizedBox(height: 8),
       Center(
         child: ConstrainedBox(

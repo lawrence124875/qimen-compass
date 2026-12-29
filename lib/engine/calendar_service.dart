@@ -32,10 +32,31 @@ class TimeSettings {
     this.trueSolarTime = false,
     this.longitude,
     this.ziHour = ZiHourMode.nextDay,
+    this.offsetAt,
+    this.wallOffsetAt,
   }) : assert(!trueSolarTime || longitude != null, '真太陽時需要經度');
 
-  /// 使用者所在時區（標準時，不含夏令時；夏令時由呼叫端換算）。
+  /// 使用者所在時區的排盤時差（標準時，不含夏令時）；有 [offsetAt] 時以它為準。
   final Duration utcOffset;
+
+  /// 逐時刻的排盤時差：掃描好幾天時跨過換時間日也正確。null＝一律用 [utcOffset]。
+  final Duration Function(DateTime utc)? offsetAt;
+
+  /// 逐時刻的當地鐘面時差（含夏令時間）：只用來判斷「今天」「7–21 點」這類給人看的時段，不影響排盤。
+  final Duration Function(DateTime utc)? wallOffsetAt;
+
+  /// [utc] 當下的排盤時差。
+  Duration offsetOf(DateTime utc) => offsetAt?.call(utc) ?? utcOffset;
+
+  /// [utc] 當下的當地鐘面時差。
+  Duration wallOffsetOf(DateTime utc) => wallOffsetAt?.call(utc) ?? offsetOf(utc);
+
+  /// 當地日期 [y]-[m]-[d] 零時（鐘面）的 UTC 時刻。
+  DateTime dayStartUtc(int y, int m, int d) {
+    final naive = DateTime.utc(y, m, d);
+    final guess = naive.subtract(wallOffsetOf(naive.subtract(utcOffset)));
+    return naive.subtract(wallOffsetOf(guess));
+  }
 
   /// 是否依經度修正為真太陽時（平太陽時＋均時差）。
   final bool trueSolarTime;
@@ -145,10 +166,14 @@ class CalendarService {
   /// 鐘面時間：時區標準時，或真太陽時（經度 × 4 分鐘＋均時差）。
   DateTime clockTime(DateTime utc, TimeSettings s) {
     utc = utc.toUtc();
-    if (!s.trueSolarTime) return utc.add(s.utcOffset);
+    if (!s.trueSolarTime) return utc.add(s.offsetOf(utc));
     final mean = utc.add(Duration(microseconds: (s.longitude! * 4 * 60 * 1e6).round()));
     return mean.add(Duration(microseconds: (equationOfTime(utc) * 60 * 1e6).round()));
   }
+
+  /// 給人看的當地鐘面時間（含夏令時間）：過濾「7–21 點」、分日用。沒給 [TimeSettings.wallOffsetAt] 時同 [clockTime]。
+  DateTime wallTime(DateTime utc, TimeSettings s) =>
+      s.wallOffsetAt == null ? clockTime(utc, s) : utc.toUtc().add(s.wallOffsetOf(utc.toUtc()));
 
   /// 均時差（分鐘，真太陽時－平太陽時），NOAA 近似式，誤差約 ±0.5 分。
   static double equationOfTime(DateTime utc) {

@@ -27,7 +27,8 @@ Future<bool> openSavedReading(BuildContext context, QimenRecord r) async {
     entry.topic,
     entry.askedAt,
     school: entry.school,
-    settings: TimeSettings(utcOffset: entry.askedAt.timeZoneOffset),
+    settings: entry.basis.$1,
+    method: entry.basis.$2,
   );
   await Navigator.of(context).push(MaterialPageRoute<void>(
     // 免費版重看紀錄只給等級（避免先存再看完整解讀）
@@ -64,7 +65,7 @@ class _ReadingPageState extends State<ReadingPage> {
   }
 
   late final Timing? _timing =
-      widget.reading.timing(widget.entry.askedAt.toUtc(), TimeSettings(utcOffset: widget.entry.askedAt.toLocal().timeZoneOffset));
+      widget.reading.timing(widget.entry.askedAt.toUtc(), widget.entry.basis.$1);
   List<String> _dos = const [], _donts = const [];
 
   @override

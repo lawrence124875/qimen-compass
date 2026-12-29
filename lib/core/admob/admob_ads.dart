@@ -55,11 +55,19 @@ class AdMobAds implements AdService {
   Future<void> start() async {
     if (_started) return;
     _started = true;
-    try {
-      await _gatherConsent().timeout(const Duration(seconds: 15));
-    } catch (e) {
-      debugPrint('廣告同意流程失敗：$e');
-    }
+    // 同意表單可能開很久（使用者慢慢看）：最多等 15 秒先用既有的同意狀態試一次，
+    // 表單真正結束後再試一次，不會因為超時就整次使用都沒有廣告。
+    final consent = _gatherConsent().catchError((Object e) => debugPrint('廣告同意流程失敗：$e'));
+    unawaited(consent.then((_) async {
+      await _tryStartSdk();
+      // 沒網路等原因沒成功：放開，下次回到 App（main 會再呼叫 start）重試
+      if (!_sdkReady) _started = false;
+    }));
+    await Future.any([consent, Future<void>.delayed(const Duration(seconds: 15))]);
+    await _tryStartSdk();
+  }
+
+  Future<void> _tryStartSdk() async {
     try {
       if (await ConsentInformation.instance.canRequestAds()) await _startSdk();
     } catch (e) {
@@ -85,8 +93,12 @@ class AdMobAds implements AdService {
     return done.future;
   }
 
-  Future<void> _startSdk() async {
-    if (_sdkReady) return;
+  Future<void>? _starting;
+
+  /// 同時呼叫只初始化一次；失敗後可再試。
+  Future<void> _startSdk() => _sdkReady ? Future.value() : _starting ??= _initSdk().whenComplete(() => _starting = null);
+
+  Future<void> _initSdk() async {
     await MobileAds.instance.initialize();
     await MobileAds.instance.updateRequestConfiguration(
       RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
@@ -218,8 +230,21 @@ class AdMobAds implements AdService {
     return c.future.timeout(const Duration(seconds: 10), onTimeout: () => false);
   }
 
+  bool _rewardBusy = false;
+
+  /// 載入最多 10 秒，這段時間連點只算一次（重複的那次當作沒看，不給次數）。
   @override
   Future<RewardedOutcome> showRewarded() async {
+    if (_rewardBusy) return RewardedOutcome.dismissed;
+    _rewardBusy = true;
+    try {
+      return await _showRewarded();
+    } finally {
+      _rewardBusy = false;
+    }
+  }
+
+  Future<RewardedOutcome> _showRewarded() async {
     if (!await _loadRewarded()) return RewardedOutcome.failed;
     final ad = _rewarded;
     if (ad == null || _fullScreenShowing) return RewardedOutcome.failed;
@@ -277,6 +302,23 @@ class _BannerSlotState extends State<_BannerSlot> {
   BannerAd? _ad;
   bool _loaded = false;
 
+  /// 載入失敗後重試：30 秒起，每次加倍，最長 8 分鐘。
+  static const _retryBase = Duration(seconds: 30);
+  Timer? _retry;
+  int _fails = 0;
+
+  void _scheduleRetry() {
+    _retry?.cancel();
+    _retry = Timer(_retryBase * (1 << _fails.clamp(0, 4)), () {
+      if (!mounted || _ad != null) return;
+      // 在背景不請求廣告，等回到前景再說
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state != null && state != AppLifecycleState.resumed) return _scheduleRetry();
+      _load();
+    });
+    _fails++;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -285,6 +327,8 @@ class _BannerSlotState extends State<_BannerSlot> {
   }
 
   void _refresh() {
+    _retry?.cancel();
+    _fails = 0;
     if (!widget.ads._canShow) {
       _ad?.dispose();
       _ad = null;
@@ -302,11 +346,13 @@ class _BannerSlotState extends State<_BannerSlot> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          _fails = 0;
           if (mounted) setState(() => _loaded = true);
         },
         onAdFailedToLoad: (ad, _) {
           ad.dispose();
           _ad = null;
+          if (mounted) _scheduleRetry();
         },
       ),
     )..load();
@@ -314,6 +360,7 @@ class _BannerSlotState extends State<_BannerSlot> {
 
   @override
   void dispose() {
+    _retry?.cancel();
     widget.ads._bannerEpoch.removeListener(_refresh);
     _ad?.dispose();
     super.dispose();

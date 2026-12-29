@@ -291,6 +291,13 @@ class HouseStore {
     await _write(list, h.id);
   }
 
+  /// 還原備份：加入多間（不改變目前選的房子；原本一間都沒有時選第一間）。
+  static Future<void> addAll(List<House> houses) async {
+    final (list, current) = await _read();
+    final all = [...list, for (final h in houses) if (!list.any((x) => x.id == h.id)) h];
+    await _write(all, current ?? all.firstOrNull?.id);
+  }
+
   static Future<void> select(String id) async {
     final (list, _) = await _read();
     await _write(list, id);

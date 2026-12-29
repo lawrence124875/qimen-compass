@@ -29,8 +29,25 @@ class _PersonalDayCardState extends State<PersonalDayCard> {
   String? _dayKey;
 
   @override
+  void dispose() {
+    Profile.changed.removeListener(_load);
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(PersonalDayCard old) {
+    super.didUpdateWidget(old);
+    if (old.now.day != widget.now.day) _load(); // 換日：廣告解鎖次數重新計
+  }
+
+  @override
   void initState() {
     super.initState();
+    Profile.changed.addListener(_load);
+    _load();
+  }
+
+  void _load() {
     Profile.load().then((p) async {
       final used = await AdUnlock.usedToday('personal_day');
       if (!mounted) return;
@@ -45,7 +62,7 @@ class _PersonalDayCardState extends State<PersonalDayCard> {
   /// 同一天、同一時辰內不重算。
   PersonalDay _compute(Profile p) {
     final n = widget.now;
-    final key = '${n.year}${n.month}${n.day}${n.hour ~/ 2}${p.birthInstant.millisecondsSinceEpoch}${p.male}';
+    final key = '${n.year}-${n.month}-${n.day}/${n.hour}/${p.birthInstant.millisecondsSinceEpoch}${p.male}${AppSettings.instance.chartKey}';
     if (_day != null && _dayKey == key) return _day!;
     final s = AppSettings.instance;
     _dayKey = key;

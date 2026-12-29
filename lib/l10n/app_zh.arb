@@ -267,6 +267,7 @@
   "dirNW": "西北",
   "compassLock": "室內鎖定",
   "compassLockHint": "在門口或陽台等干擾少的地方開啟\n再走到房間中心看各門位置",
+  "compassLockLost": "剛才離開過 App，方向鎖定已解除，請重新鎖定",
   "compassLockOn": "已鎖定北方\n轉動手機看各門方位",
   "travelSessionDoneTitle": "計時結束",
   "travelSessionDoneBody": "出行完成\n記得慢慢收操",
@@ -306,6 +307,8 @@
   "travelStepsUnavailable": "無法計步",
   "travelStart": "開始",
   "travelStop": "停止",
+  "travelLeaveTitle": "要結束這次出行訣嗎？",
+  "travelLeaveBody": "現在離開會停止計時，這次不會留下紀錄",
   "travelAgain": "再來一次",
   "travelNoCompass": "沒有指南針\n請朝 {deg}° 方向",
   "@travelNoCompass": {
@@ -682,6 +685,9 @@
   "settingsSolarTime": "真太陽時",
   "solarTimeOff": "不使用（依手機時區）",
   "solarTimeHint": "依經度修正時辰。可用目前位置（只取概略位置），或搜尋全球城市",
+  "settingsDst": "扣除夏令時間",
+  "settingsDstHint": "時辰依當地標準時間排，夏令時間會先減 1 小時，畫面仍顯示手機上的時間。使用真太陽時時不受影響",
+  "dstDeducted": "已扣除夏令時間 1 小時",
   "solarTimeGps": "使用目前位置",
   "solarTimeGpsName": "目前位置",
   "solarTimeSearch": "搜尋城市或國家（中英文皆可）",
@@ -875,7 +881,7 @@
   "premiumBenefitRecords": "紀錄不限則數、保留全部歷史、應驗統計與備份",
   "premiumFreeNote": "時盤、羅盤找吉門、盤面解說、今日黃曆、桌面小工具永遠免費。",
   "menuBackupMove": "備份與換手機",
-  "menuBackupMoveHint": "匯出紀錄，到新手機再匯入",
+  "menuBackupMoveHint": "匯出紀錄、生日、家人與宅盤，到新手機再匯入",
   "shareAppText": "我在用「奇門羅盤」看吉方與吉時，推薦給你：{url}",
   "@shareAppText": {
     "placeholders": {
@@ -892,6 +898,7 @@
   "usageLimitTitle": "今天的免費次數用完了",
   "usageLimitBody": "看一段廣告可以再用一次，或成為會員不限次數。",
   "usageWatchAd": "看廣告再用一次",
+  "adLoading": "廣告載入中…",
   "usageComeTomorrow": "明天再來",
   "usagePause": "靜心片刻\n結果即將呈現",
   "dailyReminder": "每日提醒",
@@ -1010,9 +1017,9 @@
   "recordKindHouse": "宅盤",
   "recordKindDivination": "問事",
   "recordKindOther": "其他",
-  "recordBackup": "匯出紀錄備份",
+  "recordBackup": "匯出備份",
   "recordRestore": "從備份還原",
-  "recordBackupEmpty": "還沒有紀錄可以備份",
+  "recordBackupEmpty": "還沒有資料可以備份",
   "recordBackupSubject": "奇門羅盤紀錄備份",
   "recordRestoreDone": "已還原 {n} 則紀錄",
   "@recordRestoreDone": {
@@ -1022,7 +1029,8 @@
       }
     }
   },
-  "recordRestoreNone": "沒有新的紀錄需要還原",
+  "restorePersonalDone": "已還原生日、家人、宅盤等資料",
+  "recordRestoreNone": "沒有新的資料需要還原",
   "recordRestoreFailed": "無法讀取這個檔案，請選擇奇門羅盤的備份檔",
   "homeFuTou": "符頭 {fuTou}",
   "@homeFuTou": {
@@ -1827,7 +1835,6 @@
   "zeshiCoverNegotiation": "談條件、調解、開庭、申訴",
   "zeshiCoverCustom": "清單沒有的事，自己選用神門與八神",
   "zeshiUseGod": "用神：{doors}；{bonus}加分",
-  "placeCureItems": "化解物：{items}",
   "@zeshiUseGod": {
     "placeholders": {
       "doors": {
@@ -1838,6 +1845,7 @@
       }
     }
   },
+  "placeCureItems": "化解物：{items}",
   "@placeCureItems": {
     "placeholders": {
       "items": {
@@ -2128,11 +2136,6 @@
   "mapClearPin": "清除地點",
   "destRemedyTitle": "非得在這時出發怎麼辦",
   "destRemedyBody": "• 先往此刻吉門方位出門（{dirs}），走一段約 10–15 分鐘再轉往目的地，借吉門出行。\n• 能提早就提早，挑下一個吉時出門，到附近再等。\n• 出門前把要辦的事準備好、心情穩定，路上不急躁、不爭執。\n• 到了以後，重要的談話或簽約盡量挪到吉時再進行。",
-  "travelCoverGeneral": "一般外出、旅遊、拜訪、看病：取開門、休門、生門中最好的",
-  "travelCoverWealth": "求財、收款、採購、開店、投資洽談：看生門",
-  "travelCoverCareer": "面試、談判、簽約、拜訪客戶、上任：看開門",
-  "travelCoverLove": "約會、聚餐、和好、拜訪長輩、請人幫忙：看休門",
-  "travelCoverExam": "考試、報告、遞件、發表、文書：看景門",
   "@destRemedyBody": {
     "placeholders": {
       "dirs": {
@@ -2140,6 +2143,11 @@
       }
     }
   },
+  "travelCoverGeneral": "一般外出、旅遊、拜訪、看病：取開門、休門、生門中最好的",
+  "travelCoverWealth": "求財、收款、採購、開店、投資洽談：看生門",
+  "travelCoverCareer": "面試、談判、簽約、拜訪客戶、上任：看開門",
+  "travelCoverLove": "約會、聚餐、和好、拜訪長輩、請人幫忙：看休門",
+  "travelCoverExam": "考試、報告、遞件、發表、文書：看景門",
   "zeshiEventReconcile": "道歉和解",
   "zeshiEventVisitElder": "拜見長輩",
   "zeshiEventCompete": "比賽競爭",

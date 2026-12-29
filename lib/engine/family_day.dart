@@ -33,7 +33,7 @@ class FamilyDayPlanner {
     JuMethod method = JuMethod.chaiBu,
   }) {
     final d = DateTime(date.year, date.month, date.day);
-    final startUtc = DateTime.utc(d.year, d.month, d.day).subtract(settings.utcOffset);
+    final startUtc = settings.dayStartUtc(d.year, d.month, d.day);
     ZeShiSlot? best(ZeShiEvent e) {
       ZeShiSlot? top;
       final all = zeShi.scan(startUtc.subtract(const Duration(minutes: 1)), e,

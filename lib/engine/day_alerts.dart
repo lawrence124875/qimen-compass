@@ -52,12 +52,12 @@ class DayAlerts {
   /// [date] 這一天（當地日期）的重要日。
   static DayAlerts of(DateTime date, {TimeSettings settings = const TimeSettings(), CalendarService calendar = const CalendarService()}) {
     final d = DateTime(date.year, date.month, date.day);
-    final startUtc = DateTime.utc(d.year, d.month, d.day).subtract(settings.utcOffset);
-    final endUtc = startUtc.add(const Duration(days: 1));
+    final startUtc = settings.dayStartUtc(d.year, d.month, d.day);
+    final endUtc = settings.dayStartUtc(d.year, d.month, d.day + 1);
     final noon = calendar.momentAt(startUtc.add(const Duration(hours: 12)), settings);
     final day = CalendarService.dayGanZhi(CalendarService.civilDayNumber(d));
     final today = calendar.termsBetween(startUtc, endUtc.subtract(const Duration(milliseconds: 1)));
-    final tomorrow = calendar.termsBetween(endUtc, endUtc.add(const Duration(days: 1)).subtract(const Duration(milliseconds: 1)));
+    final tomorrow = calendar.termsBetween(endUtc, settings.dayStartUtc(d.year, d.month, d.day + 2).subtract(const Duration(milliseconds: 1)));
     final kinds = <DayAlertKind>[
       if (today.isNotEmpty) DayAlertKind.termChange,
       if ((day.branch + 6) % 12 == noon.year.branch) DayAlertKind.suiPo,

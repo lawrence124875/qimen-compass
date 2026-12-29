@@ -72,10 +72,10 @@ class PersonalEngine {
     var start = planner.slotStart(from, settings);
     final hits = <DirectionVerdict>[];
     for (var i = 0; i < days * 12; i++) {
-      final end = start.add(const Duration(hours: 2));
-      final clock = engine.calendar.clockTime(start, settings);
+      final end = planner.slotEnd(start, settings);
+      final clock = engine.calendar.wallTime(start, settings);
       if (clock.hour >= fromHour && clock.hour < toHour && end.isAfter(from)) {
-        final chart = engine.compute(start.add(const Duration(hours: 1)), settings: settings, method: method);
+        final chart = engine.compute(start.add(end.difference(start) ~/ 2), settings: settings, method: method);
         final p = stemPalace(chart, birth.yearStem);
         if (p != null) {
           final v = DirectionPlanner.judge(chart, p, startUtc: start, endUtc: end);

@@ -15,6 +15,7 @@ class AppSettings extends ChangeNotifier {
   static const _kThemeMode = 'qm_theme_mode';
   static const _kJuMethod = 'qm_ju_method';
   static const _kZiHour = 'qm_zi_hour';
+  static const _kDst = 'qm_dst_deduct'; // 1＝扣除夏令時間（預設）；0＝照手機鐘面
   static const _kSolarCity = 'qm_solar_city'; // -1＝不用真太陽時；-2＝目前位置（GPS）；≥0＝kCities 索引
   static const _kSolarLon = 'qm_solar_lon'; // GPS 取得的經度
   static const solarGps = -2;
@@ -24,12 +25,23 @@ class AppSettings extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   JuMethod _juMethod = JuMethod.chaiBu;
   ZiHourMode _ziHour = ZiHourMode.nextDay;
+  bool _dstDeduct = true;
   int _solarCity = -1;
   double? _gpsLon;
 
   ThemeMode get themeMode => _themeMode;
   JuMethod get juMethod => _juMethod;
   ZiHourMode get ziHour => _ziHour;
+
+  /// 排盤是否扣除夏令時間（真太陽時依經度計算，不受影響）。
+  bool get dstDeduct => _dstDeduct;
+
+  /// 裝置時區的時差與夏令時間判斷；測試可換成固定規則。
+  static ZoneClock zone = ZoneClock((t) => t.toLocal().timeZoneOffset);
+
+  /// 排盤相關設定的摘要：改了才需要重算推播、小工具與各卡片（外觀等設定不算）。
+  String get chartKey =>
+      '${_juMethod.index}/${_ziHour.index}/$_dstDeduct/${solarLongitude?.toStringAsFixed(1)}';
 
   /// 真太陽時所用城市；null＝不用真太陽時或用目前位置。
   City? get solarCity => _solarCity >= 0 && _solarCity < kCities.length ? kCities[_solarCity] : null;
@@ -52,6 +64,7 @@ class AppSettings extends ChangeNotifier {
       _themeMode = pick(ThemeMode.values, _kThemeMode, ThemeMode.system);
       _juMethod = pick(JuMethod.values, _kJuMethod, JuMethod.chaiBu);
       _ziHour = pick(ZiHourMode.values, _kZiHour, ZiHourMode.nextDay);
+      _dstDeduct = p.getInt(_kDst) != 0;
       _solarCity = p.getInt(_kSolarCity) ?? -1;
       _gpsLon = p.getDouble(_kSolarLon);
     } catch (_) {
@@ -59,14 +72,49 @@ class AppSettings extends ChangeNotifier {
     }
   }
 
-  /// [instant] 當下的排盤時間設定（時區取裝置在該時刻的時差）。
+  /// [instant] 當下的排盤時間設定（時區取裝置；預設扣除夏令時間）。
   TimeSettings timeSettingsAt(DateTime instant) {
     final lon = solarLongitude;
+    final offsetAt = _dstDeduct ? zone.standard : zone.wall;
     return TimeSettings(
-      utcOffset: instant.toLocal().timeZoneOffset,
+      utcOffset: offsetAt(instant),
+      offsetAt: offsetAt,
+      wallOffsetAt: zone.wall,
       trueSolarTime: lon != null,
       longitude: lon,
       ziHour: _ziHour,
+    );
+  }
+
+  /// [instant] 排盤時是否扣了夏令時間（畫面顯示一行說明用）。
+  bool dstDeductedAt(DateTime instant) => _dstDeduct && solarLongitude == null && zone.isDst(instant);
+
+  /// 存進紀錄的排盤依據：之後改設定，舊紀錄仍用當時的算法重看。
+  Map<String, Object?> basisAt(DateTime instant) => {
+        'ju': _juMethod.name,
+        'zi': _ziHour.name,
+        'off': timeSettingsAt(instant).utcOffset.inMinutes,
+        if (solarLongitude != null) 'lon': solarLongitude,
+      };
+
+  /// 由紀錄的排盤依據還原設定；1.12.0 之前的紀錄沒有存，照當時的做法（手機鐘面、不扣夏令時間）。
+  (TimeSettings, JuMethod) fromBasis(Object? basis, DateTime instant) {
+    if (basis is! Map) {
+      final off = zone.wall(instant);
+      return (
+        TimeSettings(utcOffset: off, trueSolarTime: solarLongitude != null, longitude: solarLongitude, ziHour: _ziHour),
+        _juMethod,
+      );
+    }
+    final lon = basis['lon'], off = basis['off'];
+    return (
+      TimeSettings(
+        utcOffset: off is int ? Duration(minutes: off) : zone.wall(instant),
+        trueSolarTime: lon is num,
+        longitude: lon is num ? lon.toDouble() : null,
+        ziHour: ZiHourMode.values.asNameMap()[basis['zi']] ?? _ziHour,
+      ),
+      JuMethod.values.asNameMap()[basis['ju']] ?? _juMethod,
     );
   }
 
@@ -95,6 +143,12 @@ class AppSettings extends ChangeNotifier {
     if (m == _ziHour) return;
     _ziHour = m;
     _save(_kZiHour, m.index);
+  }
+
+  set dstDeduct(bool on) {
+    if (on == _dstDeduct) return;
+    _dstDeduct = on;
+    _save(_kDst, on ? 1 : 0);
   }
 
   set solarCityIndex(int i) {
