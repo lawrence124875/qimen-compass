@@ -8,6 +8,7 @@
 """
 import pathlib
 import sys
+import time
 import urllib.request
 
 from fontTools import subset
@@ -62,8 +63,16 @@ def fetch(url: str) -> pathlib.Path:
     f = CACHE / url.rsplit('/', 1)[1]
     if not f.exists() or f.stat().st_size == 0:
         print(f'下載 {url}')
-        with urllib.request.urlopen(url, timeout=120) as r:
-            f.write_bytes(r.read())
+        for wait in (5, 15, 30, 60, None):  # 來源偶爾回 503：隔一下再試，5 次都失敗才算錯
+            try:
+                with urllib.request.urlopen(url, timeout=120) as r:
+                    f.write_bytes(r.read())
+                break
+            except OSError as e:  # URLError、HTTPError、逾時
+                if wait is None or getattr(e, 'code', 503) == 404:
+                    raise
+                print(f'下載失敗（{e}），{wait} 秒後重試')
+                time.sleep(wait)
     return f
 
 
