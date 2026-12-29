@@ -12,6 +12,8 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 pkg, folder, name, mode = sys.argv[1:5]
+# FULL=1：還沒有自己截圖的語言，補上資料夾裡整組 1_…7_*.png（依檔名順序）
+FULL = os.environ.get("FULL") == "1"
 creds = service_account.Credentials.from_service_account_info(
     json.loads(os.environ["SA"]), scopes=["https://www.googleapis.com/auth/androidpublisher"])
 svc = build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
@@ -35,14 +37,20 @@ try:
         exists = os.path.exists(path)
         sha = hashlib.sha1(open(path, "rb").read()).hexdigest() if exists else ""
         dup = any(i.get("sha1") == sha for i in imgs)
-        if not imgs: why = "沒有自己的截圖（沿用預設），跳過"
+        full = sorted(f for f in (os.listdir(os.path.join(folder, local_for(lang)))
+                                  if os.path.isdir(os.path.join(folder, local_for(lang))) else [])
+                      if f[:1].isdigit() and f.endswith(".png"))
+        if not imgs and FULL and full:
+            why = "沒有自己的截圖 → 補整組 " + ",".join(full)
+            plan.extend((lang, os.path.join(folder, local_for(lang), f)) for f in full)
+        elif not imgs: why = "沒有自己的截圖（沿用預設），跳過"
         elif not exists: why = "沒有對應圖檔，跳過"
         elif dup: why = "已經加過，跳過"
         elif len(imgs) >= 8: why = "已滿 8 張，跳過"
         else:
             why = "會加入"; plan.append((lang, path))
         print(f"{lang}: 現有 {len(imgs)} 張 → {why}")
-    print(f"共 {len(plan)} 個語言會加入")
+    print(f"共 {len(plan)} 張會上傳（{len({l for l, _ in plan})} 個語言）")
     if mode != "commit":
         print("check 模式：不 commit，刪除 edit")
         ed.delete(packageName=pkg, editId=edit).execute()

@@ -38,6 +38,7 @@ jobs:
       - name: 加入截圖
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          FULL: '1'
         run: |
           MODE="${{ inputs.mode }}"; [ -z "$MODE" ] && MODE=$(cat tools/store/play_add_screenshot_mode.txt)
           echo "mode=$MODE"
