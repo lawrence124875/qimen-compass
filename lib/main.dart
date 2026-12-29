@@ -22,6 +22,7 @@ import 'features/reminders/daily_reminder.dart';
 import 'features/house/door_hours.dart';
 import 'features/house/house_model.dart' show HouseStore;
 import 'features/wear/wear_sync.dart';
+import 'features/widget/home_widget_sync.dart';
 import 'l10n/l10n.dart';
 import 'features/travel/travel_reminders.dart';
 import 'features/map/maps_link.dart';
@@ -40,6 +41,7 @@ Future<void> main() async {
   final premiumFuture = RevenueCatPremium.init();
   final settingsFuture = AppSettings.instance.load();
   final flagsFuture = CachedRemoteFlags.load();
+  final widgetLaunch = QimenHomeWidget.launchUri(); // 是不是點桌面小工具開的
   final sharing = await sharingStore.load();
   final analytics = LateAnalytics();
   FirebaseTelemetry? telemetry;
@@ -113,6 +115,8 @@ Future<void> main() async {
     feedback: const FirestoreFeedbackSender(),
   );
   Notifications.routes[TravelReminders.payload] = () => MaterialPageRoute(builder: (_) => const TravelPage());
+  // 通常早就回來了；最多等 200 ms，沒等到就照舊由 MainShell 之後處理
+  await widgetLaunch.timeout(const Duration(milliseconds: 200), onTimeout: () => null);
   runApp(AppServices(services: services, child: const QimenApp()));
   SharedPlaceInbox.start(); // Android：從 Google 地圖分享地點進來
   final runAppMs = startup.elapsedMilliseconds;

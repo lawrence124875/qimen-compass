@@ -59,6 +59,19 @@ if "android.intent.action.SEND" not in m:
 PYEOF
 grep -q "android.intent.action.SEND" "$MANIFEST" && grep -q "qm/share" "$KT_DIR/MainActivity.kt" && echo "地圖分享入口已加入" || { echo "::error::地圖分享入口設定失敗"; exit 1; }
 
+# 關掉 Flutter 內建的網址自動開頁（預設開）：小工具的 intent 帶 qimen:// 網址，App 在背景時每點一次
+# Flutter 就 pushNamed('/') 多疊一個完整首頁，越點越慢；小工具點擊由 home_widget 自己處理
+python3 - "$MANIFEST" << 'PYEOF'
+import sys
+p = sys.argv[1]
+m = open(p, encoding="utf-8").read()
+if "flutter_deeplinking_enabled" not in m:
+    j = m.index("</activity>", m.index("android.intent.action.MAIN"))
+    m = m[:j] + '    <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>\n        ' + m[j:]
+    open(p, "w", encoding="utf-8").write(m)
+PYEOF
+grep -q "flutter_deeplinking_enabled" "$MANIFEST" && echo "Flutter 內建深層連結已關閉" || { echo "::error::深層連結設定失敗"; exit 1; }
+
 # 啟動畫面：App 底色＋圖示（亮／暗），取代 flutter create 的白畫面
 cp -r android_extra/splash/. android/app/src/main/res/
 grep -q "ic_launcher_foreground" android/app/src/main/res/drawable-v21/launch_background.xml && echo "啟動畫面已套用" || { echo "::error::啟動畫面設定失敗"; exit 1; }

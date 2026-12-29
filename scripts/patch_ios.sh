@@ -70,6 +70,9 @@ gem list -i xcodeproj >/dev/null || gem install --user-install xcodeproj
 ruby scripts/ios_add_widget.rb
 perl -0pi -e 's/^([ \t]*)(GeneratedPluginRegistrant\.register\(with: ([\w.]+)\))/$1$2\n$1QimenAppGroupChannel.register($3.registrar(forPlugin: "QimenAppGroup"))/m' "$APPDELEGATE"
 grep -q 'QimenAppGroupChannel.register' "$APPDELEGATE"
+# 小工具點擊網址由 home_widget 處理，關掉 Flutter 內建的網址自動開頁（同 patch_android.sh）
+$PB -c "Delete :FlutterDeepLinkingEnabled" "$PLIST" 2>/dev/null || true
+$PB -c "Add :FlutterDeepLinkingEnabled bool false" "$PLIST"
 # 小工具點擊網址 qimen://
 $PB -c "Delete :CFBundleURLTypes" "$PLIST" 2>/dev/null || true
 $PB -c "Add :CFBundleURLTypes array" -c "Add :CFBundleURLTypes:0 dict" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string qimen" "$PLIST"

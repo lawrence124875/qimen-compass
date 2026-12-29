@@ -1,72 +1,72 @@
 <zh-TW>
-奇門羅盤 1.11.4：
-• 修正部分手機的系統導覽列蓋住「出行訣」開始鍵，以及擇時、問事、紀錄、設定等頁面最底部內容的問題
+奇門羅盤 1.11.5：
+• 點桌面小工具開啟 App 更快、更順，並減少開啟後的卡頓
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.11.4：
-• 修正部分手机的系统导航栏遮住“出行诀”开始键，以及择时、问事、记录、设置等页面最底部内容的问题
+奇门罗盘 1.11.5：
+• 点桌面小工具打开 App 更快、更顺，并减少打开后的卡顿
 </zh-CN>
 <en-US>
-Qimen Compass 1.11.4:
-• Fixed the phone's navigation bar covering the Start button in Travel and the bottom of several other pages
+Qimen Compass 1.11.5:
+• Opening the app from the home screen widget is faster and smoother
 </en-US>
 <ja-JP>
-奇門コンパス 1.11.4：
-• 一部の端末で、出行の「開始」ボタンやほかの画面の最下部がナビゲーションバーに隠れる問題を修正
+奇門コンパス 1.11.5：
+• ホーム画面ウィジェットからの起動がより速く、なめらかになりました
 </ja-JP>
 <ko-KR>
-기문 나침반 1.11.4:
-• 일부 기기에서 내비게이션 바가 출행 시작 버튼과 다른 화면의 맨 아래 내용을 가리던 문제 수정
+기문 나침반 1.11.5:
+• 홈 화면 위젯에서 앱을 열 때 더 빠르고 부드러워졌습니다
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.11.4:
-• Sửa lỗi thanh điều hướng của điện thoại che nút Bắt đầu ở mục xuất hành và phần cuối của một số trang khác
+La bàn Kỳ Môn 1.11.5:
+• Mở ứng dụng từ tiện ích màn hình chính nhanh và mượt hơn
 </vi>
 <es-ES>
-Qimen Compass 1.11.4:
-• Corregido: la barra de navegación del teléfono tapaba el botón de inicio en la página de salidas y el final de otras páginas
+Qimen Compass 1.11.5:
+• Abrir la app desde el widget de la pantalla de inicio es más rápido y fluido
 </es-ES>
 <es-US>
-Qimen Compass 1.11.4:
-• Corregido: la barra de navegación del teléfono tapaba el botón de inicio en la página de salidas y el final de otras páginas
+Qimen Compass 1.11.5:
+• Abrir la app desde el widget de la pantalla de inicio es más rápido y fluido
 </es-US>
 <pt-BR>
-Qimen Compass 1.11.4:
-• Corrigido: a barra de navegação do celular cobria o botão de início na página de saídas e o final de outras páginas
+Qimen Compass 1.11.5:
+• Abrir o app pelo widget da tela inicial está mais rápido e fluido
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.11.4:
-• Corrigido: a barra de navegação do telemóvel tapava o botão de início na página de saídas e o fundo de outras páginas
+Qimen Compass 1.11.5:
+• Abrir a app a partir do widget do ecrã inicial está mais rápido e fluido
 </pt-PT>
 <id>
-Qimen Compass 1.11.4:
-• Memperbaiki bilah navigasi ponsel yang menutupi tombol Mulai di halaman perjalanan dan bagian bawah beberapa halaman lain
+Qimen Compass 1.11.5:
+• Membuka aplikasi dari widget layar utama kini lebih cepat dan lancar
 </id>
 <th>
-Qimen Compass 1.11.4:
-• แก้ไขแถบนำทางของโทรศัพท์บังปุ่มเริ่มในหน้าการเดินทาง และส่วนล่างสุดของหน้าอื่นๆ
+Qimen Compass 1.11.5:
+• เปิดแอปจากวิดเจ็ตหน้าจอหลักได้เร็วและลื่นขึ้น
 </th>
 <ar>
-بوصلة تشيمن 1.11.4:
-• إصلاح تغطية شريط التنقل في الهاتف لزر البدء في صفحة الخروج ولأسفل بعض الصفحات الأخرى
+بوصلة تشيمن 1.11.5:
+• أصبح فتح التطبيق من أداة الشاشة الرئيسية أسرع وأكثر سلاسة
 </ar>
 <fr-FR>
-Boussole Qimen 1.11.4 :
-• Correction : la barre de navigation du téléphone masquait le bouton de démarrage de la page des sorties et le bas d'autres pages
+Boussole Qimen 1.11.5 :
+• L'ouverture de l'app depuis le widget de l'écran d'accueil est plus rapide et plus fluide
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.11.4:
-• Corretto: la barra di navigazione del telefono copriva il pulsante di avvio nella pagina delle uscite e il fondo di altre pagine
+Bussola Qimen 1.11.5:
+• L'apertura dell'app dal widget della schermata Home è più veloce e fluida
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.11.4:
-• Behoben: Die Navigationsleiste des Telefons verdeckte die Start-Taste auf der Ausgeh-Seite und das Ende weiterer Seiten
+Qimen-Kompass 1.11.5:
+• Die App öffnet sich über das Startbildschirm-Widget schneller und flüssiger
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.11.4:
-• Telefonun gezinme çubuğunun yola çıkış sayfasındaki başlat düğmesini ve diğer bazı sayfaların altını kapatması düzeltildi
+Qimen Pusulası 1.11.5:
+• Uygulama, ana ekran widget’ından daha hızlı ve akıcı açılıyor
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.11.4:
-• Naprawiono: pasek nawigacji telefonu zasłaniał przycisk startu na stronie wyjść oraz dół kilku innych stron
+Kompas Qimen 1.11.5:
+• Otwieranie aplikacji z widżetu na ekranie głównym jest szybsze i płynniejsze
 </pl-PL>

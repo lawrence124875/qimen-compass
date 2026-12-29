@@ -114,19 +114,32 @@ class CalendarService {
     final hourDayStem = late ? dayGanZhi(civil + 1).stem : day.stem;
     final hour = GanZhi.of(((hourDayStem % 5) * 2 + hourBranch) % 10, hourBranch);
 
-    // 年柱、月柱依節氣交接的真實時刻（lunar 以北京時間計）。
-    final bj = utc.add(_beijing);
-    final lunar = Solar.fromYmdHms(bj.year, bj.month, bj.day, bj.hour, bj.minute, bj.second).getLunar();
+    final term = termAt(utc);
+    final (year, month) = _yearMonth(utc, term);
     return CalendarMoment(
       instantUtc: utc,
       clock: clock,
       dayNumber: dayNumber,
-      year: GanZhi.parse(lunar.getYearInGanZhiExact()),
-      month: GanZhi.parse(lunar.getMonthInGanZhiExact()),
+      year: year,
+      month: month,
       day: day,
       hour: hour,
-      term: termAt(utc),
+      term: term,
     );
+  }
+
+  /// 節氣起點 → 年柱、月柱。兩者只在交節時改變，同一節氣內不必重算 lunar（一次約 1 ms，
+  /// 小工具 7 天資料要算數百次，舊手機會卡住畫面數秒）。
+  static final _pillars = <int, (GanZhi, GanZhi)>{};
+
+  /// 年柱、月柱依節氣交接的真實時刻（lunar 以北京時間計）。
+  static (GanZhi, GanZhi) _yearMonth(DateTime utc, SolarTerm term) {
+    if (_pillars.length > 2000) _pillars.clear();
+    return _pillars[term.startUtc.millisecondsSinceEpoch] ??= () {
+      final bj = utc.add(_beijing);
+      final lunar = Solar.fromYmdHms(bj.year, bj.month, bj.day, bj.hour, bj.minute, bj.second).getLunar();
+      return (GanZhi.parse(lunar.getYearInGanZhiExact()), GanZhi.parse(lunar.getMonthInGanZhiExact()));
+    }();
   }
 
   /// 鐘面時間：時區標準時，或真太陽時（經度 × 4 分鐘＋均時差）。
@@ -173,19 +186,29 @@ class CalendarService {
   List<SolarTerm> termsBetween(DateTime fromUtc, DateTime toUtc) {
     final seen = <int, SolarTerm>{};
     for (var y = fromUtc.year - 1; y <= toUtc.year + 1; y++) {
-      final table = Lunar.fromYmd(y, 6, 1).getJieQiTable();
-      for (final e in table.entries) {
-        final idx = _termIndex(e.key);
-        if (idx < 0) continue;
-        final s = e.value;
-        final utc = DateTime.utc(s.getYear(), s.getMonth(), s.getDay(), s.getHour(), s.getMinute(), s.getSecond())
-            .subtract(_beijing);
-        if (utc.isBefore(fromUtc) || utc.isAfter(toUtc)) continue;
+      for (final t in _termsOfTable(y)) {
+        if (t.startUtc.isBefore(fromUtc) || t.startUtc.isAfter(toUtc)) continue;
         // 同一節氣在相鄰年份表中會重複出現，以分鐘為鍵去重。
-        seen[utc.millisecondsSinceEpoch ~/ 60000] = SolarTerm(idx, utc);
+        seen[t.startUtc.millisecondsSinceEpoch ~/ 60000] = t;
       }
     }
     return seen.values.toList()..sort((a, b) => a.startUtc.compareTo(b.startUtc));
+  }
+
+  static final _tables = <int, List<SolarTerm>>{};
+
+  /// lunar 某一年的節氣表（天文計算較慢，每年只算一次）。
+  static List<SolarTerm> _termsOfTable(int y) {
+    if (_tables.length > 300) _tables.clear();
+    return _tables[y] ??= [
+      for (final e in Lunar.fromYmd(y, 6, 1).getJieQiTable().entries)
+        if (_termIndex(e.key) case final idx when idx >= 0)
+          SolarTerm(
+              idx,
+              DateTime.utc(e.value.getYear(), e.value.getMonth(), e.value.getDay(), e.value.getHour(),
+                      e.value.getMinute(), e.value.getSecond())
+                  .subtract(_beijing)),
+    ];
   }
 
   static int _termIndex(String key) {

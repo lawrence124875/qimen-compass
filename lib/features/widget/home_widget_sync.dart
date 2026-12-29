@@ -90,6 +90,21 @@ class QimenHomeWidget {
         await HomeWidget.setAppGroupId(id ?? 'group.com.lclab.qimen');
       }();
 
+  static Future<Uri?>? _launch;
+
+  /// 從小工具冷啟動時的網址；main 在 runApp 前就開始問，問到後放在 [readyLaunchUri]，
+  /// 第一個畫面就能直接是出行訣，不用先看到首頁再滑入。
+  static Uri? readyLaunchUri;
+
+  static Future<Uri?> launchUri() => _launch ??= () async {
+        try {
+          await ensureGroup();
+          return readyLaunchUri = await HomeWidget.initiallyLaunchedFromHomeWidget();
+        } catch (_) {
+          return null;
+        }
+      }();
+
   /// 開 App、訂閱狀態改變、改設定時呼叫（失敗不影響 App）。
   static Future<void> sync(AppLocalizations l, {required bool premium}) async {
     try {
