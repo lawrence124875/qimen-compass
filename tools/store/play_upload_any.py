@@ -9,6 +9,7 @@ import json, os, socket, sys
 socket.setdefaulttimeout(900)  # 120 MB 以上的 AAB 上傳會超過預設逾時
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 pkg = os.environ['PKG']
@@ -29,9 +30,24 @@ b = edits.bundles().upload(packageName=pkg, editId=eid,
                            media_body=MediaFileUpload(sys.argv[1], mimetype='application/octet-stream', resumable=True)).execute()
 code = str(b['versionCode'])
 print('上傳完成 versionCode', code)
-for t in tracks:
-    edits.tracks().update(packageName=pkg, editId=eid, track=t, body={
-        'track': t, 'releases': [{'versionCodes': [code], 'status': status}]}).execute()
-    print('指派到', t, status)
-edits.commit(packageName=pkg, editId=eid).execute()
+
+
+def assign(st):
+    for t in tracks:
+        edits.tracks().update(packageName=pkg, editId=eid, track=t, body={
+            'track': t, 'releases': [{'versionCodes': [code], 'status': st}]}).execute()
+        print('指派到', t, st)
+
+
+assign(status)
+try:
+    edits.commit(packageName=pkg, editId=eid).execute()
+except HttpError as e:
+    # 從沒發布過的 App 只收 draft 版本：改存草稿，再到 Play Console 按發布
+    if status == 'draft' or 'draft' not in str(e).lower():
+        raise
+    print('App 還是草稿，改存草稿版本')
+    status = 'draft'
+    assign(status)
+    edits.commit(packageName=pkg, editId=eid).execute()
 print(f'::notice title=Play::{pkg} versionCode {code} → {", ".join(tracks)}（{status}）')
