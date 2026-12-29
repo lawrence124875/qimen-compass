@@ -17,6 +17,7 @@ import 'home_page.dart';
 import 'now_page.dart';
 import 'pages/me_page.dart';
 import 'services.dart';
+import 'settings/app_settings.dart';
 import 'widgets/welcome.dart';
 
 /// 底部 4 分頁：此刻／羅盤（羅盤⇄地圖）／盤面／我的（HANDOFF §12 UI 改版）。
@@ -53,10 +54,25 @@ class _MainShellState extends State<MainShell> {
     if (t != null) _select(t);
   }
 
+  /// 點小工具冷啟動到出行訣：先不建首頁內容，第一個畫面直接是出行訣，之後才在底下補建首頁。
+  late bool _holdHome = QimenHomeWidget.readyLaunchUri?.host == 'travel' && AppSettings.instance.guideSeen(WelcomeTour.id);
+
+  void _releaseHome() {
+    if (mounted && _holdHome) setState(() => _holdHome = false);
+  }
+
   @override
   void initState() {
     super.initState();
     MainShell.tabRequest.addListener(_onRequest);
+    final direct = _holdHome;
+    if (direct) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (AppServices.of(context).featureEnabled('widget')) _openTravel(animate: false);
+        Future<void>.delayed(const Duration(milliseconds: 600), _releaseHome);
+      });
+    }
     // 桌面小工具：每次開 App、訂閱狀態改變時重算 7 天；點小工具開對應頁面
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -67,9 +83,7 @@ class _MainShellState extends State<MainShell> {
         _premium = s.premium.isPremium..addListener(_syncWidget);
         // 小工具要算 7 天資料：首頁畫好後再做，不拖慢啟動
         Future<void>.delayed(const Duration(seconds: 3), _syncWidget);
-        QimenHomeWidget.ensureGroup()
-            .then((_) => HomeWidget.initiallyLaunchedFromHomeWidget())
-            .then(_onWidgetUri, onError: (_) {});
+        if (!direct) QimenHomeWidget.launchUri().then(_onWidgetUri);
         _widgetSub = HomeWidget.widgetClicked.listen(_onWidgetUri, onError: (_) {});
       }
       TrialPrompt.maybeShow(context);
@@ -86,20 +100,26 @@ class _MainShellState extends State<MainShell> {
 
   Route<void>? _travelRoute;
 
+  void _openTravel({bool animate = true}) {
+    // 小工具連點：出行訣已開著就回到那一頁，不再疊新頁（2026-12-09 使用者回報）
+    final nav = Navigator.of(context);
+    final open = _travelRoute;
+    if (open != null && open.isActive) {
+      nav.popUntil((r) => r == open);
+    } else {
+      final r = animate
+          ? MaterialPageRoute<void>(builder: (_) => const TravelPage())
+          : _InstantRoute<void>(builder: (_) => const TravelPage());
+      _travelRoute = r;
+      nav.push(r);
+    }
+  }
+
   void _onWidgetUri(Uri? u) {
     if (!mounted || u == null) return;
     switch (u.host) {
       case 'travel':
-        // 小工具連點：出行訣已開著就回到那一頁，不再疊新頁（2026-12-09 使用者回報）
-        final nav = Navigator.of(context);
-        final open = _travelRoute;
-        if (open != null && open.isActive) {
-          nav.popUntil((r) => r == open);
-        } else {
-          final r = MaterialPageRoute<void>(builder: (_) => const TravelPage());
-          _travelRoute = r;
-          nav.push(r);
-        }
+        _openTravel();
       case 'paywall':
         openPaywall(context, source: 'widget');
       case 'me':
@@ -165,6 +185,8 @@ class _MainShellState extends State<MainShell> {
     final l = context.l10n;
     final tabs = _tabs(context);
     if (!tabs.contains(_tab)) _tab = MainTab.now;
+    // 只留底色（跟啟動畫面同色），出行訣馬上蓋上來
+    if (_holdHome) return const Scaffold(body: SizedBox.expand());
     _built.add(_tab);
     return PopScope(
       canPop: false,
@@ -202,4 +224,15 @@ class _MainShellState extends State<MainShell> {
     ),
     );
   }
+}
+
+/// 進場不播動畫（冷啟動直接顯示用），返回時照常。
+class _InstantRoute<T> extends MaterialPageRoute<T> {
+  _InstantRoute({required super.builder});
+
+  @override
+  Duration get transitionDuration => Duration.zero;
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 300);
 }

@@ -119,6 +119,7 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 1.11.5（2026-12-29）：小工具開 App 變快。①關掉 Flutter 內建深層連結（`flutter_deeplinking_enabled=false`、iOS `FlutterDeepLinkingEnabled`），否則 qimen:// 網址會讓背景中的 App 每點一次多疊一個首頁；②冷啟動點出行訣時第一個畫面直接是出行訣（`QimenHomeWidget.readyLaunchUri`），首頁之後補建；③`calendar_service.dart` 節氣表每年只算一次、年月柱每節氣只算一次（7 天時辰 120 ms → 1 ms，桌機量測），啟動後重算小工具與推播不再卡。
 - 1.11.4（2026-12-28）：修系統導覽列蓋住頁面底部。App 為無邊框畫面，ListView 自訂 padding 就不會自動避開導覽列，新頁面的 body 一律包 SafeArea；bottomNavigationBar 放 AdBanner 時也要包（無廣告時高度為 0）。
 - 1.11.3（2026-12-26）：宮位詳情的天盤干、地盤干標五行，「五行與化解」加天地盤生剋與具名格局（`namedStemPatterns`、`stemPairLine`）。生剋只作說明、不計分；盤面維持不變（Lawrence 定案）。坑：`l10n.py hans` 用 opencc-python-reimplemented 會改壞既有簡中，只併入新鍵即可。
 - 1.11.1（2026-12-14，PR #80 已合併）＝1.11.0 八宅命卦＋今日吉色（#78、#79）＋新手試用提示；Build Android run 114 成功（qimen-content Release `qimen-android-run114`，Play AAB versionCode 114、手錶 1000114、_personal 2000114），版本資訊 `store/release_notes.txt` 18 語已含三項。12-14 已上傳 internal＋alpha、手錶 wear:internal；Chrome 建正式版 114＋Wear 正式版 1000114（各自一個版本，手錶 AAB 不能放手機正式版）並「重新開始審查」送審（取代審查中的 1.10.4）。iOS 私人版 run49。上線後在 Firebase 看 `qm_onboard_trial` shown→tap 比例與 `qm_paywall_shown` source=onboard_trial。
