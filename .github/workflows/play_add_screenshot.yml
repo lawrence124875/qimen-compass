@@ -1,6 +1,10 @@
 name: Play 商店截圖：各語言加一張（只新增）
 
 on:
+  # 工作分支上用 push 觸發（模式讀 tools/store/play_add_screenshot_mode.txt）
+  push:
+    branches: ['claude/project-thread-0ogvei']
+    paths: ['tools/store/play_add_screenshot_mode.txt']
   workflow_dispatch:
     inputs:
       pkg:
@@ -27,13 +31,15 @@ jobs:
       - name: 取得截圖
         uses: actions/checkout@v4
         with:
-          repository: lawrence124875/${{ inputs.repo }}
+          repository: lawrence124875/${{ inputs.repo || 'english-app-builds' }}
           token: ${{ secrets.BUILDS_REPO_TOKEN }}
           path: src
-          sparse-checkout: ${{ inputs.dir }}
+          sparse-checkout: ${{ inputs.dir || 'store_assets/localized' }}
       - name: 加入截圖
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
+          MODE="${{ inputs.mode }}"; [ -z "$MODE" ] && MODE=$(cat tools/store/play_add_screenshot_mode.txt)
+          echo "mode=$MODE"
           pip install -q google-api-python-client google-auth
-          python3 tools/store/play_add_screenshot.py "${{ inputs.pkg }}" "src/${{ inputs.dir }}" "${{ inputs.name }}" "${{ inputs.mode }}"
+          python3 tools/store/play_add_screenshot.py "${{ inputs.pkg || 'tw.bcc.englishapp' }}" "src/${{ inputs.dir || 'store_assets/localized' }}" "${{ inputs.name || '7_widget.png' }}" "${MODE}"
