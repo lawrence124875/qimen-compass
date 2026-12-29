@@ -34,11 +34,11 @@ jobs:
           json.dump({'project_info': d['project_info'], 'client': [c], 'configuration_version': d.get('configuration_version', '1')},
                     open('/tmp/gs.json', 'w'), indent=2)
           P
-          r=repos/lawrence124875/chinese-app-builds; b=claude/app-config
-          sha=$(gh api $r/git/ref/heads/main --jq .object.sha)
+          r=repos/lawrence124875/qimen-content; b=claude/tmp-chinese-config
+          sha=$(gh api $r/git/ref/heads/$(gh api repos/lawrence124875/qimen-content --jq .default_branch) --jq .object.sha)
           gh api $r/git/ref/heads/$b --silent 2>/dev/null || gh api -X POST $r/git/refs -f ref=refs/heads/$b -f sha=$sha --silent
-          old=$(gh api "$r/contents/config/google-services.json?ref=$b" --jq .sha 2>/dev/null || true)
+          old=$(gh api "$r/contents/tmp/google-services.json?ref=$b" --jq .sha 2>/dev/null || true)
           case "$old" in *message*) old="";; esac
-          gh api -X PUT $r/contents/config/google-services.json -f message='Firebase 設定檔（中文背景朗讀）' -f branch=$b \
+          gh api -X PUT $r/contents/tmp/google-services.json -f message='Firebase 設定檔（中文背景朗讀）' -f branch=$b \
             -f content="$(base64 -w0 /tmp/gs.json)" ${old:+-f sha=$old} --silent
-          echo '::notice title=firebase::已存到 chinese-app-builds'
+          echo '::notice title=firebase::已存到 qimen-content 暫時分支'
