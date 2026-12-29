@@ -1,0 +1,39 @@
+name: Play 商店截圖：各語言加一張（只新增）
+
+on:
+  workflow_dispatch:
+    inputs:
+      pkg:
+        description: '套件名稱'
+        default: 'tw.bcc.englishapp'
+      repo:
+        description: '截圖所在私人 repo'
+        default: 'english-app-builds'
+      dir:
+        description: '截圖資料夾（下面是 <lang>/<檔名>）'
+        default: 'store_assets/localized'
+      name:
+        description: '檔名'
+        default: '7_widget.png'
+      mode:
+        description: 'check（不 commit）或 commit'
+        default: 'check'
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取得截圖
+        uses: actions/checkout@v4
+        with:
+          repository: lawrence124875/${{ inputs.repo }}
+          token: ${{ secrets.BUILDS_REPO_TOKEN }}
+          path: src
+          sparse-checkout: ${{ inputs.dir }}
+      - name: 加入截圖
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python3 tools/store/play_add_screenshot.py "${{ inputs.pkg }}" "src/${{ inputs.dir }}" "${{ inputs.name }}" "${{ inputs.mode }}"
