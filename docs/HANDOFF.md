@@ -119,10 +119,14 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 1.13.0（2026-12-29 進行中，四項合成一版才上傳 Play）：①年度運勢報告、④每月應驗回顧（本條）；②行事曆、③多人擇時由另一串做。
+  - 年度運勢報告：`engine/annual_report.dart`（立春換年；年盤看總評、事業／財運／感情、全年吉方；12 個節的月盤看每月，計分沿用 `PersonalEngine.fortune`、`DirectionPlanner.judge`，與本命報告一致）、`features/personal/annual_report_page.dart`（含分享圖卡，不放生日）。立春前 60 天起預設看新年度；此刻頁入口卡只在立春前 45 天～後 25 天出現、可關閉。功能 id `annual_report`。
+  - 每月應驗回顧：`core/records/monthly_review.dart`（依記下的月份；符合 1、部分符合半；同類滿 3 則才比較）、`features/records/monthly_review_page.dart`，入口在紀錄頁。功能 id `monthly_review`。月初提醒 `MonthlyReviewReminder`：每月 1 日 20:00、id 1330，該月有紀錄才排，開關在回顧頁。
+  - 免費：年度總評等級＋順月／留意月數、回顧則數與待填清單、月初提醒。訂閱（第一次完整體驗）：年度各方面、吉方、12 個月；符合率、分類比較、上月對照。都不給看廣告解鎖。
 - 1.12.0（2026-12-29，全面檢查 11 項，含 1.11.5 的小工具提速）：
   - 夏令時間：`engine/zone_clock.dart` 由前後約 9 個月的時差推標準時差；`TimeSettings.offsetAt`（排盤）與 `wallOffsetAt`（只用於「今天」「7–21 點」）。一律用 `AppSettings.timeSettingsAt(t)`＋`juMethod`，不要自己組 `TimeSettings(utcOffset:)`。時辰結束用 `ChuXingPlanner.slotEnd`，不要寫死加 2 小時。
   - 紀錄與問事在 `meta.basis` 存當時的排盤依據，重看用 `AppSettings.fromBasis`；舊紀錄沒有 basis，照手機鐘面。
-  - 推播 id：出行訣每日 1400–1459（舊 1100–1159）、逐則 1020–1039、計時結束 1040、每日 1050–1056、紀錄 1100–1199、重要日 1200–1213、關鍵期 1300–1302、流月 1310–1312、大門 1320–1325。新增推播不可重疊（`test/app/fixes_1_12_test.dart` 會擋）。
+  - 推播 id：出行訣每日 1400–1459（舊 1100–1159）、逐則 1020–1039、計時結束 1040、每日 1050–1056、紀錄 1100–1199、重要日 1200–1213、關鍵期 1300–1302、流月 1310–1312、大門 1320–1325、每月回顧 1330。新增推播不可重疊（`test/app/fixes_1_12_test.dart` 會擋）。
   - 重算：`app/app_refresh.dart`，`resumed`＝每次回前景（只做輕的檢查）、`stale`＝換日／6 小時／改排盤設定／改生日／換時區／剛開通知權限（重排推播、小工具、手錶）。新的背景資料掛 `stale`。生日改變監聽 `Profile.changed`。
   - 通知權限：看完新手導覽問一次；設定頁未允許時顯示提示列（`services/notify_permission.dart`）。
   - 羅盤方向只重畫盤面與前方文字；進背景停感測器，鎖定與對牆會解除並提示。

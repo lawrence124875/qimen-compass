@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../../shared/premium/ad_banner.dart';
 import '../../shared/premium/paywall_page.dart';
 import '../divination/divination_journal.dart';
+import 'monthly_review_page.dart';
 import 'record_actions.dart';
 import 'record_detail_page.dart';
 
@@ -182,6 +183,19 @@ class _RecordListPageState extends State<RecordListPage> {
                     l.recordStats(judged.length, count(RecordOutcome.matched), count(RecordOutcome.partly),
                         count(RecordOutcome.notMatched)),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: qm.textMuted),
+                  ),
+                ],
+                if (s.featureEnabled('monthly_review')) ...[
+                  const SizedBox(height: 8),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: ListTile(
+                      leading: Icon(Icons.insights_outlined, color: qm.primary),
+                      title: Text(l.reviewTitle),
+                      subtitle: Text(l.reviewSub),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => MonthlyReviewPage.open(context),
+                    ),
                   ),
                 ],
                 const SizedBox(height: 8),
