@@ -1,18 +1,33 @@
-# 把 store/subscriptions.json（訂閱名稱、福利、說明，各語言）寫進 Play 的 qm_premium_monthly／yearly。
-# 需要 Secret PLAY_SERVICE_ACCOUNT_JSON。只改 listings，不動價格。
+# Play 訂閱工具。需要 Secret PLAY_SERVICE_ACCOUNT_JSON。
+#   mode=listings：把 store/subscriptions.json（名稱、福利、說明）寫進奇門的 qm_premium_monthly／yearly，不動價格。
+#   mode=dump：列出 src 各國訂閱價格（唯讀）。
+#   mode=copy：把 src 的訂閱、各國價格與試用優惠逐國照抄到 dst（文字用 store/subs_<dst>.json），已存在的不覆蓋。
 name: Play subscriptions listings
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [listings, dump, copy]
+        default: listings
+      src:
+        default: 'tw.bcc.englishapp'
+      dst:
+        default: 'com.lclab.chineseaudio'
 
 jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 更新訂閱名稱與福利
+      - name: 執行
         env:
           SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          MODE: ${{ inputs.mode }}
+          SRC: ${{ inputs.src }}
+          DST: ${{ inputs.dst }}
         run: |
           pip install -q google-api-python-client google-auth
-          python3 tools/store/play_subscriptions.py
+          if [ "$MODE" = listings ]; then python3 tools/store/play_subscriptions.py
+          else python3 tools/store/play_clone_subs.py; fi
