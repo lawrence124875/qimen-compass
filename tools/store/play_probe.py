@@ -45,7 +45,7 @@ if src:
     for p in (src, 'com.lclab.qimen', 'com.lclab.tarot'):
         ref[p] = [{r['regionCode']: mon(r['price']) for b in s['basePlans'] if b['state'] == 'ACTIVE' for r in b['regionalConfigs']}
                   for s in m.subscriptions().list(packageName=p).execute()['subscriptions']]
-        ref[p].sort(key=lambda d: float(d['US'].split()[1]))
+        ref[p] = sorted((d for d in ref[p] if 'US' in d), key=lambda d: float(d['US'].split()[1]))
     print('地區數', len(want[0]), [len(x) for x in ref[src]], '來源缺', sorted(set(want[0]) - set(ref[src][0])), '多', sorted(set(ref[src][0]) - set(want[0])))
     for r in sorted(want[0]):
         a = ref[src][0].get(r, '-')

@@ -17,7 +17,7 @@ subs = build('androidpublisher', 'v3', credentials=creds, cache_discovery=False)
 plans = subs.basePlans()
 offers = plans.offers()
 # 各國幣別依「地區版本」而定；從新到舊試，用第一個和來源幣別相符的
-VERSIONS = ['2025/03', '2025/02', '2025/01', '2022/02', '2022/01']
+VERSIONS = ['2026/01', '2025/03', '2025/02', '2025/01', '2022/02', '2022/01']
 
 
 def by_version(call):
