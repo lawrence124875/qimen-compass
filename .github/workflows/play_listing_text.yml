@@ -1,0 +1,31 @@
+name: 英文 App 商店文字（dump／更新）
+
+on:
+  push:
+    branches: ['claude/project-thread-0ogvei']
+    paths: ['tools/store/play_listing_text_mode.txt']
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: lawrence124875/english-app-builds
+          token: ${{ secrets.BUILDS_REPO_TOKEN }}
+          ref: claude/project-thread-9zcek0
+          path: src
+      - name: 執行
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          MODE=$(cat tools/store/play_listing_text_mode.txt); echo "mode=$MODE"
+          pip install -q google-api-python-client google-auth
+          if [ "$MODE" = dump ]; then
+            python3 tools/store/play_listing_text.py tw.bcc.englishapp dump src/store_assets/aso_v40/live_listing.json
+            cd src && git config user.name ci && git config user.email ci@users.noreply.github.com
+            git add store_assets/aso_v40 && git commit -qm "dump live listing [skip ci]" && git push -q
+          else
+            python3 tools/store/play_listing_text.py tw.bcc.englishapp "$MODE" src/store_assets/aso_v40/new_listing.json
+          fi
