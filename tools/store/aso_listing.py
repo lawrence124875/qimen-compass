@@ -567,6 +567,7 @@ exec((pathlib.Path(__file__).resolve().parent / "aso_listing_eu.py").read_text(e
 exec((pathlib.Path(__file__).resolve().parent / "aso_listing_bazhai.py").read_text(encoding="utf-8"))
 exec((pathlib.Path(__file__).resolve().parent / "aso_listing_nlsv.py").read_text(encoding="utf-8"))
 exec((pathlib.Path(__file__).resolve().parent / "aso_listing_annual.py").read_text(encoding="utf-8"))
+exec((pathlib.Path(__file__).resolve().parent / "aso_listing_keywords.py").read_text(encoding="utf-8"))
 
 LIM = dict(title=30, short=80, full=4000)
 bad = []
