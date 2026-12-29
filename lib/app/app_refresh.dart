@@ -35,8 +35,12 @@ class AppRefresh with WidgetsBindingObserver {
     _chartKey = AppSettings.instance.chartKey;
     AppSettings.instance.addListener(_onSettings);
     Profile.changed.addListener(_schedule);
-    unawaited(_checkPermission());
+    // 通知外掛初始化不跟第一個畫面搶
+    Future<void>.delayed(const Duration(seconds: 3), _checkPermission);
   }
+
+  /// 剛允許通知等情況：排一次重算。
+  void refreshSoon() => _schedule();
 
   void _onSettings() {
     final k = AppSettings.instance.chartKey; // 外觀等無關設定不重算

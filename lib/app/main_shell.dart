@@ -104,7 +104,7 @@ class _MainShellState extends State<MainShell> {
       final p = await TravelPrefs.load();
       if (p.askedPermission) return;
       await p.setAskedPermission();
-      await Notifications.requestPermission(); // 允許後由 AppRefresh 重排推播
+      if (await Notifications.requestPermission()) AppRefresh.instance.refreshSoon(); // 允許了就排推播
     } catch (_) {}
   }
 
