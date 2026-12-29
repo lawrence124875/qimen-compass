@@ -19,7 +19,8 @@ jobs:
           set -euo pipefail
           python3 - <<'P'
           import base64, copy, json, os
-          d = json.loads(base64.b64decode(os.environ['B64']))
+          raw = os.environ['B64'].lstrip('\ufeff').strip()
+          d = json.loads(raw if raw.startswith('{') else base64.b64decode(''.join(raw.split())))
           assert d['project_info']['project_id'] == 'learning-english-5ea8b', 'project mismatch'
           pkg = lambda c: c['client_info']['android_client_info']['package_name']
           cs = {pkg(c): c for c in d['client']}
@@ -41,31 +42,3 @@ jobs:
           gh api -X PUT $r/contents/config/google-services.json -f message='Firebase 設定檔（中文背景朗讀）' -f branch=$b \
             -f content="$(base64 -w0 /tmp/gs.json)" ${old:+-f sha=$old} --silent
           echo '::notice title=firebase::已存到 chinese-app-builds'
-      - name: 英文版訂閱價格與中文版 Play 狀態
-        if: ${{ always() }}
-        env:
-          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          pip install -q google-api-python-client google-auth
-          python3 - <<'P'
-          import json, os
-          from google.oauth2 import service_account
-          from googleapiclient.discovery import build
-          c = service_account.Credentials.from_service_account_info(json.loads(os.environ['SA']), scopes=['https://www.googleapis.com/auth/androidpublisher'])
-          api = build('androidpublisher', 'v3', credentials=c, cache_discovery=False)
-          for p in ('premium_monthly', 'premium_yearly'):
-              try:
-                  s = api.monetization().subscriptions().get(packageName='tw.bcc.englishapp', productId=p).execute()
-                  for bp in s['basePlans']:
-                      pr = {r['regionCode']: r['price'] for r in bp.get('regionalConfigs', []) if 'price' in r}
-                      f = lambda x: f"{x['currencyCode']} {int(x.get('units', 0)) + x.get('nanos', 0) / 1e9:g}"
-                      print(f"::notice title={p}::{bp['basePlanId']} {bp['state']} " + ' / '.join(f"{k} {f(pr[k])}" for k in ('TW', 'US', 'JP', 'KR', 'VN') if k in pr) + f" 共 {len(pr)} 區")
-                  o = api.monetization().subscriptions().basePlans().offers().list(packageName='tw.bcc.englishapp', productId=p, basePlanId='-').execute()
-                  print(f"::notice title={p} offers::" + ', '.join(f"{x['offerId']} {x['state']}" for x in o.get('subscriptionOffers', [])))
-              except Exception as e:
-                  print(f'::warning title={p}::{type(e).__name__} {str(e)[:200]}')
-          try:
-              api.edits().insert(packageName='com.lclab.chineseaudio', body={}).execute(); print('::notice title=play::中文版已存在')
-          except Exception as e:
-              print(f'::notice title=play::中文版 {str(e)[:160]}')
-          P
