@@ -1,4 +1,4 @@
-// 商店截圖（Play 上架用）：11 語 × 7 張，輸出 1080×1920 PNG 到 test/store/goldens/<語言>/。
+// 商店截圖（Play 上架用）：16 語＋荷瑞 × 8 張，輸出 1080×1920 PNG 到 test/store/goldens/<語言>/。
 // 每張＝上方標題＋說明（store/screenshot_captions.json）＋下方縮小的 App 畫面（封閉測試回饋 2026-12：功能亮點＋情境＋文字）。
 // 只在 workflow store_screenshots.yml 執行：flutter test test/store --update-goldens --dart-define=STORE_SHOTS=true
 // 平常的 flutter test 會跳過。
@@ -21,6 +21,7 @@ import 'package:qimen_compass/app/theme/app_theme.dart';
 import 'package:qimen_compass/core/monetization/premium_service.dart';
 import 'package:qimen_compass/features/course/course_page.dart';
 import 'package:qimen_compass/features/almanac/almanac_page.dart';
+import 'package:qimen_compass/features/personal/annual_report_page.dart';
 import 'package:qimen_compass/features/travel/travel_page.dart';
 import 'package:qimen_compass/features/zeshi/zeshi_page.dart';
 import 'package:qimen_compass/l10n/l10n.dart';
@@ -73,12 +74,13 @@ Widget _compassShot() => Builder(builder: (context) {
 
 final _screens = <String, Widget Function()>{
   '1_compass': _compassShot,
-  '2_now': () => const NowPage(),
-  '3_chart': () => const HomePage(),
-  '4_travel': () => const TravelPage(),
-  '5_zeshi': () => const ZeShiPage(),
-  '6_almanac': () => const AlmanacPage(),
-  '7_course': () => const CoursePage(),
+  '2_annual': () => const AnnualReportPage(year: 2027),
+  '3_now': () => const NowPage(),
+  '4_chart': () => const HomePage(),
+  '5_travel': () => const TravelPage(),
+  '6_zeshi': () => const ZeShiPage(),
+  '7_almanac': () => const AlmanacPage(),
+  '8_course': () => const CoursePage(),
 };
 
 /// 截圖外框：上方文字、下方圓角手機畫面（內部以 411×800 邏輯尺寸繪製再縮小）。
@@ -173,6 +175,17 @@ void main() {
         tester.view.devicePixelRatio = 2.625;
         addTearDown(tester.view.reset);
         L10n.language = lang;
+        // 只有年度報告帶示範生日（不是任何人的資料），其他畫面維持未填
+        final prefs = await SharedPreferences.getInstance();
+        if (s.key == '2_annual') {
+          await prefs.setString('qm_birth_date', '1982-02-17');
+          await prefs.setInt('qm_birth_time', 540);
+          await prefs.setString('qm_gender', 'f');
+        } else {
+          for (final k in ['qm_birth_date', 'qm_birth_time', 'qm_gender']) {
+            await prefs.remove(k);
+          }
+        }
         await tester.pumpWidget(MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AppTheme.of(Brightness.dark),

@@ -2,7 +2,7 @@
 """把商店截圖上傳到 Play 商店資訊（.github/workflows/store_screenshots.yml，upload=true 時）。
 
   SA=<服務帳戶 JSON> python3 tools/store/play_images.py test/store/goldens
-每個 Play 語言（store/listing.json 的 play 欄）：更新文字（title／short／full）→ 刪掉舊的 phoneScreenshots → 依檔名順序上傳 1_…7_ 的 PNG；
+每個 Play 語言（store/listing.json 的 play 欄）：更新文字（title／short／full）→ 刪掉舊的 phoneScreenshots → 依檔名順序上傳 1_…8_ 的 PNG；
 主題圖片（0_feature.png）一併更新。es-ES/es-US 用 es、pt-PT 用 pt-BR 的圖。一次 edit 後 commit（隨商店資訊送審）。"""
 import json, os, sys, pathlib
 from google.oauth2 import service_account
