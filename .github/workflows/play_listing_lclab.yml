@@ -11,9 +11,6 @@ on:
         description: 'App 還是草稿時，Play 不收「不送審」參數就用一般存檔'
         type: boolean
         default: false
-  push:
-    branches: [claude/chinese-listing]
-    paths: ['tools/store/listing_mode.txt']
 jobs:
   listing:
     runs-on: ubuntu-latest
@@ -26,10 +23,9 @@ jobs:
       - name: 取得商店資料
         run: |
           set -euo pipefail
-          mode="${{ inputs.mode }}"; [ -n "$mode" ] || mode=$(sed -n 1p tools/store/listing_mode.txt)
+          mode="${{ inputs.mode }}"
           echo "MODE=$mode" >> "$GITHUB_ENV"
-          plain="${{ inputs.allow_plain_commit }}"; [ -n "$plain" ] || plain=$(sed -n 2p tools/store/listing_mode.txt)
-          echo "ALLOW_PLAIN_COMMIT=$plain" >> "$GITHUB_ENV"
+          echo "ALLOW_PLAIN_COMMIT=${{ inputs.allow_plain_commit }}" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/s/img"; cd "$RUNNER_TEMP/s"
           for f in listing.json icon_512.png; do gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/store/$f" > "$f"; done
           case "$mode" in images|all) gh release download store-raw --repo "$REPO" --pattern store-final.zip; unzip -q store-final.zip -d img;; esac
