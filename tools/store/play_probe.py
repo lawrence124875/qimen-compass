@@ -30,3 +30,25 @@ t('訂閱讀', lambda: m.subscriptions().list(packageName=pkg).execute())
 t('價格換算', lambda: len(m.convertRegionPrices(packageName=pkg, body={'price': {'currencyCode': 'USD', 'units': '1'}}).execute().get('convertedRegionPrices', {})))
 t('一次性商品讀', lambda: m.onetimeproducts().list(packageName=pkg).execute())
 t('舊版商品讀', lambda: api.inappproducts().list(packageName=pkg).execute())
+
+# 與另一個 App 比對各國幣別：列出 Play 目前要求的幣別和來源不同的國家
+src = os.environ.get('SRC')
+if src:
+    def mon(p):
+        return f"{p.get('currencyCode')} {int(p.get('units', 0)) + p.get('nanos', 0) / 1e9:g}"
+    def conv(u, n):
+        r = m.convertRegionPrices(packageName=pkg, body={'price': {'currencyCode': 'USD', 'units': u, 'nanos': n}}).execute()
+        print('換算版本', r.get('regionVersion'))
+        return {k: mon(v['price']) for k, v in r['convertedRegionPrices'].items()}
+    want = [conv('3', 990000000), conv('24', 990000000)]
+    ref = {}
+    for p in (src, 'com.lclab.qimen', 'com.lclab.tarot'):
+        ref[p] = [{r['regionCode']: mon(r['price']) for b in s['basePlans'] if b['state'] == 'ACTIVE' for r in b['regionalConfigs']}
+                  for s in m.subscriptions().list(packageName=p).execute()['subscriptions']]
+        ref[p].sort(key=lambda d: float(d['US'].split()[1]))
+    print('地區數', len(want[0]), [len(x) for x in ref[src]], '來源缺', sorted(set(want[0]) - set(ref[src][0])), '多', sorted(set(ref[src][0]) - set(want[0])))
+    for r in sorted(want[0]):
+        a = ref[src][0].get(r, '-')
+        if a.split()[0] != want[0][r].split()[0]:
+            print('不同', r, '| 來源', a, ref[src][1].get(r), '| 換算', want[0][r], want[1][r],
+                  '|', *[f"{p.split('.')[-1]} {ref[p][0].get(r)} {ref[p][-1].get(r)}" for p in list(ref)[1:]])
