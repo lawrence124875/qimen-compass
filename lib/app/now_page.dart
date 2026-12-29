@@ -10,12 +10,12 @@ import '../features/family/now_cards.dart';
 import '../features/lucky/lucky_cards.dart';
 import '../features/personal/personal_day_card.dart';
 import '../features/travel/travel_page.dart';
-import '../features/travel/travel_reminders.dart';
 import '../features/travel/travel_text.dart';
 import '../features/zeshi/zeshi_page.dart';
 import '../l10n/l10n.dart';
 import '../shared/premium/usage_gate.dart';
 import '../shared/widgets/result_card.dart';
+import 'app_refresh.dart';
 import 'home_page.dart' show ChartInfo;
 import 'main_shell.dart';
 import 'services.dart';
@@ -41,36 +41,41 @@ class _NowPageState extends State<NowPage> {
   Timer? _timer;
 
   void _compute() {
-    _now = DateTime.now();
-    _slots = _planner.plan(_now, TravelEvent.general, settings: TravelReminders.timeSettings, count: 12);
     final app = AppSettings.instance;
+    _now = DateTime.now();
+    _slots = _planner.plan(_now, TravelEvent.general, settings: app.timeSettingsAt(_now), method: app.juMethod, count: 12);
     _chart = _engine.compute(_now, settings: app.timeSettingsAt(_now), method: app.juMethod);
   }
 
   void _onSettings() => setState(_compute);
+
+  /// 更新倒數；跨時辰或換日就重算（計時器與回到前景時呼叫）。
+  void _tick() {
+    if (!mounted) return;
+    final t = DateTime.now();
+    AppRefresh.instance.check();
+    setState(() {
+      if (_slots.isEmpty || !_slots.first.contains(t.toUtc()) || t.day != _now.day) {
+        _compute();
+      } else {
+        _now = t;
+      }
+    });
+  }
 
   @override
   void initState() {
     super.initState();
     _compute();
     AppSettings.instance.addListener(_onSettings);
-    // 每 30 秒更新倒數；跨時辰就重算
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (!mounted) return;
-      final t = DateTime.now();
-      setState(() {
-        if (_slots.isEmpty || !_slots.first.contains(t.toUtc())) {
-          _compute();
-        } else {
-          _now = t;
-        }
-      });
-    });
+    AppRefresh.resumed.addListener(_tick);
+    _timer = Timer.periodic(const Duration(seconds: 30), (_) => _tick());
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    AppRefresh.resumed.removeListener(_tick);
     AppSettings.instance.removeListener(_onSettings);
     super.dispose();
   }
@@ -101,6 +106,8 @@ class _NowPageState extends State<NowPage> {
     final cur = _slots.isEmpty ? null : _slots.first;
     final next = _slots.skip(1).where((x) => x.recommended).firstOrNull;
     final lang = L10n.language;
+    // 換日或改排盤設定時，各卡片重算
+    final rev = '${_now.year}-${_now.month}-${_now.day}|${AppSettings.instance.chartKey}|${s.isPremium}';
 
     Widget hero() {
       if (cur == null) return const SizedBox.shrink();
@@ -208,13 +215,13 @@ class _NowPageState extends State<NowPage> {
                 hero(),
                 nextCard(),
                 if (s.featureEnabled('personal_day')) PersonalDayCard(now: _now),
-                if (s.featureEnabled('alerts')) const DayAlertCard(),
-                if (s.featureEnabled('family')) const FamilyTodayCard(),
+                if (s.featureEnabled('alerts')) DayAlertCard(revision: rev),
+                if (s.featureEnabled('family')) FamilyTodayCard(revision: rev),
                 MessageTimingCard(now: _now),
                 buttons,
                 const SizedBox(height: 12),
                 LuckyColorCard(day: _chart.day),
-                if (s.featureEnabled('almanac')) ...[const AlmanacTile(), const SizedBox(height: 12)],
+                if (s.featureEnabled('almanac')) ...[AlmanacTile(revision: rev), const SizedBox(height: 12)],
                 chartFold,
                 Text(l.homeDisclaimer, textAlign: TextAlign.center, style: text.bodySmall?.copyWith(color: qm.textMuted)),
               ]),

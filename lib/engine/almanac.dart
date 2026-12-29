@@ -42,10 +42,12 @@ class DailyAlmanac {
   }) {
     final d = DateTime(date.year, date.month, date.day);
     // 當地正午的 UTC 時刻 → 當天日柱；子時起點＝前一天 23:00（時辰邊界依 slotStart）
-    final noonUtc = DateTime.utc(d.year, d.month, d.day, 12).subtract(settings.utcOffset);
+    final naive = DateTime.utc(d.year, d.month, d.day);
+    final offset = settings.offsetOf(settings.dayStartUtc(d.year, d.month, d.day));
+    final noonUtc = naive.add(const Duration(hours: 12)).subtract(offset);
     final planner = ChuXingPlanner(engine: engine);
     final dayPillar = engine.compute(noonUtc, settings: settings, method: method).day;
-    final firstUtc = DateTime.utc(d.year, d.month, d.day, 0, 30).subtract(settings.utcOffset);
+    final firstUtc = naive.add(const Duration(minutes: 30)).subtract(offset);
     final slots = planner.plan(firstUtc, TravelEvent.general, settings: settings, method: method, count: 12);
     return DailyAlmanac._(d, dayPillar, slots);
   }

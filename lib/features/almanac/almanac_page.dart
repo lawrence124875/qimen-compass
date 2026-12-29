@@ -24,14 +24,30 @@ Color levelColor(BuildContext context, TravelLevel v) => switch (v) {
 String fmtDate(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 /// 此刻頁的小卡：今日吉方＋吉時，點開看全日。
-class AlmanacTile extends StatelessWidget {
-  const AlmanacTile({super.key});
+class AlmanacTile extends StatefulWidget {
+  const AlmanacTile({super.key, this.revision = ''});
+
+  /// 日期＋排盤設定；改變時重算（此刻頁每 30 秒重建，不必每次都算 12 個時辰）。
+  final String revision;
+
+  @override
+  State<AlmanacTile> createState() => _AlmanacTileState();
+}
+
+class _AlmanacTileState extends State<AlmanacTile> {
+  late DailyAlmanac _a = todayAlmanac();
+
+  @override
+  void didUpdateWidget(AlmanacTile old) {
+    super.didUpdateWidget(old);
+    if (old.revision != widget.revision) _a = todayAlmanac();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final qm = context.qm;
-    final a = todayAlmanac();
+    final a = _a;
     final bp = a.bestPalace;
     final best = a.best();
     return Card(

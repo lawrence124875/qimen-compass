@@ -74,10 +74,11 @@ class DirectionPlanner {
     int count = 12,
   }) {
     final out = <DirectionVerdict>[];
-    var start = ChuXingPlanner(engine: engine).slotStart(from, settings);
+    final planner = ChuXingPlanner(engine: engine);
+    var start = planner.slotStart(from, settings);
     for (var i = 0; i < count; i++) {
-      final end = start.add(const Duration(hours: 2));
-      final mid = start.add(const Duration(hours: 1));
+      final end = planner.slotEnd(start, settings);
+      final mid = start.add(end.difference(start) ~/ 2);
       out.add(judge(engine.compute(mid, settings: settings, method: method), palace, startUtc: start, endUtc: end));
       start = end;
     }
@@ -98,8 +99,8 @@ List<DirectionVerdict> doorLuckyHours(
   final out = <DirectionVerdict>[];
   var start = planner.slotStart(fromUtc, settings);
   for (var i = 0; i < slots; i++) {
-    final end = start.add(const Duration(hours: 2));
-    final mid = start.add(const Duration(hours: 1));
+    final end = planner.slotEnd(start, settings);
+    final mid = start.add(end.difference(start) ~/ 2);
     final c = planner.engine.compute(mid, settings: settings, method: method);
     final v = DirectionPlanner.judge(c, palace, startUtc: start, endUtc: end);
     if (v.door?.luck == Luck.good && v.recommended) out.add(v);

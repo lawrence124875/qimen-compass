@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../app/services.dart';
+import '../../app/settings/app_settings.dart';
 import '../../core/records/record_store.dart';
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
@@ -15,6 +16,7 @@ import '../../services/rate_app.dart';
 import '../../shared/premium/paywall_page.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../../shared/widgets/qm_sheet.dart';
+import 'personal_backup.dart';
 
 /// 記下一盤（首頁、出行訣、擇時、占卜共用）。其他功能直接呼叫：
 /// `saveRecord(context, kind: RecordKind.zeshi, chartAt: t, summary: '…')`。
@@ -50,6 +52,7 @@ Future<bool> saveRecord(
     summary: summary,
     title: input.title,
     note: input.note,
+    meta: {'basis': AppSettings.instance.basisAt(chartAt)},
   );
   await s.records.save(r);
   s.analytics.log('qm_record_saved', {'kind': kind.name, 'remind_days': input.remindDays});
@@ -140,32 +143,53 @@ class _SaveSheetState extends State<_SaveSheet> {
   }
 }
 
-/// 「回來記應驗」提醒：N 天後晚上八點（id 1100–1199；通知內文不放使用者寫的事由，鎖定畫面看得到）。
+/// 「回來記應驗」提醒：N 天後晚上八點（id 1100–1199，不可與其他推播重疊；通知內文不放使用者寫的事由，鎖定畫面看得到）。
 class RecordReminders {
   RecordReminders._();
 
   static const idFrom = 1100, idTo = 1199;
   static const hour = 20;
 
-  static int idFor(QimenRecord r) => idFrom + (r.id.hashCode.abs() % (idTo - idFrom + 1));
+  static int _hash(QimenRecord r) => idFrom + (r.id.hashCode.abs() % (idTo - idFrom + 1));
+  static String _payload(QimenRecord r) => 'record:${r.id}';
+
+  /// 從雜湊位置起找第一個沒被佔用的 id，兩則紀錄不會互相蓋掉；100 個都滿時才覆蓋。
+  static int freeId(int start, Set<int> used) {
+    const n = idTo - idFrom + 1;
+    for (var i = 0; i < n; i++) {
+      final id = idFrom + (start - idFrom + i) % n;
+      if (!used.contains(id)) return id;
+    }
+    return start;
+  }
 
   static Future<bool> schedule(QimenRecord r, int days) async {
     if (!await Notifications.enabled() && !await Notifications.requestPermission()) return false;
     final c = r.createdAt;
     final at = DateTime(c.year, c.month, c.day + days, hour);
     final l = L10n.current;
+    final used = (await Notifications.pending(idFrom, idTo)).keys.toSet();
     await Notifications.schedule(
-      id: idFor(r),
+      id: freeId(_hash(r), used),
       title: l.recordRemindTitle,
       body: l.recordRemindBody(days),
       atUtc: at.toUtc(),
       channelId: 'qm_record_review',
       channelName: l.recordChannelName,
+      payload: _payload(r),
     );
     return true;
   }
 
-  static Future<void> cancel(QimenRecord r) => Notifications.cancel(idFor(r));
+  static Future<void> cancel(QimenRecord r) async {
+    final all = await Notifications.pending(idFrom, idTo);
+    for (final e in all.entries) {
+      // 1.11.5 以前排的沒有 payload，用原本的雜湊 id
+      if (e.value == _payload(r) || (e.key == _hash(r) && !(e.value ?? '').startsWith('record:'))) {
+        await Notifications.cancel(e.key);
+      }
+    }
+  }
 }
 
 /// 備份與還原（設定頁、紀錄列表選單共用）。App 不上傳任何資料：使用者自行選擇存放位置。
@@ -181,15 +205,16 @@ class RecordBackupActions {
     final box = context.findRenderObject() as RenderBox?;
     final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     final records = await store.all();
+    final personal = await PersonalBackup.collect();
     if (!context.mounted) return;
-    if (records.isEmpty) return _snack(context, l.recordBackupEmpty);
+    if (records.isEmpty && personal.isEmpty) return _snack(context, l.recordBackupEmpty);
     // 備份屬訂閱功能（還原永遠免費，避免資料拿不回來）
     final access = await requirePremium(context, feature: 'backup');
     if (access == PremiumAccess.titleOnly || !context.mounted) return;
     try {
       final now = DateTime.now();
       final file = File('${(await getTemporaryDirectory()).path}/${RecordBackup.fileName(now)}');
-      await file.writeAsString(RecordBackup.encode(records, now));
+      await file.writeAsString(RecordBackup.encode(records, now, personal: personal));
       await SharePlus.instance.share(ShareParams(
         files: [XFile(file.path, mimeType: 'application/json')],
         subject: l.recordBackupSubject,
@@ -206,9 +231,17 @@ class RecordBackupActions {
     try {
       final file = await FilePicker.pickFile();
       if (file == null) return;
-      final records = RecordBackup.decode(utf8.decode(await file.readAsBytes()));
-      final added = await store.addMissing(records);
-      if (context.mounted) _snack(context, added == 0 ? l.recordRestoreNone : l.recordRestoreDone(added));
+      final text = utf8.decode(await file.readAsBytes());
+      final added = await store.addMissing(RecordBackup.decode(text));
+      final personal = await PersonalBackup.restore(RecordBackup.personalOf(text));
+      if (!context.mounted) return;
+      _snack(
+          context,
+          [
+            if (added > 0) l.recordRestoreDone(added),
+            if (personal) l.restorePersonalDone,
+            if (added == 0 && !personal) l.recordRestoreNone,
+          ].join('\n'));
     } catch (_) {
       if (context.mounted) _snack(context, l.recordRestoreFailed);
     }

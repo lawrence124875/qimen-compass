@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/home_page.dart' show ChartInfo;
 import '../../app/services.dart';
+import '../../app/settings/app_settings.dart';
 import '../../app/theme/app_theme.dart';
 import '../../app/widgets/chart_board.dart';
 import '../../core/records/record_store.dart';
@@ -30,8 +31,8 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
   late final _note = TextEditingController(text: _r.note);
   late final _outcomeNote = TextEditingController(text: _r.outcomeNote);
   late RecordOutcome? _outcome = _r.outcome;
-  late final QimenChart _chart =
-      const ShiJiaEngine().compute(_r.chartAt, settings: TimeSettings(utcOffset: _r.chartAt.timeZoneOffset));
+  late final (TimeSettings, JuMethod) _basis = AppSettings.instance.fromBasis(_r.meta['basis'], _r.chartAt);
+  late final QimenChart _chart = const ShiJiaEngine().compute(_r.chartAt, settings: _basis.$1, method: _basis.$2);
 
   @override
   void dispose() {
@@ -92,7 +93,10 @@ class _RecordDetailPageState extends State<RecordDetailPage> {
                   ),
                 ],
                 const SizedBox(height: 12),
-                ChartInfo(chart: _chart, instant: _r.chartAt),
+                ChartInfo(
+                    chart: _chart,
+                    instant: _r.chartAt,
+                    dst: !_basis.$1.trueSolarTime && _basis.$1.utcOffset < AppSettings.zone.wall(_r.chartAt)),
                 const SizedBox(height: 8),
                 ChartBoard(chart: _chart),
                 const SizedBox(height: 16),

@@ -1,10 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart' show openAppSettings;
 
+import '../../app/app_refresh.dart';
 import '../../app/services.dart';
 import '../../app/theme/app_theme.dart';
 import '../../engine/engine.dart';
-import '../../shared/premium/usage_gate.dart';
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
 import '../../shared/widgets/result_card.dart';
@@ -34,16 +36,38 @@ class _TravelPageState extends State<TravelPage> {
   @override
   void initState() {
     super.initState();
+    // 頁面開著跨時辰、或留在背景再回來：重算，不讓過期的吉時還顯示「現在」
+    AppRefresh.resumed.addListener(_tick);
+    _timer = Timer.periodic(const Duration(seconds: 30), (_) => _tick());
     _load();
+  }
+
+  Timer? _timer;
+
+  void _tick() {
+    if (!mounted || _slots.isEmpty || _slots.first.contains(DateTime.now().toUtc())) return;
+    setState(() => _slots = _compute());
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    AppRefresh.resumed.removeListener(_tick);
+    super.dispose();
   }
 
   Future<void> _load() async {
     final prefs = await TravelPrefs.load();
+    await TravelRunning.recover(); // 上次計時中 App 被系統關掉：時間到了就補記
+    var allowed = true;
+    try {
+      allowed = await Notifications.enabled();
+    } catch (_) {}
     if (!mounted) return;
     setState(() {
       _prefs = prefs;
       _event = prefs.event;
-      _notify = prefs.notify;
+      _notify = prefs.notify && (allowed || !prefs.askedPermission);
       _slots = _compute();
     });
     // 首次進入：3 頁引導，看完結果後才請求通知權限（比照謙卦）。
@@ -53,13 +77,14 @@ class _TravelPageState extends State<TravelPage> {
     }
     if (!prefs.askedPermission) {
       await prefs.setAskedPermission();
-      await Notifications.requestPermission();
+      final ok = await Notifications.requestPermission();
+      if (mounted && !ok) setState(() => _notify = false); // 沒允許就不顯示成「開」
       await TravelReminders.reschedule();
     }
   }
 
   List<TravelSlot> _compute() =>
-      _planner.plan(DateTime.now(), _event, settings: TravelReminders.timeSettings, count: 12);
+      _planner.plan(DateTime.now(), _event, settings: TravelReminders.timeSettings, method: TravelReminders.method, count: 12);
 
   Future<void> _setEvent(TravelEvent e) async {
     setState(() {
@@ -103,14 +128,9 @@ class _TravelPageState extends State<TravelPage> {
     }
   }
 
-  /// 免費版每天 1 次＋看廣告 1 次（比照謙卦），今天第一次免費使用先播插頁。
-  Future<void> _start(TravelSlot s, SessionMode mode) async {
-    final pass = await ensureCanUse(context, quota: AppServices.of(context).travelQuota, type: 'travel');
-    if (pass == null || !mounted) return;
-    if (pass.interstitial) await pauseBeforeResult(context);
-    if (!mounted) return;
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => TravelSessionPage(slot: s, mode: mode, event: _event)));
-  }
+  /// 免費次數在計時頁按「開始」時才扣（只進去看看不扣）。
+  void _start(TravelSlot s, SessionMode mode) => Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => TravelSessionPage(slot: s, mode: mode, event: _event, quota: AppServices.of(context).travelQuota)));
 
   @override
   Widget build(BuildContext context) {

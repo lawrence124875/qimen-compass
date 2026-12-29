@@ -18,7 +18,10 @@ import '../../features/travel/travel_notify_options.dart';
 import '../../features/travel/travel_reminders.dart';
 import '../../shared/premium/ad_banner.dart';
 import '../../shared/premium/paywall_page.dart';
+import '../../services/notifications.dart';
+import '../../services/notify_permission.dart';
 import '../../services/rate_app.dart';
+import '../app_refresh.dart';
 import '../links.dart';
 import '../widgets/welcome.dart';
 import '../services.dart';
@@ -103,6 +106,13 @@ class SettingsPage extends StatelessWidget {
               ]),
             ),
             sub(l.solarTimeHint),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.settingsDst),
+              subtitle: Text(l.settingsDstHint),
+              value: s.dstDeduct,
+              onChanged: (v) => s.dstDeduct = v,
+            ),
             header(l.settingsGeneral),
               ValueListenableBuilder<bool>(
                 valueListenable: sv.premium.isPremium,
@@ -145,6 +155,7 @@ class SettingsPage extends StatelessWidget {
                   onTap: () => openFeedback(context),
                 ),
               const Divider(),
+              const NotifyDeniedTile(),
               ListTile(
                 leading: Icon(Icons.notifications_none, color: qm.primary),
                 title: Text(l.dailyReminder),
@@ -215,20 +226,37 @@ class _TravelNotifyTile extends StatefulWidget {
 
 class _TravelNotifyTileState extends State<_TravelNotifyTile> {
   TravelPrefs? _prefs;
+  bool _allowed = true;
 
   @override
   void initState() {
     super.initState();
+    AppRefresh.resumed.addListener(_check);
+    _check();
     TravelPrefs.load().then((p) {
       if (mounted) setState(() => _prefs = p);
     });
+  }
+
+  /// 系統沒允許通知時，開關顯示為關（實際上不會響）。
+  Future<void> _check() async {
+    try {
+      final ok = await Notifications.enabled();
+      if (mounted && ok != _allowed) setState(() => _allowed = ok);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    AppRefresh.resumed.removeListener(_check);
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = _prefs;
-    final on = p?.notify ?? true;
+    final on = (p?.notify ?? true) && _allowed;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       SwitchListTile(
         secondary: Icon(Icons.schedule, color: context.qm.primary),
@@ -238,8 +266,10 @@ class _TravelNotifyTileState extends State<_TravelNotifyTile> {
         onChanged: p == null
             ? null
             : (v) async {
+                if (v && !await ensureNotifyPermission(context)) return;
                 await p.setNotify(v);
-                setState(() {});
+                await _check();
+                if (mounted) setState(() {});
                 await TravelReminders.reschedule();
               },
       ),

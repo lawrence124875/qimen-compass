@@ -16,6 +16,7 @@ import 'city_sheet.dart';
 import 'compass_intro.dart';
 import 'compass_math.dart';
 import 'declination.dart';
+import 'lock_notice.dart';
 import 'north_mode_selector.dart';
 import 'north_mode_sheet.dart';
 import '../app/services.dart';
@@ -39,7 +40,7 @@ class CompassPage extends StatefulWidget {
   State<CompassPage> createState() => _CompassPageState();
 }
 
-class _CompassPageState extends State<CompassPage> {
+class _CompassPageState extends State<CompassPage> with WidgetsBindingObserver {
   static const _engine = ShiJiaEngine();
 
   final _field = MagneticMonitor();
@@ -48,6 +49,9 @@ class _CompassPageState extends State<CompassPage> {
   Timer? _ticker;
 
   double? _magHeading; // 平滑後的磁北方位角
+
+  /// 方向更新（每秒數十次）：只重畫盤面與前方文字，不重建整頁。其他資訊跟著每秒一次的計時器更新。
+  final _turn = ValueNotifier<int>(0);
   double? _accuracyDeg;
   bool _noSensor = false;
   double _tilt = 0;
@@ -114,6 +118,51 @@ class _CompassPageState extends State<CompassPage> {
     _loadPrefs();
     _loadNatal();
     _loadBz();
+    WidgetsBinding.instance.addObserver(this);
+    Profile.changed.addListener(_onProfile);
+    AppSettings.instance.addListener(_onSettings);
+    _listen();
+  }
+
+  void _onProfile() {
+    _loadNatal();
+    _loadBz();
+  }
+
+  void _onSettings() {
+    setState(_refreshCharts);
+    _onProfile();
+  }
+
+  /// 進背景停感測器與計時（省電）；回來重新開始。中斷期間陀螺儀沒有累計，鎖定與對牆要重做。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _stop();
+    } else if (state == AppLifecycleState.resumed && _ticker == null) {
+      setState(() {
+        if (_gyro.locked) {
+          _gyro.unlock();
+          _wallAt = null;
+          showLockLost();
+        }
+        _magHeading = null;
+        _refreshCharts();
+      });
+      _listen();
+    }
+  }
+
+  void _stop() {
+    _ticker?.cancel();
+    _ticker = null;
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _subs.clear();
+  }
+
+  void _listen() {
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       final at = _nextAt;
@@ -131,13 +180,17 @@ class _CompassPageState extends State<CompassPage> {
           if (!_noSensor) setState(() => _noSensor = true);
           return;
         }
-        setState(() {
-          _noSensor = false;
-          _magHeading = smoothHeading(_magHeading, h);
-          final m = e.magneticField; // iOS：已校正磁場
-          if (m != null) _field.addStrength(m);
-          _accuracyDeg = e.accuracy;
-        });
+        final first = _noSensor || _magHeading == null;
+        _noSensor = false;
+        _magHeading = smoothHeading(_magHeading, h);
+        final m = e.magneticField; // iOS：已校正磁場
+        if (m != null) _field.addStrength(m);
+        _accuracyDeg = e.accuracy;
+        if (first) {
+          setState(() {}); // 從「等待中」變成有方向
+        } else {
+          _turn.value++;
+        }
       }, onError: (_) => setState(() => _noSensor = true)));
     }
     // iOS 的 sensors_plus 磁力計是未校正原始值（含機身與 MagSafe 偏差，常達數百 μT），不能拿來判斷干擾；
@@ -157,7 +210,8 @@ class _CompassPageState extends State<CompassPage> {
 
   Future<void> _loadNatal() async {
     final p = await Profile.load();
-    if (p == null || !mounted) return;
+    if (!mounted) return;
+    if (p == null) return setState(() => _natal = const []);
     final s = AppSettings.instance;
     final at = p.birthInstant;
     final natal = const PersonalEngine().natal(at, settings: s.timeSettingsAt(at), method: s.juMethod);
@@ -208,10 +262,11 @@ class _CompassPageState extends State<CompassPage> {
 
   @override
   void dispose() {
-    _ticker?.cancel();
-    for (final s in _subs) {
-      s.cancel();
-    }
+    WidgetsBinding.instance.removeObserver(this);
+    Profile.changed.removeListener(_onProfile);
+    AppSettings.instance.removeListener(_onSettings);
+    _stop();
+    _turn.dispose();
     super.dispose();
   }
 
@@ -368,7 +423,6 @@ class _CompassPageState extends State<CompassPage> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final heading = _heading;
     final chart = _shown;
     return Scaffold(
       appBar: AppBar(title: widget.modeSwitch ?? Text(l.compassTitle), actions: [
@@ -389,14 +443,23 @@ class _CompassPageState extends State<CompassPage> {
         child: LayoutBuilder(builder: (context, box) {
           final wide = box.maxWidth > box.maxHeight && box.maxWidth > 600;
           final bzOn = _bzOn && _bzKua != null && AppServices.of(context).featureEnabled('bazhai');
-          final dial = CompassDial(
-              chart: chart,
-              heading: heading ?? 0,
-              target: _target,
-              targetPalace: _palaceTarget,
-              live: heading != null,
-              bazhai: bzOn ? BaZhai.starsOf(_bzKua!) : null);
-          final panel = _panel(context, heading, chart);
+          final stars = bzOn ? BaZhai.starsOf(_bzKua!) : null;
+          final dial = RepaintBoundary(
+            child: ValueListenableBuilder<int>(
+              valueListenable: _turn,
+              builder: (context, _, __) {
+                final heading = _heading;
+                return CompassDial(
+                    chart: chart,
+                    heading: heading ?? 0,
+                    target: _target,
+                    targetPalace: _palaceTarget,
+                    live: heading != null,
+                    bazhai: stars);
+              },
+            ),
+          );
+          final panel = _panel(context, chart);
           if (wide) {
             return Row(children: [
               Expanded(child: Padding(padding: const EdgeInsets.all(16), child: Center(child: dial))),
@@ -420,13 +483,13 @@ class _CompassPageState extends State<CompassPage> {
     );
   }
 
-  List<Widget> _panel(BuildContext context, double? heading, QimenChart chart) {
+  /// 前方是哪個門、方位角（跟著方向即時更新）。
+  Widget _ahead(BuildContext context, QimenChart chart) {
     final l = context.l10n;
     final lang = L10n.language;
     final theme = Theme.of(context);
+    final heading = _heading;
     final widgets = <Widget>[];
-
-    // 前方
     if (heading != null) {
       final door = doorAtBearing(chart, heading);
       // 轉到吉門時輕震一下
@@ -457,6 +520,46 @@ class _CompassPageState extends State<CompassPage> {
     } else {
       widgets.add(Text(_noSensor ? l.compassNoSensor : l.compassWaiting, textAlign: TextAlign.center));
     }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widgets);
+  }
+
+  /// 找門／找本命吉方時的轉向提示（跟著方向即時更新）。
+  Widget _guide(BuildContext context, QimenChart chart) {
+    final targetBearing = _target != null
+        ? doorBearing(chart, _target!)
+        : (_palaceTarget != null ? palaceBearing[_palaceTarget!] : null);
+    final heading = _heading;
+    if (targetBearing == null || heading == null) return const SizedBox.shrink();
+    final l = context.l10n;
+    final delta = turnDelta(heading, targetBearing);
+    final aligned = delta.abs() <= 10;
+    if (aligned && !_wasAligned) HapticFeedback.mediumImpact();
+    _wasAligned = aligned;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        if (!aligned) Icon(delta < 0 ? Icons.rotate_left : Icons.rotate_right, size: 32),
+        if (aligned) Icon(Icons.check_circle, size: 32, color: context.qm.good),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            aligned
+                ? l.compassAligned(_target != null ? QimenTerms.door(_target!, L10n.language) : _dirLabel(l, _palaceTarget!))
+                : (delta < 0 ? l.compassTurnLeft(delta.abs().round()) : l.compassTurnRight(delta.round())),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget _live(Widget Function(BuildContext) build) =>
+      RepaintBoundary(child: ValueListenableBuilder<int>(valueListenable: _turn, builder: (context, _, __) => build(context)));
+
+  List<Widget> _panel(BuildContext context, QimenChart chart) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final widgets = <Widget>[_live((c) => _ahead(c, chart))];
 
     // 盤：時／日／月／年
     widgets.add(const SizedBox(height: 8));
@@ -568,9 +671,13 @@ class _CompassPageState extends State<CompassPage> {
       title: Text(l.compassLock),
       subtitle: Text(_gyro.locked ? l.compassLockOn : l.compassLockHint),
       value: _gyro.locked,
-      onChanged: heading == null && !_gyro.locked
+      onChanged: _heading == null && !_gyro.locked
           ? null
-          : (on) => setState(() => on ? _gyro.lock(heading!) : _gyro.unlock()),
+          : (on) => setState(() {
+                final h = _heading; // 按下當時的方向
+                if (on && h != null) _gyro.lock(h);
+                if (!on) _gyro.unlock();
+              }),
     ));
     }
 
@@ -626,31 +733,7 @@ class _CompassPageState extends State<CompassPage> {
           ),
       ]));
     }
-    final targetBearing = _target != null
-        ? doorBearing(chart, _target!)
-        : (_palaceTarget != null ? palaceBearing[_palaceTarget!] : null);
-    if (targetBearing != null && heading != null) {
-      final delta = turnDelta(heading, targetBearing);
-      final aligned = delta.abs() <= 10;
-      if (aligned && !_wasAligned) HapticFeedback.mediumImpact();
-      _wasAligned = aligned;
-      widgets.add(Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          if (!aligned) Icon(delta < 0 ? Icons.rotate_left : Icons.rotate_right, size: 32),
-          if (aligned) Icon(Icons.check_circle, size: 32, color: context.qm.good),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              aligned
-                  ? l.compassAligned(_target != null ? QimenTerms.door(_target!, lang) : _dirLabel(l, _palaceTarget!))
-                  : (delta < 0 ? l.compassTurnLeft(delta.abs().round()) : l.compassTurnRight(delta.round())),
-              style: theme.textTheme.titleMedium,
-            ),
-          ),
-        ]),
-      ));
-    }
+    widgets.add(_live((c) => _guide(c, chart)));
 
     // 下個時辰
     widgets.add(const SizedBox(height: 16));
@@ -927,39 +1010,39 @@ class _DialPainter extends CustomPainter {
     _text(canvas, '${chart.dun.zh}${chart.ju}局', c.translate(0, inner * 0.3), inner * 0.2, text);
   }
 
+  /// 排好版的文字：盤面跟著方向一直重畫，字不變就不重排。
+  static final _texts = <(String, double, FontWeight, Color, bool), TextPainter>{};
+
+  static TextPainter _layout(String s, double fs, FontWeight weight, Color color, {bool halo = false}) {
+    if (_texts.length > 400) _texts.clear();
+    return _texts[(s, fs, weight, color, halo)] ??= TextPainter(
+      text: TextSpan(
+          text: s,
+          style: TextStyle(
+              fontSize: fs,
+              fontWeight: weight,
+              fontFamily: kSans,
+              fontFamilyFallback: kFontFallback,
+              color: halo ? null : color,
+              foreground: halo
+                  ? (Paint()
+                    ..style = PaintingStyle.stroke
+                    ..strokeWidth = fs * 0.22
+                    ..strokeJoin = StrokeJoin.round
+                    ..color = color)
+                  : null)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+  }
+
   void _text(Canvas canvas, String s, Offset at, double size, Color color, {bool bold = false}) {
     // 疊在地圖上時：字放大、加粗，並先畫一圈底色描邊，任何地圖底圖上都看得清楚
     final onMap = backdrop != null;
     final fs = onMap ? size * 1.15 : size;
     final weight = bold || onMap ? FontWeight.w700 : FontWeight.w400;
-    if (onMap) {
-      final halo = TextPainter(
-        text: TextSpan(
-            text: s,
-            style: TextStyle(
-                fontSize: fs,
-                fontWeight: weight,
-                fontFamily: kSans,
-                fontFamilyFallback: kFontFallback,
-                foreground: Paint()
-                  ..style = PaintingStyle.stroke
-                  ..strokeWidth = fs * 0.22
-                  ..strokeJoin = StrokeJoin.round
-                  ..color = backdrop!.withValues(alpha: 1))),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      halo.paint(canvas, at - Offset(halo.width / 2, halo.height / 2));
-    }
-    final tp = TextPainter(
-      text: TextSpan(text: s, style: TextStyle(
-              fontSize: fs,
-              color: onMap ? color.withValues(alpha: 1) : color,
-              fontWeight: weight,
-              fontFamily: kSans,
-              fontFamilyFallback: kFontFallback)),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
+    void draw(TextPainter p) => p.paint(canvas, at - Offset(p.width / 2, p.height / 2));
+    if (onMap) draw(_layout(s, fs, weight, backdrop!.withValues(alpha: 1), halo: true));
+    draw(_layout(s, fs, weight, onMap ? color.withValues(alpha: 1) : color));
   }
 
   @override

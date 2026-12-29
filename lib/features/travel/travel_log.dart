@@ -84,6 +84,41 @@ class TravelLog {
   static Future<void> add(TravelRecord r) async => save([r, ...await load()]);
 }
 
+/// 計時中的出行（存本機）：App 在計時途中被系統關掉時，下次進出行訣補記，不讓做完的那次不見。
+class TravelRunning {
+  TravelRunning._();
+
+  static const _key = 'travel_running';
+
+  /// 計時頁開著（由計時頁自己記錄，不補記）。
+  static bool active = false;
+
+  static Future<void> start(TravelRecord r) async {
+    active = true;
+    await (await SharedPreferences.getInstance()).setString(_key, jsonEncode(r.toJson()));
+  }
+
+  static Future<void> clear() async {
+    active = false;
+    await (await SharedPreferences.getInstance()).remove(_key);
+  }
+
+  /// 有中斷的計時且預定結束時間已過：補一筆紀錄（步數不明記 0）。
+  static Future<void> recover([DateTime? now]) async {
+    if (active) return;
+    final p = await SharedPreferences.getInstance();
+    final raw = p.getString(_key);
+    if (raw == null) return;
+    TravelRecord? r;
+    try {
+      r = TravelRecord.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {}
+    if (r != null && r.at.isAfter(now ?? DateTime.now())) return; // 還沒到時間
+    await p.remove(_key);
+    if (r != null) await TravelLog.add(r);
+  }
+}
+
 /// 出行紀錄頁：左滑刪除，可復原。
 class TravelLogPage extends StatefulWidget {
   const TravelLogPage({super.key});

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
+import '../../services/notify_permission.dart';
 import '../../app/settings/app_settings.dart';
 import '../personal/profile.dart';
 import '../travel/travel_reminders.dart';
@@ -47,7 +48,7 @@ class DailyReminder {
     final event = prefs.event;
     final now = DateTime.now();
     final best = const ChuXingPlanner()
-        .dailyBest(now.toUtc(), event, settings: TravelReminders.timeSettings, days: 8);
+        .dailyBest(now.toUtc(), event, settings: TravelReminders.timeSettings, method: TravelReminders.method, days: 8);
     final l = L10n.current;
     final lang = L10n.language;
     final profile = premium ? await Profile.load() : null;
@@ -132,6 +133,6 @@ Future<void> showDailyReminderDialog(BuildContext context) async {
     ),
   );
   if (saved != true) return;
-  if (on && !await Notifications.enabled()) await Notifications.requestPermission();
+  if (on && context.mounted) await ensureNotifyPermission(context);
   await DailyReminder.set(on: on, at: at);
 }

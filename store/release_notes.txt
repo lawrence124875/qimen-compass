@@ -1,72 +1,162 @@
 <zh-TW>
-奇門羅盤 1.11.5：
+奇門羅盤 1.12.0：
 • 點桌面小工具開啟 App 更快、更順，並減少開啟後的卡頓
+• 時辰自動扣除夏令時間（可在設定關閉）；夏令時間出生者的本命盤可能改變
+• 回到 App、換日或改設定後，畫面、推播、小工具自動更新
+• 修正記應驗提醒會消失；設定頁顯示通知是否允許
+• 羅盤更順更省電；出行訣按「開始」才扣次數
+• 備份納入生日、家人、宅盤
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.11.5：
+奇门罗盘 1.12.0：
 • 点桌面小工具打开 App 更快、更顺，并减少打开后的卡顿
+• 时辰自动扣除夏令时间（可在设置关闭）；夏令时间出生者的本命盘可能改变
+• 回到 App、换日或改设置后，画面、推送、小组件自动更新
+• 修正记应验提醒会消失；设置页显示通知是否允许
+• 罗盘更顺更省电；出行诀按“开始”才扣次数
+• 备份纳入生日、家人、宅盘
 </zh-CN>
 <en-US>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Opening the app from the home screen widget is faster and smoother
+• Daylight saving time is now subtracted (can be turned off in Settings); natal charts of births during DST may change
+• Screens, reminders and widgets refresh after returning, a new day or changed settings
+• Fixed record reminders disappearing
+• Smoother compass, less battery use
+• Backup now includes birthday, family and house charts
 </en-US>
 <ja-JP>
-奇門コンパス 1.11.5：
+奇門コンパス 1.12.0：
 • ホーム画面ウィジェットからの起動がより速く、なめらかになりました
+• 夏時間を自動で差し引くように（設定でオフ可）。夏時間中に生まれた方の本命盤は変わる場合があります
+• アプリに戻った時や日付・設定の変更後に、画面・通知・ウィジェットを自動更新
+• 記録のリマインダーが消える問題を修正
+• 羅盤がなめらかになり省電力に
+• バックアップに生年月日・家族・家の盤を追加
 </ja-JP>
 <ko-KR>
-기문 나침반 1.11.5:
+기문 나침반 1.12.0:
 • 홈 화면 위젯에서 앱을 열 때 더 빠르고 부드러워졌습니다
+• 서머타임을 자동으로 뺍니다(설정에서 끄기 가능). 서머타임 중 태어난 분의 본명반은 바뀔 수 있습니다
+• 앱 복귀, 날짜 변경, 설정 변경 후 화면·알림·위젯 자동 갱신
+• 기록 알림이 사라지던 문제 수정
+• 나침반이 더 부드럽고 배터리를 덜 씁니다
+• 백업에 생일, 가족, 집 구궁 포함
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.11.5:
+La bàn Kỳ Môn 1.12.0:
 • Mở ứng dụng từ tiện ích màn hình chính nhanh và mượt hơn
+• Tự động trừ giờ mùa hè (có thể tắt trong Cài đặt); bàn bản mệnh của người sinh trong giờ mùa hè có thể thay đổi
+• Màn hình, nhắc nhở và tiện ích tự cập nhật khi quay lại, sang ngày mới hoặc đổi cài đặt
+• Sửa lỗi mất nhắc nhở ghi chép
+• La bàn mượt hơn, tiết kiệm pin
+• Sao lưu gồm ngày sinh, gia đình, nhà ở
 </vi>
 <es-ES>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Abrir la app desde el widget de la pantalla de inicio es más rápido y fluido
+• Se resta el horario de verano (se puede desactivar en Ajustes); las cartas natales de nacidos en ese horario pueden cambiar
+• Pantallas, avisos y widgets se actualizan al volver, al cambiar de día o de ajustes
+• Corregidos los recordatorios que desaparecían
+• Brújula más fluida y con menos batería
+• La copia incluye nacimiento, familia y casa
 </es-ES>
 <es-US>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Abrir la app desde el widget de la pantalla de inicio es más rápido y fluido
+• Se resta el horario de verano (se puede desactivar en Ajustes); las cartas natales de nacidos en ese horario pueden cambiar
+• Pantallas, avisos y widgets se actualizan al volver, al cambiar de día o de ajustes
+• Corregidos los recordatorios que desaparecían
+• Brújula más fluida y con menos batería
+• La copia incluye nacimiento, familia y casa
 </es-US>
 <pt-BR>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Abrir o app pelo widget da tela inicial está mais rápido e fluido
+• O horário de verão agora é descontado (pode ser desativado nos Ajustes); mapas natais de nascidos nesse horário podem mudar
+• Telas, avisos e widgets atualizam ao voltar, ao mudar o dia ou os ajustes
+• Corrigidos lembretes que sumiam
+• Bússola mais fluida e econômica
+• Backup inclui nascimento, família e casa
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Abrir a app a partir do widget do ecrã inicial está mais rápido e fluido
+• A hora de verão passa a ser descontada (pode desativar nas Definições); mapas natais de nascidos nessa hora podem mudar
+• Ecrãs, avisos e widgets atualizam ao voltar, ao mudar o dia ou as definições
+• Corrigidos lembretes que desapareciam
+• Bússola mais fluida e económica
+• A cópia inclui nascimento, família e casa
 </pt-PT>
 <id>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • Membuka aplikasi dari widget layar utama kini lebih cepat dan lancar
+• Waktu musim panas kini dikurangi (bisa dimatikan di Setelan); bagan kelahiran pada masa itu bisa berubah
+• Layar, pengingat, dan widget diperbarui saat kembali, ganti hari, atau ubah setelan
+• Perbaikan pengingat catatan yang hilang
+• Kompas lebih mulus dan hemat baterai
+• Cadangan mencakup tanggal lahir, keluarga, dan rumah
 </id>
 <th>
-Qimen Compass 1.11.5:
+Qimen Compass 1.12.0:
 • เปิดแอปจากวิดเจ็ตหน้าจอหลักได้เร็วและลื่นขึ้น
+• หักเวลาออมแสงอัตโนมัติ (ปิดได้ในการตั้งค่า) ผังกำเนิดของผู้เกิดช่วงเวลาออมแสงอาจเปลี่ยน
+• หน้าจอ การแจ้งเตือน และวิดเจ็ตอัปเดตเมื่อกลับเข้าแอป ขึ้นวันใหม่ หรือเปลี่ยนการตั้งค่า
+• แก้การเตือนบันทึกที่หายไป
+• เข็มทิศลื่นขึ้นและประหยัดแบต
+• ข้อมูลสำรองรวมวันเกิด ครอบครัว และบ้าน
 </th>
 <ar>
-بوصلة تشيمن 1.11.5:
+بوصلة تشيمن 1.12.0:
 • أصبح فتح التطبيق من أداة الشاشة الرئيسية أسرع وأكثر سلاسة
+• يُخصم التوقيت الصيفي الآن (يمكن إيقافه من الإعدادات)؛ قد تتغير خرائط المواليد خلاله
+• تتحدث الشاشات والتذكيرات والأدوات عند العودة أو تغيّر اليوم أو الإعدادات
+• إصلاح اختفاء تذكيرات السجلات
+• بوصلة أكثر سلاسة وأقل استهلاكًا للبطارية
+• النسخة الاحتياطية تشمل الميلاد والعائلة والمنزل
 </ar>
 <fr-FR>
-Boussole Qimen 1.11.5 :
+Boussole Qimen 1.12.0 :
 • L'ouverture de l'app depuis le widget de l'écran d'accueil est plus rapide et plus fluide
+• L'heure d'été est désormais déduite (désactivable dans Réglages) ; les thèmes natals concernés peuvent changer
+• Écrans, rappels et widgets se mettent à jour au retour, au changement de jour ou de réglages
+• Rappels d'enregistrements qui disparaissaient : corrigé
+• Boussole plus fluide et économe
+• Sauvegarde : naissance, famille et maison incluses
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.11.5:
+Bussola Qimen 1.12.0:
 • L'apertura dell'app dal widget della schermata Home è più veloce e fluida
+• L'ora legale viene ora sottratta (disattivabile nelle Impostazioni); le carte natali dei nati in quel periodo possono cambiare
+• Schermate, promemoria e widget si aggiornano al rientro, al cambio di giorno o impostazioni
+• Corretti i promemoria che sparivano
+• Bussola più fluida, meno batteria
+• Il backup include nascita, famiglia e casa
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.11.5:
+Qimen-Kompass 1.12.0:
 • Die App öffnet sich über das Startbildschirm-Widget schneller und flüssiger
+• Sommerzeit wird jetzt abgezogen (in den Einstellungen abschaltbar); Geburtskarten aus der Sommerzeit können sich ändern
+• Ansichten, Erinnerungen und Widgets aktualisieren sich bei Rückkehr, neuem Tag oder neuen Einstellungen
+• Verschwundene Erinnerungen behoben
+• Kompass flüssiger und sparsamer
+• Backup enthält Geburtsdatum, Familie und Haus
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.11.5:
+Qimen Pusulası 1.12.0:
 • Uygulama, ana ekran widget’ından daha hızlı ve akıcı açılıyor
+• Yaz saati artık çıkarılıyor (Ayarlardan kapatılabilir); yaz saatinde doğanların haritası değişebilir
+• Ekranlar, hatırlatmalar ve widget’lar dönüşte, yeni günde veya ayar değişince yenilenir
+• Kaybolan kayıt hatırlatmaları düzeltildi
+• Pusula daha akıcı ve tasarruflu
+• Yedek doğum tarihi, aile ve evi içerir
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.11.5:
+Kompas Qimen 1.12.0:
 • Otwieranie aplikacji z widżetu na ekranie głównym jest szybsze i płynniejsze
+• Czas letni jest teraz odejmowany (można wyłączyć w Ustawieniach); układy urodzeniowe z czasu letniego mogą się zmienić
+• Ekrany, przypomnienia i widżety odświeżają się po powrocie, zmianie dnia lub ustawień
+• Naprawiono znikające przypomnienia
+• Płynniejszy kompas, mniejsze zużycie baterii
+• Kopia obejmuje urodziny, rodzinę i dom
 </pl-PL>

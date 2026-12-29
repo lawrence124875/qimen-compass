@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:home_widget/home_widget.dart';
 
+import '../features/travel/travel_log.dart' show TravelRunning;
 import '../features/travel/travel_page.dart';
 import '../features/widget/home_widget_sync.dart';
 import '../l10n/l10n.dart';
@@ -12,6 +13,9 @@ import '../shared/premium/ad_banner.dart';
 import '../shared/premium/paywall_page.dart';
 import '../services/rate_app.dart';
 import '../shared/premium/trial_prompt.dart';
+import '../features/travel/travel_reminders.dart' show TravelPrefs;
+import '../services/notifications.dart';
+import 'app_refresh.dart';
 import 'compass_tab.dart';
 import 'home_page.dart';
 import 'now_page.dart';
@@ -76,11 +80,14 @@ class _MainShellState extends State<MainShell> {
     // 桌面小工具：每次開 App、訂閱狀態改變時重算 7 天；點小工具開對應頁面
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      final firstOpen = !AppSettings.instance.guideSeen(WelcomeTour.id);
       await WelcomeTour.maybeShow(context); // 新手導覽（第一次開 App）
+      if (firstOpen) await _askNotifyOnce();
       if (!mounted) return;
       final s = AppServices.of(context);
       if (s.featureEnabled('widget')) {
         _premium = s.premium.isPremium..addListener(_syncWidget);
+        AppRefresh.stale.addListener(_syncWidget); // 換日、改設定或生日
         // 小工具要算 7 天資料：首頁畫好後再做，不拖慢啟動
         Future<void>.delayed(const Duration(seconds: 3), _syncWidget);
         if (!direct) QimenHomeWidget.launchUri().then(_onWidgetUri);
@@ -89,6 +96,16 @@ class _MainShellState extends State<MainShell> {
       TrialPrompt.maybeShow(context);
       RateApp.onLaunch();
     });
+  }
+
+  /// 看完新手導覽後請求一次通知權限（每日提醒、吉時推播預設開，沒允許就不會響）；之後不再主動問。
+  Future<void> _askNotifyOnce() async {
+    try {
+      final p = await TravelPrefs.load();
+      if (p.askedPermission) return;
+      await p.setAskedPermission();
+      await Notifications.requestPermission(); // 允許後由 AppRefresh 重排推播
+    } catch (_) {}
   }
 
   ValueListenable<bool>? _premium;
@@ -105,7 +122,7 @@ class _MainShellState extends State<MainShell> {
     final nav = Navigator.of(context);
     final open = _travelRoute;
     if (open != null && open.isActive) {
-      nav.popUntil((r) => r == open);
+      if (!TravelRunning.active) nav.popUntil((r) => r == open); // 計時中就留在計時頁
     } else {
       final r = animate
           ? MaterialPageRoute<void>(builder: (_) => const TravelPage())
@@ -131,6 +148,7 @@ class _MainShellState extends State<MainShell> {
   void dispose() {
     MainShell.tabRequest.removeListener(_onRequest);
     _premium?.removeListener(_syncWidget);
+    AppRefresh.stale.removeListener(_syncWidget);
     for (final c in _scroll.values) {
       c.dispose();
     }

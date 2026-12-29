@@ -56,6 +56,11 @@ class OnboardTrial {
     } catch (_) {}
   }
 
+  /// 結果頁在 [arm] 之前就已經開著（出行訣：進頁後按「開始」才扣次數）：直接把它當成結果頁。
+  static void adopt(Route<dynamic>? route) {
+    if (_armed && route != null) observer._result = route;
+  }
+
   static Future<void> _show(BuildContext context) async {
     final s = AppServices.of(context);
     if (s.isPremium || !s.limits.onboardTrial) return;

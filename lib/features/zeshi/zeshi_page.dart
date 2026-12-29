@@ -254,6 +254,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
     _birth = d;
     _useBirth = true;
     await _prefs?.setString(_kBirth, '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
+    Profile.changed.value++; // 生日與個人資料共用
     _run();
   }
 

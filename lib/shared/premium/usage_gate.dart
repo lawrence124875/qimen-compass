@@ -51,7 +51,7 @@ Future<UsagePass?> ensureCanUse(BuildContext context, {required UsageQuota quota
   if (!context.mounted) return null;
   switch (choice) {
     case _Choice.watch:
-      final outcome = await s.ads.showRewarded();
+      final outcome = await _rewarded(context, s);
       s.analytics.log('qm_rewarded', {'type': type, 'outcome': outcome.name});
       if (outcome == RewardedOutcome.dismissed) return null; // 中途關掉不給；失敗照樣給
       await quota.grantReward();
@@ -68,6 +68,15 @@ Future<UsagePass?> ensureCanUse(BuildContext context, {required UsageQuota quota
 Future<UsagePass?> _paywall(BuildContext context, String type) async {
   final ok = await openPaywall(context, source: '${type}_limit', note: context.l10n.paywallUsageLimitNote);
   return ok ? const UsagePass(interstitial: false) : null;
+}
+
+/// 播獎勵廣告；載入可能要幾秒，先提示「廣告載入中」，不讓人以為沒反應。
+Future<RewardedOutcome> _rewarded(BuildContext context, Services s) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final bar = messenger?.showSnackBar(SnackBar(content: Text(context.l10n.adLoading), duration: const Duration(seconds: 10)));
+  final outcome = await s.ads.showRewarded();
+  bar?.close();
+  return outcome;
 }
 
 enum PremiumAccess {
@@ -137,7 +146,7 @@ class AdUnlock {
     final s = AppServices.of(context);
     final l = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final outcome = await s.ads.showRewarded();
+    final outcome = await _rewarded(context, s);
     s.analytics.log('qm_ad_unlock', {'feature': feature, 'outcome': outcome.name});
     if (outcome == RewardedOutcome.dismissed) return false;
     final p = await SharedPreferences.getInstance();

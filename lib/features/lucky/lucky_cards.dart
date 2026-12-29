@@ -58,7 +58,14 @@ class _LuckyColorCardState extends State<LuckyColorCard> {
     MeaningContent.load(L10n.language).then((m) {
       if (mounted && m != null) setState(() => _meaning = m);
     });
+    Profile.changed.addListener(_loadProfile);
     _loadProfile();
+  }
+
+  @override
+  void dispose() {
+    Profile.changed.removeListener(_loadProfile);
+    super.dispose();
   }
 
   Future<void> _setBirth() async {

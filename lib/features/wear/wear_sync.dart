@@ -51,7 +51,7 @@ class WearSync {
     if (!locked) {
       for (var i = 0; i < travel.length; i++) {
         final t = travel[i];
-        final mid = t.startUtc.add(const Duration(hours: 1));
+        final mid = t.startUtc.add(t.endUtc.difference(t.startUtc) ~/ 2);
         final chart = engine.compute(mid, settings: s.timeSettingsAt(mid), method: s.juMethod);
         final p = <List<int>>[];
         for (final palace in order) {

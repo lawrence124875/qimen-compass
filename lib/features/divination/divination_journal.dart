@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../app/settings/app_settings.dart';
 import '../../core/records/record_store.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
@@ -35,6 +36,9 @@ class JournalEntry {
   String get school => record.meta['school'] as String? ?? '';
   String get verdict => record.meta['verdict'] as String? ?? '';
   String get question => record.title;
+
+  /// 起局時的排盤設定（之後改設定，舊紀錄仍照當時的算法）。
+  (TimeSettings, JuMethod) get basis => AppSettings.instance.fromBasis(record.meta['basis'], askedAt);
 
   /// 事後回饋：true 應驗、false 不準、null 未回饋（部分應驗當作應驗）。
   bool? get feedback => switch (record.outcome) {
@@ -101,7 +105,7 @@ class DivinationJournal {
       chartAt: askedAt,
       summary: summary,
       title: question,
-      meta: {'topic': topic, 'school': school, 'verdict': verdict},
+      meta: {'topic': topic, 'school': school, 'verdict': verdict, 'basis': AppSettings.instance.basisAt(askedAt)},
     );
     await _store.save(r);
     return JournalEntry(r);

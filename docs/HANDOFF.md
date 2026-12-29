@@ -41,7 +41,7 @@
   - 地盤排三奇六儀 → 依時柱找旬首求出值符、值使 → 排天盤九星、人盤八門、神盤八神（陽遁順排、陰遁逆排）
   - 中五宮寄坤二宮
   - 輸出：每宮的天干（天盤、地盤）、九星、八門、八神，加上空亡、馬星、伏吟、反吟、門迫、擊刑、入墓的標記
-- 時間設定：時區、**真太陽時**開關（依經度修正）、子時換日（早子時／晚子時）
+- 時間設定：時區、**真太陽時**開關（依經度修正）、子時換日（早子時／晚子時）、**扣除夏令時間**（1.12.0，預設開，見 §12）
 - **驗證**：建立 `test/golden/`，至少 30 組測試盤（跨陰陽遁交界、節氣交界、子時），用 CI 跑；已有 35 組，由開源 kinqimen 產生並交叉比對（見 `test/golden/README.md`），不需 Lawrence 另外指定軟體
 
 ## 4. 奇門羅盤（V1）
@@ -119,6 +119,16 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 1.12.0（2026-12-29，全面檢查 11 項，含 1.11.5 的小工具提速）：
+  - 夏令時間：`engine/zone_clock.dart` 由前後約 9 個月的時差推標準時差；`TimeSettings.offsetAt`（排盤）與 `wallOffsetAt`（只用於「今天」「7–21 點」）。一律用 `AppSettings.timeSettingsAt(t)`＋`juMethod`，不要自己組 `TimeSettings(utcOffset:)`。時辰結束用 `ChuXingPlanner.slotEnd`，不要寫死加 2 小時。
+  - 紀錄與問事在 `meta.basis` 存當時的排盤依據，重看用 `AppSettings.fromBasis`；舊紀錄沒有 basis，照手機鐘面。
+  - 推播 id：出行訣每日 1400–1459（舊 1100–1159）、逐則 1020–1039、計時結束 1040、每日 1050–1056、紀錄 1100–1199、重要日 1200–1213、關鍵期 1300–1302、流月 1310–1312、大門 1320–1325。新增推播不可重疊（`test/app/fixes_1_12_test.dart` 會擋）。
+  - 重算：`app/app_refresh.dart`，`resumed`＝每次回前景（只做輕的檢查）、`stale`＝換日／6 小時／改排盤設定／改生日／換時區／剛開通知權限（重排推播、小工具、手錶）。新的背景資料掛 `stale`。生日改變監聽 `Profile.changed`。
+  - 通知權限：看完新手導覽問一次；設定頁未允許時顯示提示列（`services/notify_permission.dart`）。
+  - 羅盤方向只重畫盤面與前方文字；進背景停感測器，鎖定與對牆會解除並提示。
+  - 出行訣按「開始」才扣次數，計時中返回要確認；App 被系統關掉時由 `TravelRunning.recover` 補記。
+  - 備份 schemaVersion 2 多 `personal`（生日、家人、宅盤含平面圖照片、建築座向），還原只補沒有的。
+  - 未實機測試：廣告同意逾時重試、背景停感測器、通知權限流程。
 - 1.11.5（2026-12-29）：小工具開 App 變快。①關掉 Flutter 內建深層連結（`flutter_deeplinking_enabled=false`、iOS `FlutterDeepLinkingEnabled`），否則 qimen:// 網址會讓背景中的 App 每點一次多疊一個首頁；②冷啟動點出行訣時第一個畫面直接是出行訣（`QimenHomeWidget.readyLaunchUri`），首頁之後補建；③`calendar_service.dart` 節氣表每年只算一次、年月柱每節氣只算一次（7 天時辰 120 ms → 1 ms，桌機量測），啟動後重算小工具與推播不再卡。
 - 1.11.4（2026-12-28）：修系統導覽列蓋住頁面底部。App 為無邊框畫面，ListView 自訂 padding 就不會自動避開導覽列，新頁面的 body 一律包 SafeArea；bottomNavigationBar 放 AdBanner 時也要包（無廣告時高度為 0）。
 - 1.11.3（2026-12-26）：宮位詳情的天盤干、地盤干標五行，「五行與化解」加天地盤生剋與具名格局（`namedStemPatterns`、`stemPairLine`）。生剋只作說明、不計分；盤面維持不變（Lawrence 定案）。坑：`l10n.py hans` 用 opencc-python-reimplemented 會改壞既有簡中，只併入新鍵即可。

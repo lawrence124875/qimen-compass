@@ -12,7 +12,10 @@ import 'family_store.dart';
 
 /// 此刻頁「重要日」卡：今天或明天有換局、歲破、月破、四離、四絕（或沖家人生年）時才顯示。
 class DayAlertCard extends StatefulWidget {
-  const DayAlertCard({super.key});
+  const DayAlertCard({super.key, this.revision = ''});
+
+  /// 日期＋排盤設定；改變時重算。
+  final String revision;
 
   @override
   State<DayAlertCard> createState() => _DayAlertCardState();
@@ -21,6 +24,30 @@ class DayAlertCard extends StatefulWidget {
 class _DayAlertCardState extends State<DayAlertCard> {
   List<(String, List<String>)>? _items;
   String? _lang;
+
+  @override
+  void initState() {
+    super.initState();
+    Profile.changed.addListener(_reload);
+    FamilyStore.changed.addListener(_reload);
+  }
+
+  @override
+  void dispose() {
+    Profile.changed.removeListener(_reload);
+    FamilyStore.changed.removeListener(_reload);
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(DayAlertCard old) {
+    super.didUpdateWidget(old);
+    if (old.revision != widget.revision) _load();
+  }
+
+  void _reload() {
+    if (mounted) _load();
+  }
 
   @override
   void didChangeDependencies() {
@@ -77,7 +104,10 @@ class _DayAlertCardState extends State<DayAlertCard> {
 
 /// 此刻頁「家人今日」卡：有存家人時顯示「適合出門／簽約」摘要，點開家人盤。
 class FamilyTodayCard extends StatefulWidget {
-  const FamilyTodayCard({super.key});
+  const FamilyTodayCard({super.key, this.revision = ''});
+
+  /// 日期＋排盤設定；改變時重算。
+  final String revision;
 
   @override
   State<FamilyTodayCard> createState() => _FamilyTodayCardState();
@@ -90,6 +120,13 @@ class _FamilyTodayCardState extends State<FamilyTodayCard> {
   void initState() {
     super.initState();
     FamilyStore.changed.addListener(_reload);
+    Profile.changed.addListener(_reload);
+  }
+
+  @override
+  void didUpdateWidget(FamilyTodayCard old) {
+    super.didUpdateWidget(old);
+    if (old.revision != widget.revision) _reload();
   }
 
   @override
@@ -101,6 +138,7 @@ class _FamilyTodayCardState extends State<FamilyTodayCard> {
   @override
   void dispose() {
     FamilyStore.changed.removeListener(_reload);
+    Profile.changed.removeListener(_reload);
     super.dispose();
   }
 

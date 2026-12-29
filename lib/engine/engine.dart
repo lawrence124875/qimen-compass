@@ -2,6 +2,7 @@
 library;
 
 export 'calendar_service.dart';
+export 'zone_clock.dart';
 export 'ganzhi.dart';
 export 'qimen_types.dart';
 export 'shijia_engine.dart';

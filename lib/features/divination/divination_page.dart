@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../app/services.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/records/record_store.dart';
+import '../../app/settings/app_settings.dart';
 import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import '../../shared/premium/usage_gate.dart';
@@ -119,7 +120,8 @@ class _DivinationPageState extends State<DivinationPage> {
       _topic!,
       now,
       school: _schoolOf(_topic!),
-      settings: TimeSettings(utcOffset: now.timeZoneOffset),
+      settings: AppSettings.instance.timeSettingsAt(now),
+      method: AppSettings.instance.juMethod,
     );
     final journal = DivinationJournal(AppServices.of(context).records);
     final entry = await journal.add(

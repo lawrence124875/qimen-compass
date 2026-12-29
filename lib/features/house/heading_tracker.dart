@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -9,6 +10,7 @@ import '../../compass/building_facing.dart';
 import '../../compass/compass_intro.dart';
 import '../../compass/compass_math.dart';
 import '../../compass/declination.dart';
+import '../../compass/lock_notice.dart';
 import 'house_model.dart';
 
 /// 對牆結果。
@@ -19,7 +21,7 @@ enum WallAlign { ok, notFlat, notStill, noBuilding }
 /// 建築座向：宅盤用目前這間房子綁定的地點，其他功能用羅盤選定的地點。
 /// 每個功能共用一份（宅盤 [instance]，其他 [of]），在門口鎖定後走進屋內各頁仍維持鎖定；
 /// 用 [acquire]／[release] 計數，全部頁面離開後停止感測器並解除鎖定。
-class HeadingTracker extends ChangeNotifier {
+class HeadingTracker extends ChangeNotifier with WidgetsBindingObserver {
   HeadingTracker._(this.feature);
 
   final NorthFeature feature;
@@ -99,6 +101,38 @@ class HeadingTracker extends ChangeNotifier {
   void acquire() {
     reloadSettings();
     if (_users++ > 0) return;
+    WidgetsBinding.instance.addObserver(this);
+    _listen();
+  }
+
+  /// 進背景就停感測器（省電）；回來重新開始。中斷期間陀螺儀沒有累計，鎖定與對牆的方向已不準，要解除並提示。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _stop();
+    } else if (state == AppLifecycleState.resumed && _subs.isEmpty && _users > 0) {
+      if (_gyro.locked) {
+        _gyro.unlock();
+        lockedAt = null;
+        wallAt = null;
+        showLockLost();
+      }
+      _mag = null;
+      _listen();
+      notifyListeners();
+    }
+  }
+
+  void _stop() {
+    _tick?.cancel();
+    _tick = null;
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _subs.clear();
+  }
+
+  void _listen() {
     final compass = FlutterCompass.events;
     if (compass == null) {
       noSensor = true;
@@ -200,11 +234,8 @@ class HeadingTracker extends ChangeNotifier {
 
   void release() {
     if (_users == 0 || --_users > 0) return;
-    _tick?.cancel();
-    for (final s in _subs) {
-      s.cancel();
-    }
-    _subs.clear();
+    WidgetsBinding.instance.removeObserver(this);
+    _stop();
     _gyro.unlock();
     lockedAt = null;
     wallAt = null;

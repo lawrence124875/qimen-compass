@@ -35,10 +35,30 @@ class Profile {
     return Profile(birthDate: d, birthMinutes: m, male: g == null ? null : g == 'm');
   }
 
+  static String _date(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  /// 備份用。
+  Map<String, Object?> toJson() => {
+        'birth': _date(birthDate),
+        if (birthMinutes != null) 'min': birthMinutes,
+        if (male != null) 'g': male! ? 'm' : 'f',
+      };
+
+  static Profile? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final d = DateTime.tryParse('${j['birth']}');
+    if (d == null) return null;
+    final m = j['min'], g = j['g'];
+    return Profile(birthDate: d, birthMinutes: m is int ? m : null, male: g == 'm' ? true : (g == 'f' ? false : null));
+  }
+
+  /// 存檔後 +1：此刻頁、羅盤、小工具、推播等監聽後重算。
+  static final changed = ValueNotifier<int>(0);
+
   Future<void> save() async {
     final p = await SharedPreferences.getInstance();
-    final d = birthDate;
-    await p.setString(_kDate, '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
+    await p.setString(_kDate, _date(birthDate));
     if (birthMinutes == null) {
       await p.remove(_kTime);
     } else {
@@ -49,6 +69,7 @@ class Profile {
     } else {
       await p.setString(_kGender, male! ? 'm' : 'f');
     }
+    changed.value++;
   }
 }
 

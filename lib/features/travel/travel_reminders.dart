@@ -57,8 +57,10 @@ class TravelPrefs {
 class TravelReminders {
   TravelReminders._();
 
-  /// 每天 6 則 × 7 天＝42，留足空間。舊版用 1000–1019（重排時一併清掉）。
-  static const dailyFrom = 1100, dailyTo = 1159;
+  /// 每天 6 則 × 7 天＝42，留足空間。1.11.5 以前用 1100–1159，與紀錄提醒（1100–1199）重疊會互相清掉，改到 1400 起；
+  /// 更早用 1000–1019。舊的在重排時清掉（1100–1159 只清 payload 是出行訣的，不動紀錄提醒）。
+  static const dailyFrom = 1400, dailyTo = 1459;
+  static const _oldFrom = 1100, _oldTo = 1159;
   static const _legacyFrom = 1000, _legacyTo = 1019;
   static const slotReminderFrom = 1020, slotReminderTo = 1039;
   static const sessionEnd = 1040;
@@ -70,16 +72,18 @@ class TravelReminders {
 
   /// 排盤設定（時區取裝置；子時換日、真太陽時取設定頁）。
   static TimeSettings get timeSettings => AppSettings.instance.timeSettingsAt(DateTime.now());
+  static JuMethod get method => AppSettings.instance.juMethod;
 
   static Future<void> reschedule() async {
     final prefs = await TravelPrefs.load();
     await Notifications.cancelRange(dailyFrom, dailyTo);
+    await Notifications.cancelRange(_oldFrom, _oldTo, payload: payload);
     await Notifications.cancelRange(_legacyFrom, _legacyTo);
     if (!prefs.notify || !await Notifications.enabled()) return;
     final now = DateTime.now().toUtc();
     final w = prefs.window;
     final slots = const ChuXingPlanner()
-        .dailyBest(now, prefs.event, settings: timeSettings, fromHour: w.from, toHour: w.to, perDay: prefs.perDay.clamp(1, maxPerDay));
+        .dailyBest(now, prefs.event, settings: timeSettings, method: method, fromHour: w.from, toHour: w.to, perDay: prefs.perDay.clamp(1, maxPerDay));
     final lead = Duration(minutes: prefs.leadMinutes);
     var id = dailyFrom;
     for (final s in slots) {
@@ -116,8 +120,7 @@ class TravelReminders {
     );
   }
 
-  static bool _night(TravelSlot s) =>
-      HourWindow.isNight(const ChuXingPlanner().engine.calendar.clockTime(s.startUtc, timeSettings).hour);
+  static bool _night(TravelSlot s) => HourWindow.isNight(s.startUtc.toLocal().hour);
 
   /// 點通知開出行訣頁。
   static const payload = 'travel';

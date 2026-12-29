@@ -123,13 +123,15 @@ class RecordBackup {
   RecordBackup._();
 
   static const format = 'qimen-records';
-  static const schemaVersion = 1;
+  /// 2：多了 `personal`（生日、家人、宅盤等，見 PersonalBackup）；舊版 App 仍可讀 records。
+  static const schemaVersion = 2;
 
-  static String encode(List<QimenRecord> records, DateTime exportedAt) => const JsonEncoder.withIndent(' ').convert({
+  static String encode(List<QimenRecord> records, DateTime exportedAt, {Map<String, Object?> personal = const {}}) => const JsonEncoder.withIndent(' ').convert({
         'format': format,
         'schemaVersion': schemaVersion,
         'exportedAt': exportedAt.toUtc().toIso8601String(),
         'records': [for (final r in records) r.toJson()],
+        if (personal.isNotEmpty) 'personal': personal,
       });
 
   /// 不是紀錄備份時丟 [FormatException]；個別不合法的紀錄略過。
@@ -148,6 +150,13 @@ class RecordBackup {
     return [for (final e in list.whereType<Map<String, dynamic>>()) QimenRecord.tryFromJson(e)]
         .whereType<QimenRecord>()
         .toList();
+  }
+
+  /// 備份檔裡的個人資料；舊備份沒有時回傳空的 Map。
+  static Map<String, Object?> personalOf(String text) {
+    final data = jsonDecode(text);
+    final p = data is Map ? data['personal'] : null;
+    return p is Map ? p.cast<String, Object?>() : const {};
   }
 
   static String fileName(DateTime at) =>
