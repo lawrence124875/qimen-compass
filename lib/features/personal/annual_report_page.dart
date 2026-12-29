@@ -119,7 +119,8 @@ class _AnnualReportPageState extends State<AnnualReportPage> {
                       ]),
                     ),
                   )
-                : Center(
+                : Align(
+                    alignment: Alignment.topCenter,
                     child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: _body(context, r)),
                   ),
       ),
