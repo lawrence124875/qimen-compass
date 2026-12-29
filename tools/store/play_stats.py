@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每日讀 Play Console 匯出到 Cloud Storage 的報表，整理四款 App 的安裝（各國）、訂單（月繳／年繳、各國）與 AdMob 廣告收入。
+"""每日讀 Play Console 匯出到 Cloud Storage 的報表，整理五款 App 的安裝（各國）、訂單（月繳／年繳、各國）與 AdMob 廣告收入。
 由 .github/workflows/play_stats.yml 呼叫。公開 repo：本程式不在日誌印出任何數字，結果只寫進 OUT 目錄，
 再由 workflow 推到私人 repo。需 Secret PLAY_SERVICE_ACCOUNT_JSON（服務帳戶需有「查看財務資料」與下載報表權限）。
   SA=... BUCKET=pubsite_prod_xxx OUT=out python3 play_stats.py
@@ -14,6 +14,7 @@ APPS = {
     'com.lclab.tarot': '光穗塔羅',
     'tw.bcc.englishapp': '智慧聽覺巡航',
     'com.lclab.qimen': '奇門羅盤',
+    'com.lclab.chineseaudio': '中文聽覺巡航',  # 2026-12-30 加入；上架前沒有報表，顯示 0／無資料
 }
 BUCKET = os.environ['BUCKET']
 OUT = os.environ.get('OUT', 'out')
@@ -253,7 +254,7 @@ data = {'months_covered': [all_months[0], all_months[-1]] if all_months else [],
 def fmt(d):
     return '、'.join(f'{k} {v}' for k, v in d.items()) or '無'
 
-lines = [f'# 四款 App 每日數據（{data["generated_taipei"]} 台北）', '',
+lines = [f'# 五款 App 每日數據（{data["generated_taipei"]} 台北）', '',
          'Play 報表每天更新一次，通常落後 1–2 天；免費試用開始不算訂單，試用轉付費時才出現。累計＝Play 匯出報表裡最早月份（' + (all_months[0] if all_months else '無') + '）至今。', '']
 for pkg in APPS:
     i, s = installs[pkg], sales[pkg]
