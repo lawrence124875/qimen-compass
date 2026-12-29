@@ -1,4 +1,4 @@
-# 每天早晚各一次：讀 Play 報表（Cloud Storage）與 AdMob，整理四款 App 各國安裝、訂單（月繳／年繳）與廣告收入，
+# 每天早晚各一次：讀 Play 報表（Cloud Storage）與 AdMob，整理五款 App 各國安裝、訂單（月繳／年繳）與廣告收入，
 # 結果推到私人 repo lc-lab-hub 的 play-stats 分支（latest.md／latest.json／history/）。
 # 公開 repo：日誌不印任何數字。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
 name: Play stats
