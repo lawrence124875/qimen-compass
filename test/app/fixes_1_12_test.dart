@@ -6,6 +6,7 @@ import 'package:qimen_compass/app/settings/app_settings.dart';
 import 'package:qimen_compass/compass/building_facing.dart';
 import 'package:qimen_compass/core/records/record_store.dart';
 import 'package:qimen_compass/engine/engine.dart';
+import 'package:qimen_compass/features/calendar/add_to_calendar.dart';
 import 'package:qimen_compass/features/family/family_store.dart';
 import 'package:qimen_compass/features/house/door_hours.dart';
 import 'package:qimen_compass/features/house/house_model.dart';
@@ -40,6 +41,7 @@ void main() {
       (HouseMonthReminder.idFrom, HouseMonthReminder.idTo),
       (DoorHours.idFrom, DoorHours.idTo),
       (MonthlyReviewReminder.idFrom, MonthlyReviewReminder.idTo),
+      (SlotReminders.idFrom, SlotReminders.idTo),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     for (var i = 1; i < ranges.length; i++) {
       expect(ranges[i].$1, greaterThan(ranges[i - 1].$2), reason: '${ranges[i - 1]} 與 ${ranges[i]} 重疊');

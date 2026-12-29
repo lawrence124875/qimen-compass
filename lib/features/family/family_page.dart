@@ -9,6 +9,8 @@ import '../../shared/premium/paywall_page.dart';
 import '../../shared/widgets/result_card.dart';
 import '../personal/profile.dart';
 import '../travel/travel_text.dart';
+import '../calendar/add_to_calendar.dart';
+import '../zeshi/zeshi_page.dart';
 import 'family_store.dart';
 import '../../app/pages/me_page.dart';
 import '../bazhai/bazhai_page.dart';
@@ -136,12 +138,32 @@ class _FamilyPageState extends State<FamilyPage> {
     final date = DateTime(now.year, now.month, now.day + _offset);
     final rows = _loaded ? computeFamilyDay(l.familyMe, _me, _members, date) : const <FamilyRow>[];
 
-    Widget line(String label, ZeShiSlot? slot) => Padding(
+    // 時段本來就免費看得到，加入行事曆也免費
+    Widget line(String who, String label, ZeShiSlot? slot) => Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Row(children: [
             SizedBox(width: 56, child: Text(label, style: text.bodyMedium?.copyWith(color: qm.textMuted))),
             Expanded(child: Text(slot == null ? l.familyNone : familySlotText(l, slot))),
-            if (slot != null) ToneBadge(tone: toneOfLevel(slot.level), label: TravelText.level(l, slot.level)),
+            if (slot != null) ...[
+              ToneBadge(tone: toneOfLevel(slot.level), label: TravelText.level(l, slot.level)),
+              if (toneOfLevel(slot.level) == Tone.good)
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: l.zeshiAddCalendar,
+                  icon: const Icon(Icons.event_available_outlined),
+                  onPressed: () => showAddToCalendar(
+                    context,
+                    CalendarEntry(
+                      title: '${l.zeshiCalendarTitle(label)} ($who)',
+                      body: l.zeshiCalendarBody(
+                          TravelText.direction(l, slot.palace), QimenTerms.door(slot.door, L10n.language), TravelText.level(l, slot.level)),
+                      startUtc: slot.startUtc,
+                      endUtc: slot.endUtc,
+                    ),
+                    source: 'family',
+                  ),
+                ),
+            ],
           ]),
         );
 
@@ -170,8 +192,8 @@ class _FamilyPageState extends State<FamilyPage> {
               Padding(
                 padding: const EdgeInsets.only(right: 10),
                 child: Column(children: [
-                  line(l.familyGoOut, r.day.travel),
-                  line(l.familySign, r.day.contract),
+                  line(r.name, l.familyGoOut, r.day.travel),
+                  line(r.name, l.familySign, r.day.contract),
                 ]),
               ),
               if (r.day.clash)
@@ -213,6 +235,16 @@ class _FamilyPageState extends State<FamilyPage> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         for (final s in familySummary(l, rows)) Text(s, style: text.titleSmall),
                       ]),
+                    ),
+                  ),
+                if (_members.isNotEmpty && AppServices.of(context).featureEnabled('zeshi'))
+                  Card(
+                    child: ListTile(
+                      leading: Icon(Icons.groups_outlined, color: qm.primary),
+                      title: Text(l.jointEntry),
+                      subtitle: Text(l.jointEntrySub),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => MePage.openPeek(context, 'zeshi', (locked) => ZeShiPage(locked: locked, joint: true)),
                     ),
                   ),
                 if (_me == null)

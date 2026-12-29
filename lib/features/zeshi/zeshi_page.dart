@@ -1,4 +1,3 @@
-import 'package:add_2_calendar/add_2_calendar.dart' as cal;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,6 +11,9 @@ import '../../core/records/record_store.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../../shared/widgets/result_card.dart';
+import '../calendar/add_to_calendar.dart';
+import '../family/family_page.dart';
+import '../family/family_store.dart';
 import '../lucky/lucky_cards.dart';
 import '../personal/profile.dart';
 import '../records/record_actions.dart';
@@ -23,7 +25,10 @@ import '../../shared/widgets/qm_sheet.dart';
 /// 擇時擇日（HANDOFF §7）：掃描未來 N 天（最長 1 年）的時盤，依情境打分，列出前 N 名，可加入行事曆。
 /// 範圍、筆數、同一天上限、時段可調；長範圍分段計算並顯示進度。
 class ZeShiPage extends StatefulWidget {
-  const ZeShiPage({super.key, this.locked = false});
+  const ZeShiPage({super.key, this.locked = false, this.joint = false});
+
+  /// 從家人盤進來：預先選好自己與全部家人（多人共同擇時）。
+  final bool joint;
 
   /// 免費版體驗過後：只顯示時間與等級，方位、理由、盤面、行事曆、紀錄需訂閱。
   final bool locked;
@@ -44,6 +49,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
   static const _kPerDay = 'qm_zeshi_per_day';
   static const _kFrom = 'qm_zeshi_from', _kTo = 'qm_zeshi_to';
   static const dayOptions = [7, 14, 30, 90, 180, 365];
+  static const _kPeople = 'qm_zeshi_people';
   static const topOptions = [5, 10, 20, 30];
 
   /// 同一天最多幾筆；0＝不限（一天最多 12 個時辰）。
@@ -56,6 +62,10 @@ class _ZeShiPageState extends State<ZeShiPage> {
   int _days = 7;
   DateTime? _birth;
   bool _useBirth = false;
+
+  /// 家人名單與這次一起擇時的人（家人 id）；有選人時改用多人評分。
+  List<FamilyMember> _members = [];
+  Set<String> _with = {};
   int _top = 5;
   int _perDay = 2;
   HourWindow _window = HourWindow.day;
@@ -69,15 +79,44 @@ class _ZeShiPageState extends State<ZeShiPage> {
   @override
   void initState() {
     super.initState();
+    FamilyStore.changed.addListener(_reloadMembers);
     _load();
+  }
+
+  @override
+  void dispose() {
+    FamilyStore.changed.removeListener(_reloadMembers);
+    super.dispose();
+  }
+
+  /// 家人名單有改（新增、改生日、刪除）：更新選項；影響到已選的人才重算。
+  Future<void> _reloadMembers() async {
+    final list = await FamilyStore.load();
+    if (!mounted) return;
+    final before = _with;
+    setState(() {
+      _members = list;
+      _with = {for (final m in list) if (_with.contains(m.id)) m.id};
+    });
+    if (before.isNotEmpty) _run();
+  }
+
+  void _toggleMember(FamilyMember m, bool on) {
+    setState(() => _with = on ? {..._with, m.id} : ({..._with}..remove(m.id)));
+    _prefs?.setStringList(_kPeople, _with.toList());
+    _run();
   }
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
+    final members = await FamilyStore.load();
     if (!mounted) return;
+    final saved = p.getStringList(_kPeople) ?? const [];
     final birth = DateTime.tryParse(p.getString(_kBirth) ?? '');
     setState(() {
       _prefs = p;
+      _members = members;
+      _with = {for (final m in members) if (widget.joint || saved.contains(m.id)) m.id};
       _event = ZeShiEvent.values.asNameMap()[p.getString(_kEvent)] ?? ZeShiEvent.contract;
       _customDoor = Door.values.asNameMap()[p.getString(_kCustomDoor)] ?? Door.kai;
       _customGod = God.values.asNameMap()[p.getString(_kCustomGod)] ?? God.zhiFu;
@@ -121,8 +160,11 @@ class _ZeShiPageState extends State<ZeShiPage> {
       _progress = 0;
     });
     await Future<void>.delayed(const Duration(milliseconds: 16));
+    if (!mounted || id != _runId) return;
     BirthInfo? birth;
-    if (_useBirth && _birth != null) {
+    final people = await _people();
+    if (!mounted || id != _runId) return;
+    if (people.isEmpty && _useBirth && _birth != null) {
       // 本命用神：有完整生辰時以本命盤的本命吉方加分（出生時間沿用「我的奇門」設定）。
       final prof = await Profile.load();
       final at = DateTime(_birth!.year, _birth!.month, _birth!.day, 0, prof?.birthMinutes ?? 12 * 60);
@@ -140,7 +182,7 @@ class _ZeShiPageState extends State<ZeShiPage> {
       final from = base.add(Duration(days: done));
       final days = (_days - done).clamp(1, chunk);
       for (final s in _planner.scan(done == 0 ? from : from.subtract(const Duration(milliseconds: 1)), _event,
-          days: days, fromHour: _window.from, toHour: _window.to, birth: birth, spec: _spec, settings: settings, method: method)) {
+          days: days, fromHour: _window.from, toHour: _window.to, birth: birth, people: people, spec: _spec, settings: settings, method: method)) {
         all[s.startUtc.millisecondsSinceEpoch] = s;
       }
       if (_days > chunk) {
@@ -157,6 +199,30 @@ class _ZeShiPageState extends State<ZeShiPage> {
       _progress = null;
     });
   }
+
+  /// 多人共同擇時的參與者：自己（有開「加入我的生辰」）＋選到的家人；沒選家人時為空（單人評分）。
+  /// 不知道出生時間的人不計本命吉方，只看年命與日干。
+  Future<List<ZeShiPerson>> _people() async {
+    final chosen = [for (final m in _members) if (_with.contains(m.id)) m];
+    if (chosen.isEmpty) return const [];
+    final s = AppSettings.instance;
+    final me = context.l10n.familyMe;
+    ZeShiPerson person(String name, DateTime at, bool knowTime) {
+      final ts = s.timeSettingsAt(at);
+      final b = BirthInfo.fromInstant(at, settings: ts);
+      if (!knowTime) return ZeShiPerson(name: name, birth: b);
+      final natal = const PersonalEngine().natal(at, settings: ts, method: s.juMethod);
+      return ZeShiPerson(name: name, birth: b.withNatal(natalFavoredPalaces(natal)));
+    }
+
+    final prof = _useBirth ? await Profile.load() : null;
+    return [
+      if (prof != null) person(me, prof.birthInstant, prof.birthMinutes != null),
+      for (final m in chosen) person(m.name, m.birthInstant, m.birthMinutes != null),
+    ];
+  }
+
+  static String _names(AppLocalizations l, ZeShiSlot s) => s.people.map((p) => p.name).join(l.listJoiner);
 
   /// 自訂情境用使用者選的門與神；其他情境用預設。
   ZeShiSpec? get _spec =>
@@ -268,26 +334,29 @@ class _ZeShiPageState extends State<ZeShiPage> {
           ZeShiText.when(l, s),
           l.travelDirDoor(TravelText.direction(l, s.palace), QimenTerms.door(s.door, L10n.language)),
           TravelText.level(l, s.level),
+          if (s.people.isNotEmpty) _names(l, s),
         ].join(l.separator));
   }
 
-  Future<void> _addToCalendar(ZeShiSlot s) async {
+  Future<void> _addToCalendar(ZeShiSlot s) {
     final l = context.l10n;
-    final title = l.zeshiCalendarTitle(ZeShiText.event(l, _event));
-    final desc = l.zeshiCalendarBody(
-      TravelText.direction(l, s.palace),
-      QimenTerms.door(s.door, L10n.language),
-      TravelText.level(l, s.level),
+    return showAddToCalendar(
+      context,
+      CalendarEntry(
+        title: l.zeshiCalendarTitle(ZeShiText.event(l, _event)),
+        body: [
+          l.zeshiCalendarBody(
+            TravelText.direction(l, s.palace),
+            QimenTerms.door(s.door, L10n.language),
+            TravelText.level(l, s.level),
+          ),
+          if (s.people.isNotEmpty) l.jointPeople(_names(l, s)),
+        ].join('\n'),
+        startUtc: s.startUtc,
+        endUtc: s.endUtc,
+      ),
+      source: s.people.isEmpty ? 'zeshi' : 'joint',
     );
-    final ok = await cal.Add2Calendar.addEvent2Cal(cal.Event(
-      title: title,
-      description: desc,
-      startDate: s.startUtc.toLocal(),
-      endDate: s.endUtc.toLocal(),
-    ));
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.zeshiCalendarFailed)));
-    }
   }
 
   void _showChart(ZeShiSlot s) {
@@ -416,6 +485,19 @@ class _ZeShiPageState extends State<ZeShiPage> {
                     onPressed: _pickBirth,
                   ),
                 ),
+                const SizedBox(height: 4),
+                Text(l.jointTitle, style: theme.textTheme.labelLarge),
+                const SizedBox(height: 4),
+                Wrap(spacing: 8, runSpacing: 4, children: [
+                  for (final m in _members)
+                    FilterChip(label: Text(m.name), selected: _with.contains(m.id), onSelected: (v) => _toggleMember(m, v)),
+                  ActionChip(
+                    avatar: const Icon(Icons.person_add_alt_1_outlined, size: 18),
+                    label: Text(l.familyAdd),
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FamilyPage())),
+                  ),
+                ]),
+                Text(l.jointHint, style: theme.textTheme.bodySmall?.copyWith(color: context.qm.textMuted)),
                 const Divider(height: 24),
                 Text(l.zeshiTop, style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
@@ -433,6 +515,11 @@ class _ZeShiPageState extends State<ZeShiPage> {
                 else if (result.isEmpty)
                   Padding(padding: const EdgeInsets.all(24), child: Text(l.zeshiNone, textAlign: TextAlign.center))
                 else ...[
+                  if (!result.first.suitsAll)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(l.jointNobody, style: theme.textTheme.bodyMedium?.copyWith(color: context.qm.neutral)),
+                    ),
                   ResultCard(
                     tone: toneOfLevel(result.first.level),
                     grade: TravelText.level(l, result.first.level),
@@ -509,6 +596,16 @@ class _SlotCard extends StatelessWidget {
                       style: serif(theme.textTheme.titleMedium).copyWith(color: qm.text)),
                   if (good.isNotEmpty) Text('＋ $good', style: theme.textTheme.bodySmall?.copyWith(color: qm.good)),
                   if (bad.isNotEmpty) Text('－ $bad', style: theme.textTheme.bodySmall?.copyWith(color: qm.bad)),
+                  for (final p in s.people)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Wrap(spacing: 6, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        ToneBadge(tone: toneOfLevel(p.level), label: TravelText.level(l, p.level)),
+                        Text(p.name, style: theme.textTheme.bodyMedium?.copyWith(color: qm.text)),
+                        if (ZeShiText.fit(l, p).isNotEmpty)
+                          Text(ZeShiText.fit(l, p), style: theme.textTheme.bodySmall?.copyWith(color: p.clash ? qm.bad : qm.textMuted)),
+                      ]),
+                    ),
                 ],
               ]),
             ),

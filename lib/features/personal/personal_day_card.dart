@@ -7,6 +7,7 @@ import '../../engine/engine.dart' hide Element;
 import '../../l10n/l10n.dart';
 import '../../shared/premium/usage_gate.dart';
 import '../../shared/widgets/result_card.dart';
+import '../calendar/add_to_calendar.dart';
 import '../travel/travel_text.dart';
 import 'profile.dart';
 
@@ -149,6 +150,29 @@ class _PersonalDayCardState extends State<PersonalDayCard> {
               d.hours.isEmpty
                   ? l.pdayNoHour
                   : d.hours.map((v) => '${hm(v.startUtc!)}–${hm(v.endUtc!)} ${TravelText.direction(l, v.palace)}').join('\n')),
+          if (d.hours.isNotEmpty)
+            Wrap(spacing: 8, children: [
+              for (final v in d.hours)
+                ActionChip(
+                  avatar: const Icon(Icons.event_available_outlined, size: 18),
+                  tooltip: l.zeshiAddCalendar,
+                  label: Text(hm(v.startUtc!)),
+                  onPressed: () => showAddToCalendar(
+                    context,
+                    CalendarEntry(
+                      title: l.pdayHours,
+                      body: [
+                        TravelText.direction(l, v.palace),
+                        if (v.door != null) QimenTerms.door(v.door!, L10n.language),
+                        TravelText.level(l, v.level),
+                      ].join(l.separator),
+                      startUtc: v.startUtc!,
+                      endUtc: v.endUtc!,
+                    ),
+                    source: 'personal_day',
+                  ),
+                ),
+            ]),
           if (d.daYun != null && d.daYunToday != null)
             line(l.pdayDaYun, '${d.daYun}・${TravelText.direction(l, d.daYunToday!.palace)}',
                 trailing: ToneBadge(tone: toneOfLevel(d.daYunToday!.level), label: TravelText.level(l, d.daYunToday!.level)))

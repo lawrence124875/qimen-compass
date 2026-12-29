@@ -1762,6 +1762,38 @@
     }
   },
   "familyHint": "依每個人的年命在時盤上評分，看 7–21 點；「適合」指達吉以上且當天不沖生年。",
+  "calRemindLabel": "提醒我",
+  "calLead15": "15 分鐘前",
+  "calLead60": "1 小時前",
+  "calLeadDay": "1 天前",
+  "calRemindHint": "由奇門羅盤通知你，可能晚幾分鐘；行事曆本身的提醒請在行事曆裡設定。",
+  "calShare": "傳給家人（行事曆檔）",
+  "calRemindOn": "已設定提醒：{lead}",
+  "@calRemindOn": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
+  "calRemindCancel": "取消這個時段的提醒",
+  "calRemindOff": "已取消提醒",
+  "calNoApp": "這支手機沒有可用的行事曆 App，可改用「傳給家人（行事曆檔）」存檔",
+  "calChannel": "吉時提醒（自選）",
+  "jointTitle": "一起參與的家人",
+  "jointHint": "選了家人，就會找大家都合適的時間：以最不合的那位為準，當天沖生年的人最多算「小阻」。打開「加入我的生辰」可把自己算進去。",
+  "jointClash": "當天沖生年",
+  "jointPeople": "參與：{names}",
+  "@jointPeople": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "jointNobody": "這段期間沒有大家都合適的時段，以下是相對較好的；可以拉長天數再找。",
+  "jointEntry": "找大家都合適的時間",
+  "jointEntrySub": "結婚、搬家、簽約、遠行等，用每個人的生辰一起選",
   "alertTitle": "節氣與重要日提醒",
   "alertHint": "前一晚提醒明天換局、月破、歲破等日子，附具體建議",
   "alertOn": "開啟提醒",
