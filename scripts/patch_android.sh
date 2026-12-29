@@ -116,7 +116,13 @@ m = open(p, encoding="utf-8").read()
 intent = ('        <intent>\n'
           '            <action android:name="android.intent.action.INSERT" />\n'
           '            <data android:mimeType="vnd.android.cursor.item/event" />\n'
-          '        </intent>\n')
+          '        </intent>\n'
+          # 部分廠牌的行事曆只登記 dir/event；provider 可見才能解析 content:// 的類型
+          '        <intent>\n'
+          '            <action android:name="android.intent.action.INSERT" />\n'
+          '            <data android:mimeType="vnd.android.cursor.dir/event" />\n'
+          '        </intent>\n'
+          '        <provider android:authorities="com.android.calendar" />\n')
 if "vnd.android.cursor.item/event" not in m:
     if "<queries>" in m:
         m = m.replace("<queries>\n", "<queries>\n" + intent, 1)

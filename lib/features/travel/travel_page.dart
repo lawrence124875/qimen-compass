@@ -10,6 +10,7 @@ import '../../engine/engine.dart';
 import '../../l10n/l10n.dart';
 import '../../services/notifications.dart';
 import '../../shared/widgets/result_card.dart';
+import '../calendar/add_to_calendar.dart';
 import 'travel_intro.dart';
 import 'travel_log.dart';
 import 'travel_notify_options.dart';
@@ -117,6 +118,20 @@ class _TravelPageState extends State<TravelPage> {
     ));
   }
 
+  Future<void> _addToCalendar(TravelSlot s) {
+    final l = context.l10n;
+    return showAddToCalendar(
+      context,
+      CalendarEntry(
+        title: l.zeshiCalendarTitle(TravelText.event(l, _event)),
+        body: l.zeshiCalendarBody(TravelText.direction(l, s.palace), QimenTerms.door(s.door, L10n.language), TravelText.level(l, s.level)),
+        startUtc: s.startUtc,
+        endUtc: s.endUtc,
+      ),
+      source: 'travel',
+    );
+  }
+
   Future<void> _remind(TravelSlot s) async {
     final ok = await TravelReminders.remindSlot(s, _event);
     if (!mounted) return;
@@ -190,11 +205,20 @@ class _TravelPageState extends State<TravelPage> {
                         TravelText.direction(l, s.palace), QimenTerms.door(s.door, L10n.language))),
                     leading: _LevelBadge(level: s.level),
                     trailing: s.recommended
-                        ? IconButton(
-                            tooltip: l.travelRemindMe,
-                            icon: const Icon(Icons.notifications_active_outlined),
-                            onPressed: () => _remind(s),
-                          )
+                        ? Row(mainAxisSize: MainAxisSize.min, children: [
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              tooltip: l.zeshiAddCalendar,
+                              icon: const Icon(Icons.event_available_outlined),
+                              onPressed: () => _addToCalendar(s),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              tooltip: l.travelRemindMe,
+                              icon: const Icon(Icons.notifications_active_outlined),
+                              onPressed: () => _remind(s),
+                            ),
+                          ])
                         : null,
                   ),
                 const Divider(height: 32),

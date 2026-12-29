@@ -60,12 +60,19 @@ class ZeShiText {
       };
 
   /// 例如「11/18（三）11:00–13:00 午時」（裝置當地時間）。
-  static String when(AppLocalizations l, ZeShiSlot s) {
+  static String when(AppLocalizations l, ZeShiSlot s) =>
+      '${range(l, s.startUtc, s.endUtc)}  ${l.travelHourName(branchNames[s.chart.hour.branch])}';
+
+  /// 例如「11/18（三）11:00–13:00」。
+  static String range(AppLocalizations l, DateTime start, DateTime end) {
     String two(int n) => n.toString().padLeft(2, '0');
-    final a = s.startUtc.toLocal();
-    final b = s.endUtc.toLocal();
+    final a = start.toLocal();
+    final b = end.toLocal();
     final wd = l.zeshiWeekdays.split(',')[a.weekday - 1];
-    return '${a.month}/${a.day}（$wd）${two(a.hour)}:${two(a.minute)}–${two(b.hour)}:${two(b.minute)}  '
-        '${l.travelHourName(branchNames[s.chart.hour.branch])}';
+    return '${a.month}/${a.day}（$wd）${two(a.hour)}:${two(a.minute)}–${two(b.hour)}:${two(b.minute)}';
   }
+
+  /// 多人共同擇時：每人一行的理由，例如「年命逢吉門・當天沖生年」；沒有特別加減分時為空字串。
+  static String fit(AppLocalizations l, PersonFit p) =>
+      [if (p.clash) l.jointClash, ...p.flags.map((f) => flag(l, f))].join(l.separator);
 }

@@ -119,10 +119,15 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 吉時加入行事曆＋多人共同擇時（2026-12-29，併入 1.13.0 出版）：
+  - 共用面板 `features/calendar/add_to_calendar.dart`（`showAddToCalendar`）：擇時、多人擇時、家人盤、今日個人運、出行訣都用它，新的吉時列表也沿用。提醒由 App 通知（`SlotReminders` id 1500–1549，0／15 分／1 小時／1 天前，記住上次選擇），因為 Android 行事曆 intent 不能帶提醒；不跟每日重排。「傳給家人」分享 `.ics`（`ics.dart`，UTC 時間），也是沒有行事曆 App 時的備援。不要求行事曆權限。
+  - 多人擇時做在擇時頁內（`ZeShiPlanner.scan(people:)`、`PersonFit`）：選家人＋「加入我的生辰」；同一用神門對每人評分，整體取最低的一位，同分看總分；當天沖生年者最多「小阻」（`clashCap`）。不知道出生時間者不計本命吉方。家人盤有入口 `ZeShiPage(joint: true)`。
+  - 免費／訂閱：沿用擇時 peek（`zeshi`）與家人人數上限，沒有新額度：免費＝時間與整體等級、可存 1 位家人（自己＋1 人）；訂閱＝每人詳解、方位、理由、行事曆與不限人數。原本就免費看得到的時段（家人盤、出行訣）加入行事曆也免費。統計 `qm_calendar`（source、action、lead）。
+  - 未實機測試：各廠牌行事曆開啟、iOS 存入。
 - 1.12.0（2026-12-29，全面檢查 11 項，含 1.11.5 的小工具提速）：
   - 夏令時間：`engine/zone_clock.dart` 由前後約 9 個月的時差推標準時差；`TimeSettings.offsetAt`（排盤）與 `wallOffsetAt`（只用於「今天」「7–21 點」）。一律用 `AppSettings.timeSettingsAt(t)`＋`juMethod`，不要自己組 `TimeSettings(utcOffset:)`。時辰結束用 `ChuXingPlanner.slotEnd`，不要寫死加 2 小時。
   - 紀錄與問事在 `meta.basis` 存當時的排盤依據，重看用 `AppSettings.fromBasis`；舊紀錄沒有 basis，照手機鐘面。
-  - 推播 id：出行訣每日 1400–1459（舊 1100–1159）、逐則 1020–1039、計時結束 1040、每日 1050–1056、紀錄 1100–1199、重要日 1200–1213、關鍵期 1300–1302、流月 1310–1312、大門 1320–1325。新增推播不可重疊（`test/app/fixes_1_12_test.dart` 會擋）。
+  - 推播 id：出行訣每日 1400–1459（舊 1100–1159）、逐則 1020–1039、計時結束 1040、每日 1050–1056、紀錄 1100–1199、重要日 1200–1213、關鍵期 1300–1302、流月 1310–1312、大門 1320–1325、自選吉時 1500–1549。新增推播不可重疊（`test/app/fixes_1_12_test.dart` 會擋）。
   - 重算：`app/app_refresh.dart`，`resumed`＝每次回前景（只做輕的檢查）、`stale`＝換日／6 小時／改排盤設定／改生日／換時區／剛開通知權限（重排推播、小工具、手錶）。新的背景資料掛 `stale`。生日改變監聽 `Profile.changed`。
   - 通知權限：看完新手導覽問一次；設定頁未允許時顯示提示列（`services/notify_permission.dart`）。
   - 羅盤方向只重畫盤面與前方文字；進背景停感測器，鎖定與對牆會解除並提示。

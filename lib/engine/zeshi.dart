@@ -151,6 +151,33 @@ class BirthInfo {
   int get dayStem => day.stem == 0 ? xunHiddenStem[day.xunBranch]! : day.stem;
 }
 
+/// 多人共同擇時的一位參與者。
+class ZeShiPerson {
+  const ZeShiPerson({required this.name, required this.birth});
+
+  final String name;
+  final BirthInfo birth;
+}
+
+/// 某個時段對一位參與者的評估。
+class PersonFit {
+  const PersonFit({required this.name, required this.score, required this.flags, required this.clash});
+
+  final String name;
+
+  /// 加上此人生辰後的分數；當天沖生年時最多算到「小阻」（[ZeShiPlanner.clashCap]）。
+  final int score;
+
+  /// 只列與此人生辰有關的加減分（年命、本命吉方）；盤本身的理由在 [ZeShiSlot.flags]。
+  final List<ZeShiFlag> flags;
+
+  /// 當天日支沖此人生年。
+  final bool clash;
+
+  TravelLevel get level => ZeShiSlot.levelOf(score);
+  bool get suits => score >= 5;
+}
+
 /// 一個候選時段的分數。
 class ZeShiSlot {
   const ZeShiSlot({
@@ -161,6 +188,7 @@ class ZeShiSlot {
     required this.palace,
     required this.score,
     required this.flags,
+    this.people = const [],
   });
 
   final DateTime startUtc, endUtc;
@@ -170,10 +198,21 @@ class ZeShiSlot {
   final int score;
   final List<ZeShiFlag> flags;
 
+  /// 多人共同擇時：每位參與者的評估；[score] 取其中最低的一位。單人時為空。
+  final List<PersonFit> people;
+
+  /// 每位參與者都達「吉」以上且當天不沖生年。
+  bool get suitsAll => people.every((p) => p.suits);
+
+  /// 同分時的次要排序：全員總分。
+  int get peopleTotal => people.fold(0, (a, p) => a + p.score);
+
   double get bearing => palaceBearing[palace]!;
 
   /// 五級（比照出行訣門檻，分數範圍較寬）。
-  TravelLevel get level => score >= 7
+  TravelLevel get level => levelOf(score);
+
+  static TravelLevel levelOf(int score) => score >= 7
       ? TravelLevel.great
       : score >= 5
           ? TravelLevel.good
@@ -215,7 +254,8 @@ class ZeShiPlanner {
   List<ZeShiSlot> pick(List<ZeShiSlot> candidates, {int top = 5, int perDay = 2, TimeSettings settings = const TimeSettings()}) {
     final all = [...candidates];
     all.sort((a, b) {
-      final c = b.score.compareTo(a.score);
+      var c = b.score.compareTo(a.score);
+      if (c == 0) c = b.peopleTotal.compareTo(a.peopleTotal);
       return c != 0 ? c : a.startUtc.compareTo(b.startUtc);
     });
     final perDayCount = <int, int>{};
@@ -238,6 +278,7 @@ class ZeShiPlanner {
     int fromHour = 7,
     int toHour = 21,
     BirthInfo? birth,
+    List<ZeShiPerson> people = const [],
     ZeShiSpec? spec,
     TimeSettings settings = const TimeSettings(),
     JuMethod method = JuMethod.chaiBu,
@@ -249,7 +290,7 @@ class ZeShiPlanner {
       final next = chuXing.slotEnd(start, settings);
       final clock = engine.calendar.wallTime(start, settings);
       if (start.isAfter(from) && clock.hour >= fromHour && clock.hour < toHour) {
-        out.add(evaluate(start, next, event, birth: birth, spec: spec, settings: settings, method: method));
+        out.add(evaluate(start, next, event, birth: birth, people: people, spec: spec, settings: settings, method: method));
       }
       start = next;
     }
@@ -275,12 +316,17 @@ class ZeShiPlanner {
     return out;
   }
 
+  /// 當天沖生年的人最多算到「小阻」。
+  static const clashCap = 2;
+
   /// 評估一個時辰（以中點起局），各用神門取最高分。
+  /// 有 [people] 時（多人共同擇時）忽略 [birth]：同一個用神門對每人各評一次，以最不合的那位為準。
   ZeShiSlot evaluate(
     DateTime startUtc,
     DateTime endUtc,
     ZeShiEvent event, {
     BirthInfo? birth,
+    List<ZeShiPerson> people = const [],
     ZeShiSpec? spec,
     TimeSettings settings = const TimeSettings(),
     JuMethod method = JuMethod.chaiBu,
@@ -291,19 +337,34 @@ class ZeShiPlanner {
     ZeShiSlot? best;
     for (final d in sp.doors) {
       final p = chart.palaceOfDoor(d);
-      final r = scorePalace(chart, d, p, event, birth: birth, spec: sp);
+      final r = scorePalace(chart, d, p, event, birth: people.isEmpty ? birth : null, spec: sp);
+      final fits = [for (final x in people) _fit(chart, d, p, event, x, sp)];
       final slot = ZeShiSlot(
         startUtc: startUtc,
         endUtc: endUtc,
         chart: chart,
         door: d,
         palace: p,
-        score: r.$1,
+        score: fits.isEmpty ? r.$1 : fits.map((f) => f.score).reduce((a, b) => a < b ? a : b),
         flags: r.$2,
+        people: fits,
       );
-      if (best == null || slot.score > best.score) best = slot;
+      if (best == null || slot.score > best.score || (slot.score == best.score && slot.peopleTotal > best.peopleTotal)) best = slot;
     }
     return best!;
+  }
+
+  static const _personalFlags = {ZeShiFlag.natalFit, ZeShiFlag.mingJi, ZeShiFlag.mingXiong};
+
+  static PersonFit _fit(QimenChart chart, Door door, int palace, ZeShiEvent event, ZeShiPerson who, ZeShiSpec spec) {
+    final r = scorePalace(chart, door, palace, event, birth: who.birth, spec: spec);
+    final clash = (chart.day.branch + 6) % 12 == who.birth.year.branch;
+    return PersonFit(
+      name: who.name,
+      score: clash && r.$1 > clashCap ? clashCap : r.$1,
+      flags: r.$2.where(_personalFlags.contains).toList(),
+      clash: clash,
+    );
   }
 
   /// 計分：基礎 4 分，加分、扣分各 1。
