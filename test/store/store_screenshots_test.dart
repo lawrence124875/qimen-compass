@@ -25,6 +25,8 @@ import 'package:qimen_compass/features/personal/annual_report_page.dart';
 import 'package:qimen_compass/features/travel/travel_page.dart';
 import 'package:qimen_compass/features/zeshi/zeshi_page.dart';
 import 'package:qimen_compass/l10n/l10n.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:qimen_compass/services/notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _enabled = bool.fromEnvironment('STORE_SHOTS');
@@ -158,6 +160,11 @@ void main() {
       'travel_intro_seen': true,
     });
     await AppSettings.instance.load();
+    // 測試環境沒有通知外掛：先接上假的並完成初始化，否則出行訣頁會停在載入圈
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('dexterous.com/flutter/local_notifications'), (c) async => c.method == 'initialize' ? true : null);
+    await Notifications.init();
     await _loadFonts();
     debugDisableShadows = false;
   });
@@ -207,6 +214,8 @@ void main() {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
           await tester.pump(const Duration(milliseconds: 300));
         }
+        // workflow 看到這行就不上傳
+        if (find.byType(CircularProgressIndicator).evaluate().isNotEmpty) debugPrint('STILL_LOADING $code ${s.key}');
         await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$code/${s.key}.png'));
       });
     }
