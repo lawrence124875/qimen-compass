@@ -14,6 +14,10 @@ on:
         description: 也傳到 Telegram（排程時一律會傳）
         type: boolean
         default: false
+      vitals:
+        description: 下午也加程式健康（預設只有早上那次加）
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['tools/store/play_stats.py', '.github/workflows/play_stats.yml']
@@ -42,6 +46,13 @@ jobs:
           if [ -z "$SA" ]; then echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON 沒有設定"; exit 1; fi
           pip install -q google-api-python-client google-auth
           python3 tools/store/play_stats.py
+      - name: 程式健康（Android vitals）
+        continue-on-error: true
+        env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          OUT: ${{ runner.temp }}/out
+          VITALS: ${{ inputs.vitals }}
+        run: python3 tools/store/play_vitals.py
       - name: 推到私人 repo
         env:
           GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
