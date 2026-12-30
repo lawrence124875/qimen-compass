@@ -47,8 +47,11 @@ def call(method, url, body=None):
 def ymd(d):
     return {'year': d.year, 'month': d.month, 'day': d.day}
 
+RAW = {}  # 原始回應只寫進私人 repo 的 latest.json（除錯用）
+
 def metric_set(pkg, name, metrics):
     info = call('GET', f'{BASE}{pkg}/{name}')
+    RAW.setdefault(pkg, {})[name + '_info'] = info
     fresh = [f for f in info.get('freshnessInfo', {}).get('freshnesses', []) if f.get('aggregationPeriod') == 'DAILY']
     if not fresh:
         return None, None
@@ -58,7 +61,9 @@ def metric_set(pkg, name, metrics):
     tz = {'id': 'America/Los_Angeles'}
     body = {'timelineSpec': {'aggregationPeriod': 'DAILY', 'startTime': {**ymd(start), 'timeZone': tz},
                              'endTime': {**ymd(end), 'timeZone': tz}}, 'metrics': metrics}
-    rows = call('POST', f'{BASE}{pkg}/{name}:query', body).get('rows', [])
+    resp = call('POST', f'{BASE}{pkg}/{name}:query', body)
+    RAW.setdefault(pkg, {})[name] = resp
+    rows = resp.get('rows', [])
     # 7 天平均（以使用者數加權）
     tot_u, acc = 0.0, {}
     for r in rows:
@@ -78,7 +83,9 @@ def metric_set(pkg, name, metrics):
 def issues(pkg):
     q = urllib.parse.urlencode({'pageSize': 20})
     out = []
-    for it in call('GET', f'{BASE}{pkg}/errorIssues:search?{q}').get('errorIssues', []):
+    resp = call('GET', f'{BASE}{pkg}/errorIssues:search?{q}')
+    RAW.setdefault(pkg, {})['errorIssues'] = resp
+    for it in resp.get('errorIssues', []):
         out.append({'type': it.get('type', ''), 'cause': it.get('cause', '') or it.get('location', ''),
                     'reports': int(it.get('errorReportCount', 0) or 0), 'users': int(it.get('distinctUsers', 0) or 0),
                     'last_version': (it.get('lastAppVersion') or {}).get('versionCode', ''),
@@ -145,6 +152,7 @@ try:
     p = f'{OUT}/latest.json'
     d = json.load(open(p, encoding='utf-8'))
     d['vitals'] = vitals
+    d['vitals_raw'] = RAW
     json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 except Exception as e:
     print(f'::warning::latest.json 沒寫入 vitals：{type(e).__name__}')
