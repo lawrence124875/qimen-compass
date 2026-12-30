@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """讀 Google Play Android vitals（Play Developer Reporting API）：五款 App 近 7 天的崩潰率、ANR（當機無回應）率、
 錯誤問題清單，接在 play_stats.py 產生的 OUT/latest.md 後面（並寫進 latest.json 的 vitals）。
-預設只在早上（台北 12 點前）的那次加進報告，因為 vitals 一天只更新一次；VITALS=true 時一律加。
+早報、晚報都加；vitals 一天只更新一次，每行標資料日期。
 公開 repo：日誌只印每款「讀到／讀不到」，不印任何數字或錯誤明細。
 需 Secret PLAY_SERVICE_ACCOUNT_JSON（服務帳戶要能看 App 資訊），且 GCP 專案已啟用 Google Play Developer Reporting API。
   SA=... OUT=out python3 play_vitals.py
@@ -24,9 +24,6 @@ OUT = os.environ.get('OUT', 'out')
 TZ = dt.timezone(dt.timedelta(hours=8))
 now = dt.datetime.now(TZ)
 
-if now.hour >= 12 and os.environ.get('VITALS', '').lower() != 'true':
-    print('下午那次不加 vitals（資料一天更新一次）')
-    sys.exit(0)
 
 creds = service_account.Credentials.from_service_account_info(
     json.loads(os.environ['SA']), scopes=['https://www.googleapis.com/auth/playdeveloperreporting'])
