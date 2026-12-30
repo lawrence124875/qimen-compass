@@ -1,6 +1,6 @@
 # 每天早晚各一次：讀 Play 報表（Cloud Storage）與 AdMob，整理五款 App 各國安裝、訂單（月繳／年繳）與廣告收入，
 # 結果推到私人 repo lc-lab-hub 的 play-stats 分支（latest.md／latest.json／history/）。
-# 排程時另把結果加密後交給 tw-stock-alert 的 telegram-relay 傳到 Telegram（tools/store/telegram_report.py）。
+# 排程時另把結果加密放到 telegram-outbox 分支，由 tw-stock-alert 的 telegram-relay 取走送到 Telegram（tools/store/telegram_report.py）。
 # 公開 repo：日誌不印任何數字。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
 name: Play stats
 
@@ -19,7 +19,7 @@ on:
     paths: ['tools/store/play_stats.py', '.github/workflows/play_stats.yml']
 
 permissions:
-  contents: read
+  contents: write   # 只用來把加密後的 Telegram 內容推到 telegram-outbox 分支
 
 concurrency:
   group: play-stats
@@ -73,8 +73,15 @@ jobs:
         if: github.event_name == 'schedule' || inputs.telegram
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           OUT: ${{ runner.temp }}/out
         run: |
+          set -euo pipefail
           pip install -q cryptography
           python3 tools/store/telegram_report.py
+          cd "$OUT/tg"
+          git init -q && git checkout -q -b telegram-outbox
+          git add latest.enc latest.ts
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "telegram outbox"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" telegram-outbox
+          echo "::notice title=Telegram::已放進 outbox，tw-stock-alert 會在 7:50／19:50 取走送出"
