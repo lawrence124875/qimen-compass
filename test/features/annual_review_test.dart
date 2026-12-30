@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qimen_compass/app/pages/me_page.dart';
 import 'package:qimen_compass/app/services.dart';
 import 'package:qimen_compass/app/settings/app_settings.dart';
 import 'package:qimen_compass/app/theme/app_theme.dart';
@@ -68,6 +69,36 @@ void main() {
     expect(find.textContaining('順月'), findsOneWidget);
     expect(find.byType(LockedPreview), findsOneWidget);
     expect(find.text('較順的月份'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('年度卡片可收折成一行、記住狀態、再展開；隔年預設展開', (tester) async {
+    const sub = '全年重點、12 個月起伏與吉方';
+    Future<void> show(int year) async {
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester, Scaffold(body: AnnualReportCard(now: DateTime.utc(year, 1, 10))));
+      expect(find.text('$year 年度運勢'), findsOneWidget);
+    }
+
+    await show(2027);
+    expect(find.text(sub), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.expand_less));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(sub), findsNothing);
+    await show(2027);
+    expect(find.text(sub), findsNothing);
+    await show(2028);
+    expect(find.text(sub), findsOneWidget);
+    await show(2027);
+    await tester.tap(find.byIcon(Icons.expand_more));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(sub), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('「我的」有年度運勢報告的固定入口', (tester) async {
+    await pump(tester, const MePage());
+    expect(find.text('年度運勢報告'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

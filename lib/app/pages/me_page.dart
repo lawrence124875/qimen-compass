@@ -5,6 +5,7 @@ import '../../features/course/course_page.dart';
 import '../../features/house/facing_page.dart';
 import '../../features/house/house_page.dart';
 import '../../features/map/move_page.dart';
+import '../../features/personal/annual_report_page.dart';
 import '../../features/personal/profile.dart';
 import '../../features/records/record_list_page.dart';
 import '../../features/widget/widget_settings_page.dart';
@@ -17,7 +18,7 @@ import '../theme/app_theme.dart';
 import '../widgets/other_apps.dart';
 import 'settings_page.dart';
 
-/// 「我的」分頁：生日、宅盤、朝向、搬家、紀錄、課程、設定。本命盤、合盤在「盤面」分頁。
+/// 「我的」分頁：生日、年度運勢報告、宅盤、朝向、搬家、紀錄、課程、設定。本命盤、合盤在「盤面」分頁。
 class MePage extends StatelessWidget {
   const MePage({super.key});
 
@@ -65,6 +66,8 @@ class MePage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const _BirthTile(), // 生日（本命、個人運共用）：免費也能隨時修改
+            if (s.featureEnabled('annual_report'))
+              tile(Icons.auto_awesome_outlined, l.annualTitle, l.annualSub, () => AnnualReportPage.open(context)),
             if (s.featureEnabled('move'))
               tile(Icons.local_shipping_outlined, l.moveTitle, l.moveSub, () => openPeek(context, 'move', (locked) => MovePage(locked: locked))),
             if (s.featureEnabled('house'))
