@@ -321,13 +321,14 @@ class _AnnualReportPageState extends State<AnnualReportPage> {
   static String _date(DateTime utc) => '${utc.toLocal().year}/${_md(utc)}';
 }
 
-/// 此刻頁的季節入口：立春前 45 天到立春後 25 天顯示，按 ✕ 後這一年不再出現，並提示可到「我的」查看。
+/// 此刻頁的季節入口：立春前 45 天到立春後 25 天顯示；可收折成一行（這一年記住），不會消失。
 class AnnualReportCard extends StatefulWidget {
   const AnnualReportCard({super.key, required this.now});
 
   final DateTime now;
 
-  static String hiddenKey(int year) => 'qm_annual_card_hidden_$year';
+  /// 沿用 1.13.0 按 ✕ 隱藏的鍵：以前隱藏過的人更新後會看到收折的一行。
+  static String collapsedKey(int year) => 'qm_annual_card_hidden_$year';
 
   @override
   State<AnnualReportCard> createState() => _AnnualReportCardState();
@@ -335,6 +336,7 @@ class AnnualReportCard extends StatefulWidget {
 
 class _AnnualReportCardState extends State<AnnualReportCard> {
   int? _year;
+  bool _collapsed = false;
 
   @override
   void initState() {
@@ -350,15 +352,19 @@ class _AnnualReportCardState extends State<AnnualReportCard> {
 
   Future<void> _load() async {
     final y = const AnnualReportEngine().seasonYear(widget.now);
-    final show = y != null && !((await SharedPreferences.getInstance()).getBool(AnnualReportCard.hiddenKey(y)) ?? false);
-    if (mounted && _year != (show ? y : null)) setState(() => _year = show ? y : null);
+    final collapsed = y != null && ((await SharedPreferences.getInstance()).getBool(AnnualReportCard.collapsedKey(y)) ?? false);
+    if (mounted && (_year != y || _collapsed != collapsed)) {
+      setState(() {
+        _year = y;
+        _collapsed = collapsed;
+      });
+    }
   }
 
-  Future<void> _hide(int y) async {
-    final l = context.l10n;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.annualHiddenHint(l.tabMe))));
-    setState(() => _year = null);
-    await (await SharedPreferences.getInstance()).setBool(AnnualReportCard.hiddenKey(y), true);
+  Future<void> _toggle(int y) async {
+    final v = !_collapsed;
+    setState(() => _collapsed = v);
+    await (await SharedPreferences.getInstance()).setBool(AnnualReportCard.collapsedKey(y), v);
   }
 
   @override
@@ -366,17 +372,18 @@ class _AnnualReportCardState extends State<AnnualReportCard> {
     final y = _year;
     if (y == null) return const SizedBox.shrink();
     final l = context.l10n;
-    final qm = context.qm;
+    final m = MaterialLocalizations.of(context);
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        leading: Icon(Icons.auto_awesome_outlined, color: qm.primary),
+        dense: _collapsed,
+        leading: Icon(Icons.auto_awesome_outlined, color: context.qm.primary),
         title: Text(l.annualYear('$y')),
-        subtitle: Text(l.annualSub),
+        subtitle: _collapsed ? null : Text(l.annualSub),
         trailing: IconButton(
-          icon: const Icon(Icons.close),
-          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          onPressed: () => _hide(y),
+          icon: Icon(_collapsed ? Icons.expand_more : Icons.expand_less),
+          tooltip: _collapsed ? m.collapsedIconTapHint : m.expandedIconTapHint,
+          onPressed: () => _toggle(y),
         ),
         onTap: () => AnnualReportPage.open(context, year: y),
       ),
