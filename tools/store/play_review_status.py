@@ -15,11 +15,11 @@ bad = 0
 for pkg in filter(None, os.environ['PKGS'].replace(' ', '').split(',')):
     for track in filter(None, (os.environ.get('TRACKS') or 'internal,alpha,production').replace(' ', '').split(',')):
         r = s.get(f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}/tracks/{track}/releases', timeout=60)
-        if r.status_code != 200:
+        if r.status_code not in (200, 204):
             print(f'REVIEW|{pkg}|{track}|-|HTTP_{r.status_code}|{" ".join(r.text.split())[:200]}')
             bad = 1
             continue
-        rel = r.json().get('releases', [])
+        rel = r.json().get('releases', []) if r.status_code == 200 else []  # 204＝這個軌沒有版本
         for x in rel:
             st = x.get('releaseLifecycleState', 'UNSPECIFIED').replace('RELEASE_LIFECYCLE_STATE_', '')
             vc = ','.join(str(a.get('versionCode')) for a in x.get('activeArtifacts', []))
