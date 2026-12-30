@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""把 play_stats.py 產生的 OUT/latest.md 轉成好讀的中文，加密後交給 tw-stock-alert 的 telegram-relay
-（沿用台股 App 的 Telegram 機器人）送到 Lawrence 的私人對話。由 play_stats.yml 在排程時呼叫。
-公開 repo：內容用公鑰加密（X25519 + AES-GCM），日誌只印成功或失敗，不印任何數字。
-  OUT=out GH_TOKEN=... python3 telegram_report.py
+"""把 play_stats.py 產生的 OUT/latest.md 轉成好讀的中文並加密，寫成 OUT/tg/latest.enc 與 latest.ts，
+由 play_stats.yml 推到本 repo 的 telegram-outbox 分支；tw-stock-alert 的 telegram-relay 定時取走、解密，
+用台股 App 的 Telegram 機器人送到 Lawrence 的私人對話。
+公開 repo：只存密文（X25519 + AES-GCM），日誌不印任何數字。
+  OUT=out python3 telegram_report.py
 """
-import base64, os, re, subprocess, sys, zlib
+import base64, os, re, sys, time, zlib
 from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 RELAY_PUBKEY = 'LIR6inZde+oJdPJkxgr3WFy1DWMP6Btapu76lCDc9VA='
-RELAY_REPO = 'lawrence124875/tw-stock-alert'
 
 NAMES = {
     'TW': '台灣', 'HK': '香港', 'MO': '澳門', 'CN': '中國', 'JP': '日本', 'KR': '韓國', 'SG': '新加坡',
@@ -47,16 +47,12 @@ def encrypt(text: str) -> str:
     return base64.b64encode(raw + nonce + ct).decode()
 
 def main():
-    path = os.path.join(os.environ.get('OUT', 'out'), 'latest.md')
-    text = friendly(open(path, encoding='utf-8').read())
-    payload = encrypt(text)
-    r = subprocess.run(['gh', 'api', '-X', 'POST', f'repos/{RELAY_REPO}/actions/workflows/telegram-relay.yml/dispatches',
-                        '-f', 'ref=main', '-f', 'inputs[mode]=send', '-f', f'inputs[payload]={payload}'],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    if r.returncode != 0:
-        print('::warning::Telegram 轉送觸發失敗（token 可能沒有 tw-stock-alert 的 Actions 權限）')
-        sys.exit(1)
-    print('::notice title=Telegram::已觸發 Telegram 轉送')
+    out = os.environ.get('OUT', 'out')
+    text = friendly(open(os.path.join(out, 'latest.md'), encoding='utf-8').read())
+    os.makedirs(os.path.join(out, 'tg'), exist_ok=True)
+    open(os.path.join(out, 'tg', 'latest.enc'), 'w').write(encrypt(text))
+    open(os.path.join(out, 'tg', 'latest.ts'), 'w').write(str(int(time.time())))
+    print('::notice title=Telegram::已加密寫入 outbox')
 
 if __name__ == '__main__':
     main()
