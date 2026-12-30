@@ -2,6 +2,7 @@
 #   mode=listings：把 store/subscriptions.json（名稱、福利、說明）寫進奇門的 qm_premium_monthly／yearly，不動價格。
 #   mode=dump：列出 src 各國訂閱價格（唯讀）。
 #   mode=probe：查服務帳戶對 dst 的權限（不留改動）。
+#   mode=review：查 dst（可用逗號列多個 App）各測試軌的審查狀態（唯讀）。
 #   mode=copy：把 src 的訂閱、各國價格與試用優惠逐國照抄到 dst（文字用 store/subs_<dst>.json），已存在的不覆蓋。
 name: Play subscriptions listings
 
@@ -10,7 +11,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [listings, dump, copy, probe]
+        options: [listings, dump, copy, probe, review]
         default: listings
       src:
         default: 'tw.bcc.englishapp'
@@ -32,4 +33,5 @@ jobs:
           pip install -q google-api-python-client google-auth
           if [ "$MODE" = listings ]; then python3 tools/store/play_subscriptions.py
           elif [ "$MODE" = probe ]; then PKG="$DST" python3 tools/store/play_probe.py
+          elif [ "$MODE" = review ]; then pip install -q requests && PKGS="$DST" python3 tools/store/play_review_status.py
           else python3 tools/store/play_clone_subs.py; fi
