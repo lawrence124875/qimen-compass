@@ -122,18 +122,19 @@ for pkg, app in APPS.items():
         continue
     crash, anr, iss = v['crash'], v['anr'], v['issues']
     new_iss = [i for i in iss if i['last_seen'] >= recent]
-    if not crash or not crash.get('users') or 'userPerceivedCrashRate' not in crash:
-        rate = '崩潰率資料不足（用戶太少）'
+    no_c = not crash or not crash.get('users') or 'userPerceivedCrashRate' not in crash
+    no_a = not anr or not anr.get('users') or 'userPerceivedAnrRate' not in anr
+    parts = []
+    if not no_c:
+        parts.append(f'崩潰 {pct(crash["userPerceivedCrashRate"])}' + ('⚠️超過 Play 門檻' if crash['userPerceivedCrashRate'] > CRASH_BAD else ''))
+    if not no_a:
+        parts.append(f'ANR {pct(anr["userPerceivedAnrRate"])}' + ('⚠️超過 Play 門檻' if anr['userPerceivedAnrRate'] > ANR_BAD else ''))
+    if no_c and no_a:
+        rate = '崩潰率、ANR 率資料不足（使用者太少，Play 沒給數字）'
     else:
-        flag = '⚠️超過 Play 門檻' if crash['userPerceivedCrashRate'] > CRASH_BAD else ''
-        rate = f'崩潰 {pct(crash["userPerceivedCrashRate"])}{flag}'
-    if not anr or not anr.get('users') or 'userPerceivedAnrRate' not in anr:
-        rate += '、ANR 資料不足'
-    else:
-        flag = '⚠️超過 Play 門檻' if anr['userPerceivedAnrRate'] > ANR_BAD else ''
-        rate += f'、ANR {pct(anr["userPerceivedAnrRate"])}{flag}'
+        rate = '、'.join(parts + (['崩潰率資料不足'] if no_c else []) + (['ANR 資料不足'] if no_a else []))
     users = max((crash or {}).get('users', 0), (anr or {}).get('users', 0))
-    head = f'- {app}（資料到 {v["data_date"] or "無"}，使用者 {users}）：{rate}'
+    head = f'- {app}（資料到 {v["data_date"] or "無"}' + (f'，使用者 {users}' if users else '') + f'）：{rate}'
     if new_iss:
         top = '；'.join(f'{"崩潰" if i["type"] == "CRASH" else "ANR" if i["type"] == "APPLICATION_NOT_RESPONDING" else i["type"]} '
                        f'{i["cause"][:60]}（版本 {i["last_version"] or "?"}，{i["users"]} 人／{i["reports"]} 次，最近 {i["last_seen"]}）'
