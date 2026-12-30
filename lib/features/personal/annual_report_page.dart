@@ -321,7 +321,7 @@ class _AnnualReportPageState extends State<AnnualReportPage> {
   static String _date(DateTime utc) => '${utc.toLocal().year}/${_md(utc)}';
 }
 
-/// 此刻頁的季節入口：立春前 45 天到立春後 25 天顯示，按 ✕ 後這一年不再出現。
+/// 此刻頁的季節入口：立春前 45 天到立春後 25 天顯示，按 ✕ 後這一年不再出現，並提示可到「我的」查看。
 class AnnualReportCard extends StatefulWidget {
   const AnnualReportCard({super.key, required this.now});
 
@@ -355,6 +355,8 @@ class _AnnualReportCardState extends State<AnnualReportCard> {
   }
 
   Future<void> _hide(int y) async {
+    final l = context.l10n;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.annualHiddenHint(l.tabMe))));
     setState(() => _year = null);
     await (await SharedPreferences.getInstance()).setBool(AnnualReportCard.hiddenKey(y), true);
   }

@@ -119,6 +119,7 @@
 - Play Console 現況（2026-11-19）：應用程式內容、商店資訊 14 語（含 pt-PT、es-ES、es-US）、內部測試 v1 已發布；即時開發人員通知主題 `projects/learning-english-5ea8b/topics/Play-Store-Notifications`（與謙卦共用）；RevenueCat 專案 `qimen` 服務帳戶與通知已連線。AAB 版本代碼 = run_number
 
 ## 12. 下一步
+- 待出版（已合併、下次兩週一版一起出，約 2027-01-13）：「我的」加年度運勢報告固定入口；此刻頁年度卡片按 ✕ 時提示可到「我的」查看（鍵 `annualHiddenHint`）。
 - 1.13.1（2026-12-30，PR #118，使用者要求直接出版送審）：匿名統計與當機報告依地區預設（2026-12-30 使用者定案）。歐洲經濟區、英國、瑞士預設關、自己打開才蒐集；其他地區預設開。使用者選過的一律保留。地區用 Google UMP 查（`AdMobAds.consentRequired`，訂閱戶也查、不跳表單），記在 `usage_sharing.json`；查到前不蒐集、事件先留在記憶體。回過廣告表單不算同意統計。原生預設關閉寫在 `patch_firebase.sh`、`patch_ios.sh`。隱私權政策已寫「1.13.0 之後的版本」。
 - 1.13.0（2026-12-29）＝年度運勢報告、每月應驗回顧（PR #105）＋吉時加入行事曆、多人共同擇時（PR #104，見下一條），四項合成一版出版。12-29 使用者決定不等 1.12.0 過審，android run134（手機＋Wear）與商店文字、截圖一起送審。商店文案在 `tools/store/aso_listing_annual.py`（最後套用，超過 4000 字自動刪次要行）；截圖每語 8 張（Play 上限），第 2 張是年度運勢，示範生日只套在這張。搜尋關鍵字（年度運勢、2027、占星、婚嫁、搬家、八卦）在 `tools/store/aso_listing_keywords.py`（最後套用），**每年 12 月把年份與干支生肖改成下一年再跑 `store_screenshots.yml`**。
   - 年度運勢報告：`engine/annual_report.dart`（立春換年；年盤看總評、事業／財運／感情、全年吉方；12 個節的月盤看每月，計分沿用 `PersonalEngine.fortune`、`DirectionPlanner.judge`，與本命報告一致）、`features/personal/annual_report_page.dart`（含分享圖卡，不放生日）。立春前 60 天起預設看新年度；此刻頁入口卡只在立春前 45 天～後 25 天出現、可關閉。功能 id `annual_report`。

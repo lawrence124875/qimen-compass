@@ -1179,6 +1179,7 @@
   "annualTitle": "Informe anual",
   "annualYear": "Panorama anual {year}",
   "annualSub": "Lo esencial del año, 12 meses y direcciones favorables",
+  "annualHiddenHint": "Puedes verlo cuando quieras en «{tab}»",
   "annualCounts": "Meses fluidos: {good} · Meses de cuidado: {care}",
   "annualFocus": "Áreas clave",
   "annualFocusHint": "Carrera según 開門, riqueza según 生門, amor según 乙/庚 o 六合 en el tablero del año; su relación contigo depende del palacio de tu tronco del día",

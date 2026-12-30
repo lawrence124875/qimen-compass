@@ -1179,6 +1179,7 @@
   "annualTitle": "Raport roczny",
   "annualYear": "Prognoza roczna {year}",
   "annualSub": "Najważniejsze w roku, 12 miesięcy i pomyślne kierunki",
+  "annualHiddenHint": "Raport znajdziesz później w zakładce „{tab}”",
   "annualCounts": "Miesiące pomyślne: {good} · Miesiące ostrożności: {care}",
   "annualFocus": "Najważniejsze obszary",
   "annualFocusHint": "Kariera według 開門, bogactwo według 生門, miłość według 乙/庚 lub 六合 na wykresie roku; relacja z tobą zależy od pałacu twojego pnia dnia",

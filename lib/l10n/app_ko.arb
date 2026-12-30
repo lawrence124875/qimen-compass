@@ -1179,6 +1179,7 @@
   "annualTitle": "연간 운세 리포트",
   "annualYear": "{year}년 연간 운세",
   "annualSub": "한 해의 핵심, 12개월 흐름과 길방",
+  "annualHiddenHint": "나중에 ‘{tab}’에서 볼 수 있어요",
   "annualCounts": "순조로운 달 {good}개 · 주의할 달 {care}개",
   "annualFocus": "분야별 핵심",
   "annualFocusHint": "직업은 개문(開門), 재물은 생문(生門), 연애는 을(乙)·경(庚) 또는 육합(六合)이 연반에서 드는 궁으로 봅니다. 나와의 관계는 일간 궁에 따라 달라집니다",

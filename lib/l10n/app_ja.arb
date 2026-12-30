@@ -1179,6 +1179,7 @@
   "annualTitle": "年間運勢レポート",
   "annualYear": "{year}年の年間運勢",
   "annualSub": "一年の要点、12か月の流れと吉方位",
+  "annualHiddenHint": "あとで「{tab}」から確認できます",
   "annualCounts": "順調な月 {good}・注意の月 {care}",
   "annualFocus": "分野ごとの要点",
   "annualFocusHint": "仕事は開門、金運は生門、恋愛は乙・庚または六合が年盤で落ちる宮で見ます。あなたとの関係は日干の宮で決まります",

@@ -1179,6 +1179,7 @@
   "annualTitle": "Báo cáo vận năm",
   "annualYear": "Vận trình năm {year}",
   "annualSub": "Trọng điểm cả năm, 12 tháng và hướng tốt",
+  "annualHiddenHint": "Bạn có thể xem lại trong “{tab}”",
   "annualCounts": "Tháng thuận: {good} · Tháng cần lưu ý: {care}",
   "annualFocus": "Trọng điểm từng mặt",
   "annualFocusHint": "Sự nghiệp xem 開門, tài lộc xem 生門, tình cảm xem 乙/庚 hoặc 六合 rơi vào cung nào trên bàn năm; quan hệ với bạn tùy theo cung nhật can",

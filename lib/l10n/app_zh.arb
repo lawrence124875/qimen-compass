@@ -2461,6 +2461,14 @@
     }
   },
   "annualSub": "全年重點、12 個月起伏與吉方",
+  "annualHiddenHint": "之後可到「{tab}」查看",
+  "@annualHiddenHint": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "annualCounts": "順月 {good} 個、留意月 {care} 個",
   "@annualCounts": {
     "placeholders": {

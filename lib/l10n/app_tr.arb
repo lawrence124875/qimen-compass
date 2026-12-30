@@ -1179,6 +1179,7 @@
   "annualTitle": "Yıllık Rapor",
   "annualYear": "{year} yıllık görünümü",
   "annualSub": "Yılın özeti, 12 ay ve uğurlu yönler",
+  "annualHiddenHint": "Daha sonra “{tab}” sekmesinden açabilirsiniz",
   "annualCounts": "Rahat aylar: {good} · Dikkat edilecek aylar: {care}",
   "annualFocus": "Önemli alanlar",
   "annualFocusHint": "Yıl haritasında kariyer 開門, servet 生門, aşk 乙/庚 veya 六合 sarayından okunur; sizinle ilişkisi gün gövdenizin sarayına bağlıdır",
