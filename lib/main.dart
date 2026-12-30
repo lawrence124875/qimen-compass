@@ -46,17 +46,23 @@ Future<void> main() async {
   final flagsFuture = CachedRemoteFlags.load();
   final widgetLaunch = QimenHomeWidget.launchUri(); // 是不是點桌面小工具開的
   final sharing = await sharingStore.load();
+  final sharingDecision = UsageSharing.decide(sharing); // null＝還不知道地區，先不蒐集
   final analytics = LateAnalytics();
   FirebaseTelemetry? telemetry;
-  final telemetryFuture = FirebaseTelemetry.init(featureIds: featureIds, sharing: sharing).then((t) {
+  final telemetryFuture = FirebaseTelemetry.init(featureIds: featureIds, sharing: sharingDecision ?? false).then((t) {
     telemetry = t;
-    analytics.inner = t.analytics;
+    // 地區未知時事件先留在記憶體，決定後才送（決定不蒐集就由 Firebase 丟掉）
+    if (sharingDecision != null) analytics.inner = t.analytics;
     return t;
   });
   final usage = UsageSharing(
     initial: sharing,
     store: sharingStore,
-    apply: (v) async => (telemetry ?? await telemetryFuture).setSharing(v),
+    apply: (v) async {
+      final t = telemetry ?? await telemetryFuture;
+      await t.setSharing(v);
+      analytics.inner = t.analytics;
+    },
   );
   final flags = await flagsFuture;
   await settingsFuture;
@@ -69,6 +75,8 @@ Future<void> main() async {
     ads.enabled = !premium.isPremium.value;
     if (appStarted && ads.enabled) unawaited(ads.start());
   }
+
+  Future<void> checkRegion() async => usage.regionChecked(await ads.consentRequired());
 
   premium.isPremium.addListener(syncAds);
   syncAds();
@@ -139,6 +147,8 @@ Future<void> main() async {
     }));
     await Future<void>.delayed(const Duration(seconds: 2));
     appStarted = true;
+    // 統計預設依地區（歐洲先關）：訂閱戶也要查，只查地區、不跳表單
+    unawaited(checkRegion());
     syncAds();
     AppSettings.instance.refreshGps().catchError((_) {});
     // 吉時推播、每日提醒：每次啟動重排未來 7 天（通知權限未允許時不排，啟動時也不請求）。
@@ -147,6 +157,9 @@ Future<void> main() async {
     AppRefresh.stale.addListener(() => unawaited(_refreshJobs()));
     // 廣告同意或初始化當時沒完成（例如沒網路）：回到 App 時再試
     AppRefresh.resumed.addListener(syncAds);
+    AppRefresh.resumed.addListener(() {
+      if (!usage.decided) unawaited(checkRegion());
+    });
   }());
 }
 

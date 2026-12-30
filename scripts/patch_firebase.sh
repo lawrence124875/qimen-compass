@@ -81,4 +81,16 @@ if ! grep -q "com.google.firebase.components.ComponentRegistrar" "$PROGUARD"; th
 RULES
 fi
 echo "已加入 Firebase 的 ProGuard 規則"
+
+# 4) 統計與當機回報預設不蒐集：App 啟動後依使用者選擇與地區（歐洲先關）才打開，見 usage_sharing.dart
+python3 << 'PYEOF'
+p = "android/app/src/main/AndroidManifest.xml"
+s = open(p, encoding="utf-8").read()
+for name in ["firebase_analytics_collection_enabled", "firebase_crashlytics_collection_enabled"]:
+    if name not in s:
+        s = s.replace("</application>", f'    <meta-data android:name="{name}" android:value="false" />\n    </application>', 1)
+    assert name in s, "AndroidManifest 加不進 " + name
+open(p, "w", encoding="utf-8").write(s)
+PYEOF
+echo "統計與當機回報預設關閉（由 App 決定何時打開）"
 echo "FIREBASE=已啟用" >> "$GITHUB_ENV"

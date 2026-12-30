@@ -75,21 +75,51 @@ class AdMobAds implements AdService {
     }
   }
 
-  Future<void> _gatherConsent() {
-    final done = Completer<void>();
+  Future<bool>? _updatingInfo;
+
+  /// 查同意資訊（只連網，不顯示表單）；廣告與統計同時要查時共用同一次。回傳是否成功。
+  Future<bool> _updateConsentInfo() => _updatingInfo ??= _requestInfo().whenComplete(() => _updatingInfo = null);
+
+  Future<bool> _requestInfo() {
+    final done = Completer<bool>();
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
-      () => ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) async {
-        try {
-          _privacyRequired = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
-              PrivacyOptionsRequirementStatus.required;
-        } catch (_) {}
-        if (!done.isCompleted) done.complete();
-      }),
+      () {
+        if (!done.isCompleted) done.complete(true);
+      },
       (FormError e) {
-        if (!done.isCompleted) done.complete();
+        if (!done.isCompleted) done.complete(false);
       },
     );
+    return done.future;
+  }
+
+  /// 使用者所在地區是否要先同意（歐洲經濟區、英國、瑞士），給匿名統計的預設值用；查不到＝null。
+  /// 廣告表單只問廣告，所以回過表單（obtained）仍算「要先同意」，不當成同意統計。
+  Future<bool?> consentRequired() async {
+    try {
+      if (!await _updateConsentInfo()) return null;
+      return switch (await ConsentInformation.instance.getConsentStatus()) {
+        ConsentStatus.notRequired => false,
+        ConsentStatus.required || ConsentStatus.obtained => true,
+        ConsentStatus.unknown => null,
+      };
+    } catch (e) {
+      debugPrint('查詢同意地區失敗：$e');
+      return null;
+    }
+  }
+
+  Future<void> _gatherConsent() async {
+    if (!await _updateConsentInfo()) return;
+    final done = Completer<void>();
+    ConsentForm.loadAndShowConsentFormIfRequired((FormError? e) async {
+      try {
+        _privacyRequired = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
+            PrivacyOptionsRequirementStatus.required;
+      } catch (_) {}
+      if (!done.isCompleted) done.complete();
+    });
     return done.future;
   }
 
