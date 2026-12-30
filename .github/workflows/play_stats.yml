@@ -1,5 +1,6 @@
 # 每天早晚各一次：讀 Play 報表（Cloud Storage）與 AdMob，整理五款 App 各國安裝、訂單（月繳／年繳）與廣告收入，
 # 結果推到私人 repo lc-lab-hub 的 play-stats 分支（latest.md／latest.json／history/）。
+# 排程時另把結果加密後交給 tw-stock-alert 的 telegram-relay 傳到 Telegram（tools/store/telegram_report.py）。
 # 公開 repo：日誌不印任何數字。需 Secret PLAY_SERVICE_ACCOUNT_JSON、BUILDS_REPO_TOKEN。
 name: Play stats
 
@@ -8,6 +9,11 @@ on:
     - cron: '20 23 * * *'   # 台北 07:20
     - cron: '20 11 * * *'   # 台北 19:20
   workflow_dispatch:
+    inputs:
+      telegram:
+        description: 也傳到 Telegram（排程時一律會傳）
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['tools/store/play_stats.py', '.github/workflows/play_stats.yml']
@@ -63,3 +69,12 @@ jobs:
             echo "::warning::無法寫入 $repo"
           done
           echo "::error::私人 repo 都寫不進去"; exit 1
+      - name: 傳到 Telegram
+        if: github.event_name == 'schedule' || inputs.telegram
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+          OUT: ${{ runner.temp }}/out
+        run: |
+          pip install -q cryptography
+          python3 tools/store/telegram_report.py
