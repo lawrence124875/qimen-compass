@@ -25,6 +25,12 @@ done
 # AdMob App ID（沒設定用 Google 官方 iOS 測試 ID；少了這個 SDK 啟動就會當掉）
 set_str GADApplicationIdentifier "${ADMOB_IOS_APP_ID:-ca-app-pub-3940256099942544~1458002511}"
 
+# 統計與當機回報預設不蒐集，由 App 依地區與使用者選擇打開（usage_sharing.dart）
+for k in FIREBASE_ANALYTICS_COLLECTION_ENABLED FirebaseCrashlyticsCollectionEnabled; do
+  $PB -c "Delete :$k" "$PLIST" 2>/dev/null || true
+  $PB -c "Add :$k bool false" "$PLIST"
+done
+
 # 權限說明（少了會在要求權限時直接閃退）
 set_str NSLocationWhenInUseUsageDescription "用概略位置計算磁偏角（真北），並在地圖八門顯示你的位置。"
 set_str NSMotionUsageDescription "出行訣走路、跑步時計算步數。"
