@@ -3,6 +3,7 @@ package com.lclab.qimen_compass
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -41,6 +42,13 @@ open class QimenWidgetBase(private val size: Int) : HomeWidgetProvider() {
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         super.onDeleted(context, appWidgetIds)
         QimenWidgetRender.removeConfig(context, appWidgetIds)
+    }
+}
+
+/** App 更新安裝後系統會把小工具重設成初始版面：立刻用已存的資料重畫，不用等使用者開 App。 */
+class QimenWidgetReplacedReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) QimenWidgetRender.refreshAll(context)
     }
 }
 
@@ -126,7 +134,7 @@ object QimenWidgetRender {
         val now = System.currentTimeMillis()
         val pkg = context.packageName
         val names = json(p, "qm_w_names")
-        val empty = names.optString("_empty", p.getString("qm_widget_empty", null) ?: "")
+        val empty = names.optString("_empty", p.getString("qm_widget_empty", null) ?: context.getString(R.string.qm_widget_loading))
         val data = json(p, "qm_w_items")
         val (items, tapTravel) = config(p, id, size)
         val layout = when (size) {
@@ -235,6 +243,20 @@ object QimenWidgetRender {
             alarm.set(AlarmManager.RTC, next + 5_000, pi)
         } catch (e: Exception) {
             // 排不到就等系統每 30 分鐘的例行更新
+        }
+    }
+
+    /** 用已存的資料重畫全部小工具（更新安裝後、開 App 時；部分機型會擋背景廣播，所以兩處都做）。 */
+    fun refreshAll(context: Context) {
+        val p = prefs(context)
+        val mgr = AppWidgetManager.getInstance(context) ?: return
+        CLASSES.forEachIndexed { size, cls ->
+            try {
+                for (id in mgr.getAppWidgetIds(ComponentName(context, cls))) render(context, mgr, id, size, p)
+                scheduleNext(context, cls, p)
+            } catch (e: Exception) {
+                // 單一尺寸失敗不影響其他尺寸與開 App
+            }
         }
     }
 

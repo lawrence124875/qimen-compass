@@ -26,7 +26,12 @@ class MainActivity : FlutterFragmentActivity() {
         // 舊版 Android 也要明確開啟（需 ComponentActivity，故改繼承 FlutterFragmentActivity）。
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) sharedText(intent)?.let { pendingShare = it }
+        if (savedInstanceState == null) {
+            sharedText(intent)?.let { pendingShare = it }
+            // 開 App 先用已存的資料把小工具補上，不等 Dart 算完新資料
+            val app = applicationContext
+            Thread { runCatching { QimenWidgetRender.refreshAll(app) } }.start()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
