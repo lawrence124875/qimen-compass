@@ -162,7 +162,17 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="horizontal" />
+        android:orientation="horizontal">
+
+        <!-- 初始版面的提示；畫出內容時由 removeAllViews 換掉 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/qm_widget_loading"
+            android:textColor="#B8AC8C"
+            android:textSize="13sp" />
+    </LinearLayout>
 
         <TextView
             android:id="@+id/qm_w_travel"

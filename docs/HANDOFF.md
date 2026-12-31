@@ -140,7 +140,8 @@
   - 出行訣按「開始」才扣次數，計時中返回要確認；App 被系統關掉時由 `TravelRunning.recover` 補記。
   - 備份 schemaVersion 2 多 `personal`（生日、家人、宅盤含平面圖照片、建築座向），還原只補沒有的。
   - 未實機測試：廣告同意逾時重試、背景停感測器、通知權限流程。
-- iOS 小工具讀不到資料（2026-12-31）：Sideloadly＋免費 Apple ID 疑似不給 App Group，使用者手機上小工具有執行但只顯示「開啟 App 更新」。沒有 App Group 時改由 App 把資料壓縮放進共用鑰匙圈（`QimenShared`，`qimen/appgroup` 頻道 `publish`）。提示代碼：W1 讀不到 App 資料、W2 App 還沒存過、W3 資料過期。鑰匙圈能否共用待實機確認；仍是 W1 就代表這種側載做不到。
+- iOS 小工具（2026-12-31，iOS run60 使用者實機確認修好）：Sideloadly＋免費 Apple ID 沒有 App Group 時，App 把資料壓縮放進共用鑰匙圈（`QimenShared`，`qimen/appgroup` 頻道 `publish`）。提示代碼：W1 讀不到 App 資料、W2 App 還沒存過、W3 資料過期。
+- Android 小工具更新安裝後空白（2026-12-31，run148 私人版，疑似三星）：舊小工具完全透明、開 App 不恢復，新增的正常；run147／148 的 dex 與版面完全相同，研判是手機桌面沒重新載入，App 無法保證避免，處理＝重新開機或刪掉重加。PR #126 在 `MY_PACKAGE_REPLACED` 與開 App 時重畫（`refreshAll`），初始版面加提示字，未證實能防止；不單獨出版，隨下次兩週一版。
 - 1.11.5（2026-12-29）：小工具開 App 變快。①關掉 Flutter 內建深層連結（`flutter_deeplinking_enabled=false`、iOS `FlutterDeepLinkingEnabled`），否則 qimen:// 網址會讓背景中的 App 每點一次多疊一個首頁；②冷啟動點出行訣時第一個畫面直接是出行訣（`QimenHomeWidget.readyLaunchUri`），首頁之後補建；③`calendar_service.dart` 節氣表每年只算一次、年月柱每節氣只算一次（7 天時辰 120 ms → 1 ms，桌機量測），啟動後重算小工具與推播不再卡。
 - 1.11.4（2026-12-28）：修系統導覽列蓋住頁面底部。App 為無邊框畫面，ListView 自訂 padding 就不會自動避開導覽列，新頁面的 body 一律包 SafeArea；bottomNavigationBar 放 AdBanner 時也要包（無廣告時高度為 0）。
 - 1.11.3（2026-12-26）：宮位詳情的天盤干、地盤干標五行，「五行與化解」加天地盤生剋與具名格局（`namedStemPatterns`、`stemPairLine`）。生剋只作說明、不計分；盤面維持不變（Lawrence 定案）。坑：`l10n.py hans` 用 opencc-python-reimplemented 會改壞既有簡中，只併入新鍵即可。
