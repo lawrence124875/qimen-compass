@@ -123,6 +123,8 @@ class QimenHomeWidget {
     if (Platform.isIOS) {
       try {
         await ensureGroup();
+        // 側載沒給 App Group 時，把剛存的資料經鑰匙圈轉交小工具
+        await const MethodChannel('qimen/appgroup').invokeMethod<void>('publish');
         await HomeWidget.updateWidget(iOSName: iOSName);
       } catch (_) {}
       return;
