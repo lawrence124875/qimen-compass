@@ -34,11 +34,27 @@ struct QimenEntry: TimelineEntry {
 }
 
 private struct Store {
-  let d = UserDefaults(suiteName: QimenGroup.id)
+  private let d: UserDefaults?
+  private let shared: [String: Any]?  // 沒有 App Group 時從鑰匙圈讀
+
+  init() {
+    d = QimenGroup.granted.flatMap { UserDefaults(suiteName: $0) }
+    shared = d == nil ? QimenShared.load() : nil
+  }
 
   func json(_ key: String) -> Any? {
-    guard let s = d?.string(forKey: key), let data = s.data(using: .utf8) else { return nil }
+    guard let s = d?.string(forKey: key) ?? shared?[key] as? String, let data = s.data(using: .utf8) else { return nil }
     return try? JSONSerialization.jsonObject(with: data)
+  }
+
+  var premium: Bool { d?.bool(forKey: "qm_w_premium") ?? (shared?["qm_w_premium"] as? Bool ?? false) }
+
+  /// 沒有內容可顯示時的提示，代碼用來判斷卡在哪：
+  /// W1＝讀不到 App 的資料（側載沒給共用權限）；W2＝可共用但 App 還沒存過；W3＝資料過期（超過 7 天沒開 App）。
+  var emptyText: String {
+    if d == nil && shared == nil { return "小工具讀不到 App 資料，請先開一次 App (W1)" }
+    if items.isEmpty { return "請先開一次 App (W2)" }
+    return (names["_empty"] ?? "打開 App 更新") + " (W3)"
   }
 
   var names: [String: String] { json("qm_w_names") as? [String: String] ?? [:] }
@@ -67,7 +83,6 @@ private func url(_ s: String?) -> URL? {
 }
 
 private func entry(_ store: Store, _ size: Int, at t: Date) -> QimenEntry {
-  let names = store.names
   let data = store.items
   let rows: [Row] = store.selected(size).prefix(size == 1 ? 3 : size == 2 ? 2 : 1).compactMap { key in
     guard let o = pick(data[key], t) else { return nil }
@@ -76,13 +91,13 @@ private func entry(_ store: Store, _ size: Int, at t: Date) -> QimenEntry {
                countdown: c.flatMap { $0 > t ? $0 : nil }, url: url(o["u"] as? String))
   }
   var board: [Cell]? = nil
-  if size == 2, store.d?.bool(forKey: "qm_w_premium") == true, let b = pick(store.board, t),
+  if size == 2, store.premium, let b = pick(store.board, t),
      let cells = b["c"] as? [String] {
     let hi = (b["h"] as? NSNumber)?.intValue ?? 0
     board = cells.enumerated().map { Cell(text: $0.element, hi: $0.offset + 1 == hi) }
   }
-  return QimenEntry(date: t, rows: rows, board: board, empty: names["_empty"] ?? "開啟 App 更新",
-                    boardLock: names["_boardLock"] ?? "")
+  return QimenEntry(date: t, rows: rows, board: board, empty: store.emptyText,
+                    boardLock: store.names["_boardLock"] ?? "")
 }
 
 struct Provider: TimelineProvider {
@@ -174,7 +189,7 @@ struct QimenWidgetView: View {
   @ViewBuilder
   func rows(big: Bool) -> some View {
     if entry.rows.isEmpty {
-      Text(entry.empty).font(.system(size: 15)).foregroundColor(muted)
+      Text(entry.empty).font(.system(size: 15)).foregroundColor(muted).minimumScaleFactor(0.7)
     }
     ForEach(Array(entry.rows.enumerated()), id: \.offset) { _, r in
       if let u = r.url, family != .systemSmall {
