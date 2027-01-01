@@ -1,0 +1,22 @@
+# 唯讀查詢（工作分支，不合併）：中文聽覺巡航在 Play 的版本狀態與簽章
+name: Play status check
+on:
+  push:
+    branches: [claude/play-status-check]
+    paths: ['.github/workflows/play_status_check.yml', 'tools/store/play_signing_check.py']
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      PKG: com.lclab.chineseaudio
+      PKGS: com.lclab.chineseaudio
+      VCS: '22,24'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q google-auth requests
+          python3 tools/store/play_review_status.py | tee /tmp/r.txt
+          echo "::notice title=狀態::$(grep REVIEW /tmp/r.txt | paste -sd~ | sed 's/~/%0A/g')"
+          python3 tools/store/play_signing_check.py
