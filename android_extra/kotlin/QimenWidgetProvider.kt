@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
@@ -40,6 +41,12 @@ open class QimenWidgetBase(private val size: Int) : HomeWidgetProvider() {
         QimenWidgetRender.scheduleNext(context, javaClass, widgetData)
     }
 
+    /** 調整大小後重畫：不顯示九宮盤的大尺寸依高度決定疏密。 */
+    override fun onAppWidgetOptionsChanged(context: Context, mgr: AppWidgetManager, id: Int, options: Bundle) {
+        super.onAppWidgetOptionsChanged(context, mgr, id, options)
+        if (size == QimenWidgetRender.LARGE) QimenWidgetRender.render(context, mgr, id, size)
+    }
+
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         super.onDeleted(context, appWidgetIds)
         QimenWidgetRender.removeConfig(context, appWidgetIds)
@@ -66,6 +73,9 @@ object QimenWidgetRender {
     val PREMIUM = setOf("pdir", "pcolor", "pday")
     private val MAX = intArrayOf(1, 3, 2)
     private const val LARGE_MAX_NO_BOARD = 6
+
+    /** 大尺寸低於這個高度時，5–6 項改用較小的字、單行，避免被切掉。 */
+    private const val COMPACT_DP = 320
     private val DEFAULTS = arrayOf("door", "door,next,color", "door,next")
     private val CLASSES = arrayOf(
         QimenWidgetProvider::class.java,
@@ -135,11 +145,13 @@ object QimenWidgetRender {
     }
 
     fun render(context: Context, mgr: AppWidgetManager, id: Int, size: Int, p: SharedPreferences = prefs(context)) {
-        mgr.updateAppWidget(id, build(context, id, size, p))
+        // 直向時的高度（dp）；桌面沒提供時為 0
+        val height = mgr.getAppWidgetOptions(id)?.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0) ?: 0
+        mgr.updateAppWidget(id, build(context, id, size, p, height))
     }
 
     /** 組出畫面（預覽截圖 tools/widget 也用這個）。 */
-    fun build(context: Context, id: Int, size: Int, p: SharedPreferences): RemoteViews {
+    fun build(context: Context, id: Int, size: Int, p: SharedPreferences, heightDp: Int = 0): RemoteViews {
         val now = System.currentTimeMillis()
         val pkg = context.packageName
         val names = json(p, "qm_w_names")
@@ -152,6 +164,7 @@ object QimenWidgetRender {
             else -> R.layout.qimen_widget
         }
         val grid = size == LARGE && !board
+        val compact = grid && items.size > 4 && heightDp in 1 until COMPACT_DP
         val rowLayout = when {
             size == SMALL -> R.layout.qimen_widget_row_big
             grid -> R.layout.qimen_widget_item
@@ -168,6 +181,11 @@ object QimenWidgetRender {
             val sub = o.optString("b")
             row.setTextViewText(R.id.qm_w_sub, sub)
             row.setViewVisibility(R.id.qm_w_sub, if (sub.isEmpty()) View.GONE else View.VISIBLE)
+            if (compact) {
+                row.setTextViewTextSize(R.id.qm_w_main, TypedValue.COMPLEX_UNIT_SP, 14f)
+                row.setInt(R.id.qm_w_main, "setMaxLines", if (sub.isEmpty()) 2 else 1)
+                row.setInt(R.id.qm_w_sub, "setMaxLines", 1)
+            }
             val c = o.optLong("c", 0L)
             if (c > now && Build.VERSION.SDK_INT >= 24) {
                 row.setChronometer(R.id.qm_w_cd, SystemClock.elapsedRealtime() + (c - now), names.optString("_left", "%s"), true)

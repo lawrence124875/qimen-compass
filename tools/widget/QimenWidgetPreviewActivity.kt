@@ -25,7 +25,7 @@ class QimenWidgetPreviewActivity : Activity() {
         )
         val root = FrameLayout(this).apply { setBackgroundColor(Color.GRAY) }
         val box = FrameLayout(this)
-        box.addView(QimenWidgetRender.build(this, 1, QimenWidgetRender.LARGE, p).apply(this, box))
+        box.addView(QimenWidgetRender.build(this, 1, QimenWidgetRender.LARGE, p, intent.getIntExtra("h", 380)).apply(this, box))
         root.addView(box, FrameLayout.LayoutParams(w, h, Gravity.CENTER))
         setContentView(root)
     }

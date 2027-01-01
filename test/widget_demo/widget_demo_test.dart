@@ -16,6 +16,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'qm_birth_date': '1988-02-04'});
     await AppSettings.instance.load();
     for (final lang in ['zh', 'de']) {
+      L10n.language = AppLanguages.resolve([Locale(lang)]);
       final d = await QimenHomeWidget.build(lookupAppLocalizations(Locale(lang)), premium: true, now: DateTime.now());
       File('build/widget_demo/$lang.json')
         ..createSync(recursive: true)

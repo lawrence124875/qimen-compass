@@ -214,15 +214,15 @@ struct QimenWidgetView: View {
   /// 不顯示九宮盤、4–6 項：排兩欄，單數時補一格空白對齊。
   var grid: some View {
     ForEach(Array(stride(from: 0, to: entry.rows.count, by: 2)), id: \.self) { i in
-      HStack(alignment: .center, spacing: 10) {
+      HStack(alignment: .top, spacing: 10) {
         item(entry.rows[i], big: false)
         if i + 1 < entry.rows.count {
           item(entry.rows[i + 1], big: false)
         } else {
-          Color.clear.frame(maxWidth: .infinity)
+          Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
         }
       }
-      .frame(maxHeight: .infinity)
+      .frame(maxHeight: .infinity, alignment: .top)
     }
   }
 
