@@ -1,0 +1,16 @@
+# 暫時：唯讀查英文 App 上線版本與 vitals 錯誤（工作分支）。
+name: Play track check
+on:
+  push:
+    branches: [claude/project-thread-hb0or8]
+    paths: ['tools/store/play_track_check.py', '.github/workflows/play_track_check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python3 tools/store/play_track_check.py
