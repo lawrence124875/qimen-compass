@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Średni (4×2)",
   "widgetSizeLarge": "Duży (4×4)",
   "widgetPin": "Dodaj do ekranu głównego",
-  "widgetBoard": "Mini wykres godzinowy dziewięciu pałaców (Premium, przypięty u góry)",
+  "widgetBoard": "Pokaż mini wykres godzinowy dziewięciu pałaców (Premium)",
   "widgetApplyAll": "Użyj tych ustawień dla wszystkich widżetów",
   "widgetApplied": "Zastosowano do wszystkich widżetów",
   "premiumUnlockFull": "Subskrybuj, aby zobaczyć wszystko",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Subskrybuj, aby zobaczyć trafność, porównanie rodzajów i poprzedni miesiąc",
   "reviewReminder": "Przypomnij 1. dnia o przeglądzie poprzedniego miesiąca",
   "reviewRemindTitle": "Jak zakończyły się sprawy z zeszłego miesiąca?",
-  "reviewRemindBody": "Poświęć minutę na wpisanie wyników i sprawdź, co było najtrafniejsze"
+  "reviewRemindBody": "Poświęć minutę na wpisanie wyników i sprawdź, co było najtrafniejsze",
+  "widgetBoardHint": "Z wykresem: maks. {a} pozycje. Bez wykresu: maks. {b}"
 }

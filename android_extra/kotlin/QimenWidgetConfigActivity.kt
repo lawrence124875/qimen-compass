@@ -16,7 +16,7 @@ import org.json.JSONObject
 
 /**
  * 小工具設定畫面：放小工具時（Android 11 以下）或長按小工具「重新設定」（Android 12 以上）開啟。
- * 依勾選順序決定顯示項目（小 1 項、中 3 項、大 2 項），小尺寸可設定點一下開出行訣。文字來自 App 存的 `qm_w_names`。
+ * 依勾選順序決定顯示項目（小 1 項、中 3 項、大 2 項，不顯示九宮盤時 6 項），小尺寸可設定點一下開出行訣。文字來自 App 存的 `qm_w_names`。
  */
 class QimenWidgetConfigActivity : Activity() {
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
@@ -41,8 +41,7 @@ class QimenWidgetConfigActivity : Activity() {
             JSONObject()
         }
         val size = QimenWidgetRender.sizeOf(this, widgetId)
-        val max = QimenWidgetRender.max(size)
-        val (items, tapTravel) = QimenWidgetRender.config(p, widgetId, size)
+        val (items, tapTravel, initialBoard) = QimenWidgetRender.config(p, widgetId, size)
         // App 還沒開過（沒有文字與資料）：用預設內容放上去
         if (names.length() == 0) {
             QimenWidgetRender.updateOne(this, widgetId)
@@ -51,6 +50,7 @@ class QimenWidgetConfigActivity : Activity() {
             return
         }
         selected.addAll(items)
+        var board = initialBoard
         val premium = p.getBoolean("qm_w_premium", false)
 
         fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -64,18 +64,35 @@ class QimenWidgetConfigActivity : Activity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             setTextColor(gold)
         })
-        col.addView(TextView(this).apply {
-            text = names.optString("_hint$size")
+        fun hintText() = names.optString(if (size == QimenWidgetRender.LARGE && !board) "_hint2b" else "_hint$size")
+        val hint = TextView(this).apply {
+            text = hintText()
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setPadding(0, dp(4), 0, dp(8))
-        })
+        }
+        col.addView(hint)
+        // App 更新後還沒開過時沒有這段文字，先不列出
+        if (size == QimenWidgetRender.LARGE && names.has("_board")) {
+            col.addView(CheckBox(this).apply {
+                text = names.optString("_board")
+                isChecked = board
+                setTextColor(gold)
+                setOnCheckedChangeListener { _, on ->
+                    board = on
+                    val m = QimenWidgetRender.max(size, on)
+                    while (selected.size > m) selected.removeAt(selected.size - 1)
+                    hint.text = hintText()
+                    refresh(names, premium)
+                }
+            })
+        }
         for (item in QimenWidgetRender.ITEMS) {
             val box = CheckBox(this).apply {
                 isChecked = item in selected
                 setOnCheckedChangeListener { _, on ->
                     if (updating) return@setOnCheckedChangeListener
                     if (on) {
-                        if (selected.size >= max) selected.removeAt(0)
+                        if (selected.size >= QimenWidgetRender.max(size, board)) selected.removeAt(0)
                         selected.add(item)
                     } else {
                         selected.remove(item)
@@ -98,7 +115,7 @@ class QimenWidgetConfigActivity : Activity() {
         col.addView(Button(this).apply {
             text = names.optString("_done", "OK")
             setOnClickListener {
-                QimenWidgetRender.saveConfig(this@QimenWidgetConfigActivity, widgetId, selected.toList(), tap)
+                QimenWidgetRender.saveConfig(this@QimenWidgetConfigActivity, widgetId, selected.toList(), tap, board)
                 QimenWidgetRender.updateOne(this@QimenWidgetConfigActivity, widgetId)
                 setResult(RESULT_OK, result)
                 finish()

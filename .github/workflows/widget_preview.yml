@@ -1,0 +1,97 @@
+name: Widget preview
+
+# 改 Android 小工具版面時，在模擬器畫出大（4×4）小工具各種組合並截圖，推到 widget-preview 分支檢查版面。
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'android_extra/res/layout/qimen_widget*'
+      - 'android_extra/kotlin/QimenWidgetProvider.kt'
+      - 'tools/widget/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: widget-preview
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.47.9'
+          cache: true
+
+      - name: 取得 App 內容（qimen-content/app）
+        uses: actions/checkout@v5
+        with:
+          repository: lawrence124875/qimen-content
+          token: ${{ secrets.BUILDS_REPO_TOKEN }}
+          path: _content
+          sparse-checkout: app
+
+      - name: 複製內容、字型子集
+        run: |
+          mkdir -p assets/content
+          cp -r _content/app/. assets/content/ && rm -rf _content
+          pip install --quiet fonttools
+          python3 scripts/build_fonts.py
+
+      - name: 產生小工具資料
+        env:
+          TZ: Asia/Taipei
+        run: |
+          flutter pub get
+          flutter test test/widget_demo --dart-define=WIDGET_DEMO=true --reporter expanded
+          ls build/widget_demo
+
+      - name: 建置預覽 APK
+        run: |
+          cp -r build/widget_demo /tmp/demo
+          flutter create --platforms=android --project-name=qimen_compass --org com.lclab .
+          rm -f test/widget_test.dart
+          bash scripts/patch_android.sh
+          bash scripts/patch_wear.sh
+          cp tools/widget/QimenWidgetPreviewActivity.kt android/app/src/main/kotlin/com/lclab/qimen_compass/
+          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/assets/demo && cp /tmp/demo/*.json android/app/src/main/assets/demo/
+          flutter build apk --debug --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-debug.apk /tmp/widget.apk
+
+      - name: 啟用 KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: 模擬器截圖
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash tools/widget/shots.sh
+
+      - name: 推到 widget-preview 分支
+        run: |
+          mkdir /tmp/out && cp widget_shots/*.png /tmp/out/ && cd /tmp/out
+          git init -q -b widget-preview
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "widget preview ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" widget-preview

@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Orta (4×2)",
   "widgetSizeLarge": "Büyük (4×4)",
   "widgetPin": "Ana ekrana ekle",
-  "widgetBoard": "Mini dokuz saray saat haritası (Premium, üstte sabit)",
+  "widgetBoard": "Mini dokuz saray saat haritasını göster (Premium)",
   "widgetApplyAll": "Bu ayarları tüm widget'larda kullan",
   "widgetApplied": "Tüm widget'lara uygulandı",
   "premiumUnlockFull": "Tümünü görmek için abone olun",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Tutma oranı, türlere göre karşılaştırma ve önceki ay için abone olun",
   "reviewReminder": "Ayın 1'inde önceki ayı değerlendirmemi hatırlat",
   "reviewRemindTitle": "Geçen ayki kayıtlar nasıl sonuçlandı?",
-  "reviewRemindBody": "Bir dakikanızı ayırıp sonuçları girin, en çok hangi türün tuttuğunu görün"
+  "reviewRemindBody": "Bir dakikanızı ayırıp sonuçları girin, en çok hangi türün tuttuğunu görün",
+  "widgetBoardHint": "Harita açıkken en fazla {a} öğe, kapalıyken en fazla {b}"
 }

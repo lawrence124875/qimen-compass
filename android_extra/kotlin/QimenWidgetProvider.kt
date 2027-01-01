@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
@@ -25,7 +26,7 @@ class QimenWidgetProvider : QimenWidgetBase(QimenWidgetRender.SMALL)
 /** 中（4×2）：最多 3 項並排＋出行訣按鈕。 */
 class QimenWidgetMediumProvider : QimenWidgetBase(QimenWidgetRender.MEDIUM)
 
-/** 大（4×4）：迷你九宮時盤（訂閱）＋最多 2 項＋出行訣按鈕。 */
+/** 大（4×4）：迷你九宮時盤（訂閱）＋最多 2 項，或不顯示九宮盤、最多 6 項；＋出行訣按鈕。 */
 class QimenWidgetLargeProvider : QimenWidgetBase(QimenWidgetRender.LARGE)
 
 open class QimenWidgetBase(private val size: Int) : HomeWidgetProvider() {
@@ -64,6 +65,7 @@ object QimenWidgetRender {
     val ITEMS = listOf("door", "next", "color", "almanac", "msg", "term", "pdir", "pcolor", "pday")
     val PREMIUM = setOf("pdir", "pcolor", "pday")
     private val MAX = intArrayOf(1, 3, 2)
+    private const val LARGE_MAX_NO_BOARD = 6
     private val DEFAULTS = arrayOf("door", "door,next,color", "door,next")
     private val CLASSES = arrayOf(
         QimenWidgetProvider::class.java,
@@ -75,7 +77,10 @@ object QimenWidgetRender {
         R.id.qm_w_p6, R.id.qm_w_p7, R.id.qm_w_p8, R.id.qm_w_p9,
     )
 
-    fun max(size: Int) = MAX[size]
+    /** 一個小工具的設定：項目、點一下開出行訣、大尺寸是否顯示九宮盤。 */
+    data class Config(val items: List<String>, val tapTravel: Boolean, val board: Boolean)
+
+    fun max(size: Int, board: Boolean) = if (size == LARGE && !board) LARGE_MAX_NO_BOARD else MAX[size]
 
     fun prefs(context: Context): SharedPreferences = HomeWidgetPlugin.getData(context)
 
@@ -91,22 +96,21 @@ object QimenWidgetRender {
             JSONObject()
         }
 
-    /** 這個小工具要顯示的項目與「點一下開出行訣」。 */
-    fun config(p: SharedPreferences, id: Int, size: Int): Pair<List<String>, Boolean> {
+    /** 這個小工具的設定；自己改過的（舊版沒有 `b`）一律照舊顯示九宮盤，沒改過的跟 App 的預設。 */
+    fun config(p: SharedPreferences, id: Int, size: Int): Config {
         val own = json(p, "qm_w_cfg").optJSONObject(id.toString())
-        val list = if (own != null && own.has("i")) {
-            own.optString("i")
-        } else {
-            json(p, "qm_w_def").optString(size.toString(), DEFAULTS[size])
-        }
-        val items = list.split(',').filter { it in ITEMS }.distinct().take(MAX[size])
-        return items to (own?.optBoolean("t", false) ?: false)
+        val def = json(p, "qm_w_def")
+        val custom = own != null && own.has("i")
+        val list = if (custom) own!!.optString("i") else def.optString(size.toString(), DEFAULTS[size])
+        val board = size == LARGE && (if (custom) own!!.optBoolean("b", true) else def.optString("board", "1") != "0")
+        val items = list.split(',').filter { it in ITEMS }.distinct().take(max(size, board))
+        return Config(items, own?.optBoolean("t", false) ?: false, board)
     }
 
-    fun saveConfig(context: Context, id: Int, items: List<String>, tapTravel: Boolean) {
+    fun saveConfig(context: Context, id: Int, items: List<String>, tapTravel: Boolean, board: Boolean) {
         val p = prefs(context)
         val all = json(p, "qm_w_cfg")
-        all.put(id.toString(), JSONObject().put("i", items.joinToString(",")).put("t", tapTravel))
+        all.put(id.toString(), JSONObject().put("i", items.joinToString(",")).put("t", tapTravel).put("b", board))
         p.edit().putString("qm_w_cfg", all.toString()).apply()
     }
 
@@ -131,21 +135,31 @@ object QimenWidgetRender {
     }
 
     fun render(context: Context, mgr: AppWidgetManager, id: Int, size: Int, p: SharedPreferences = prefs(context)) {
+        mgr.updateAppWidget(id, build(context, id, size, p))
+    }
+
+    /** 組出畫面（預覽截圖 tools/widget 也用這個）。 */
+    fun build(context: Context, id: Int, size: Int, p: SharedPreferences): RemoteViews {
         val now = System.currentTimeMillis()
         val pkg = context.packageName
         val names = json(p, "qm_w_names")
         val empty = names.optString("_empty", p.getString("qm_widget_empty", null) ?: context.getString(R.string.qm_widget_loading))
         val data = json(p, "qm_w_items")
-        val (items, tapTravel) = config(p, id, size)
+        val (items, tapTravel, board) = config(p, id, size)
         val layout = when (size) {
             MEDIUM -> R.layout.qimen_widget_m
-            LARGE -> R.layout.qimen_widget_l
+            LARGE -> if (board) R.layout.qimen_widget_l else R.layout.qimen_widget_l_items
             else -> R.layout.qimen_widget
         }
-        val rowLayout = if (size == SMALL) R.layout.qimen_widget_row_big else R.layout.qimen_widget_col
+        val grid = size == LARGE && !board
+        val rowLayout = when {
+            size == SMALL -> R.layout.qimen_widget_row_big
+            grid -> R.layout.qimen_widget_item
+            else -> R.layout.qimen_widget_col
+        }
         val views = RemoteViews(pkg, layout)
         views.removeAllViews(R.id.qm_w_rows)
-        var shown = 0
+        val cells = mutableListOf<RemoteViews>()
         for (item in items) {
             val o = pick(data.optJSONArray(item), now) ?: continue
             val row = RemoteViews(pkg, rowLayout)
@@ -164,17 +178,17 @@ object QimenWidgetRender {
             }
             val u = o.optString("u")
             if (u.isNotEmpty()) row.setOnClickPendingIntent(R.id.qm_w_row, launch(context, u))
-            views.addView(R.id.qm_w_rows, row)
-            shown++
+            cells.add(row)
         }
-        if (shown == 0 && !(size == LARGE && items.isEmpty())) {
+        if (cells.isEmpty() && !(board && items.isEmpty())) {
             val row = RemoteViews(pkg, rowLayout)
             row.setTextViewText(R.id.qm_w_label, "")
             row.setTextViewText(R.id.qm_w_main, empty)
             row.setViewVisibility(R.id.qm_w_sub, View.GONE)
             row.setViewVisibility(R.id.qm_w_cd, View.GONE)
-            views.addView(R.id.qm_w_rows, row)
+            cells.add(row)
         }
+        if (grid) addGrid(pkg, views, cells) else for (c in cells) views.addView(R.id.qm_w_rows, c)
         views.setOnClickPendingIntent(
             R.id.qm_widget_root,
             launch(context, if (tapTravel) "qimen://travel" else "qimen://open"),
@@ -183,8 +197,27 @@ object QimenWidgetRender {
             views.setTextViewText(R.id.qm_w_travel, names.optString("_travel", "出行訣"))
             views.setOnClickPendingIntent(R.id.qm_w_travel, launch(context, "qimen://travel"))
         }
-        if (size == LARGE) renderBoard(context, views, p, names, now)
-        mgr.updateAppWidget(id, views)
+        if (board) renderBoard(context, views, p, names, now)
+        return views
+    }
+
+    /** 不顯示九宮盤的大尺寸：3 項以內一欄、字放大；4–6 項排兩欄，單數時補一格空白對齊。 */
+    private fun addGrid(pkg: String, views: RemoteViews, cells: List<RemoteViews>) {
+        val cols = if (cells.size <= 3) 1 else 2
+        for (group in cells.chunked(cols)) {
+            val line = RemoteViews(pkg, R.layout.qimen_widget_line)
+            line.removeAllViews(R.id.qm_w_line)
+            for (c in group) {
+                if (cols == 1) c.setTextViewTextSize(R.id.qm_w_main, TypedValue.COMPLEX_UNIT_SP, 20f)
+                line.addView(R.id.qm_w_line, c)
+            }
+            if (group.size < cols) {
+                val blank = RemoteViews(pkg, R.layout.qimen_widget_item)
+                blank.setViewVisibility(R.id.qm_w_row, View.INVISIBLE)
+                line.addView(R.id.qm_w_line, blank)
+            }
+            views.addView(R.id.qm_w_rows, line)
+        }
     }
 
     private fun renderBoard(context: Context, views: RemoteViews, p: SharedPreferences, names: JSONObject, now: Long) {

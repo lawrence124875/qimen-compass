@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Sedang (4×2)",
   "widgetSizeLarge": "Besar (4×4)",
   "widgetPin": "Tambah ke layar utama",
-  "widgetBoard": "Bagan jam sembilan istana mini (Premium, tetap di atas)",
+  "widgetBoard": "Tampilkan bagan jam sembilan istana mini (Premium)",
   "widgetApplyAll": "Pakai pengaturan ini di semua widget",
   "widgetApplied": "Diterapkan ke semua widget",
   "premiumUnlockFull": "Berlangganan untuk melihat semuanya",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Berlangganan untuk melihat tingkat kesesuaian, perbandingan jenis, dan angka bulan lalu",
   "reviewReminder": "Ingatkan saya tiap tanggal 1 untuk meninjau bulan lalu",
   "reviewRemindTitle": "Bagaimana hasil catatan bulan lalu?",
-  "reviewRemindBody": "Luangkan satu menit untuk mengisi hasil dan lihat jenis mana yang paling sesuai"
+  "reviewRemindBody": "Luangkan satu menit untuk mengisi hasil dan lihat jenis mana yang paling sesuai",
+  "widgetBoardHint": "Dengan bagan: maks. {a} item. Tanpa bagan: maks. {b}"
 }

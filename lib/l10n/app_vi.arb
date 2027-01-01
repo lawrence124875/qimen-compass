@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Vừa (4×2)",
   "widgetSizeLarge": "Lớn (4×4)",
   "widgetPin": "Thêm vào màn hình chính",
-  "widgetBoard": "Bàn giờ cửu cung thu nhỏ (Premium, cố định phía trên)",
+  "widgetBoard": "Hiện bàn giờ cửu cung thu nhỏ (Premium)",
   "widgetApplyAll": "Dùng cài đặt này cho mọi tiện ích",
   "widgetApplied": "Đã áp dụng cho mọi tiện ích",
   "premiumUnlockFull": "Đăng ký để xem đầy đủ",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Đăng ký để xem tỷ lệ khớp, so sánh từng loại và đối chiếu tháng trước",
   "reviewReminder": "Nhắc tôi nhìn lại tháng trước vào ngày 1",
   "reviewRemindTitle": "Những ghi chép tháng trước ra sao rồi?",
-  "reviewRemindBody": "Dành một phút ghi kết quả để xem loại nào khớp nhất"
+  "reviewRemindBody": "Dành một phút ghi kết quả để xem loại nào khớp nhất",
+  "widgetBoardHint": "Có bàn: tối đa {a} mục. Không có bàn: tối đa {b} mục"
 }

@@ -17,13 +17,19 @@ class WidgetSettingsPage extends StatefulWidget {
 
 class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
   Map<WidgetSize, List<WidgetItem>>? _d;
+  bool _board = true;
   bool _canPin = false;
 
   @override
   void initState() {
     super.initState();
     QimenHomeWidget.defaults().then((d) {
-      if (mounted) setState(() => _d = {for (final e in d.entries) e.key: [...e.value]});
+      if (mounted) {
+        setState(() {
+          _d = {for (final e in d.items.entries) e.key: [...e.value]};
+          _board = d.board;
+        });
+      }
     });
     HomeWidget.isRequestPinWidgetSupported().then((v) {
       if (mounted) setState(() => _canPin = v ?? false);
@@ -34,13 +40,24 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
     final list = _d![s]!;
     setState(() {
       if (on) {
-        if (list.length >= s.max) list.removeAt(0);
+        if (list.length >= s.maxItems(board: _board)) list.removeAt(0);
         list.add(i);
       } else {
         list.remove(i);
       }
     });
-    QimenHomeWidget.saveDefaults(_d!);
+    QimenHomeWidget.saveDefaults(_d!, board: _board);
+  }
+
+  /// 大尺寸顯示／不顯示九宮盤；改回顯示時只留前 2 項。
+  void _toggleBoard(bool on) {
+    final list = _d![WidgetSize.large]!;
+    setState(() {
+      _board = on;
+      final max = WidgetSize.large.maxItems(board: on);
+      if (list.length > max) list.removeRange(max, list.length);
+    });
+    QimenHomeWidget.saveDefaults(_d!, board: _board);
   }
 
   String _sizeTitle(AppLocalizations l, WidgetSize s) => switch (s) {
@@ -72,7 +89,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       ListTile(
                         title: Text(_sizeTitle(l, s), style: text.titleMedium),
-                        subtitle: Text(l.widgetPickHint(s.max)),
+                        subtitle: Text(l.widgetPickHint(s.maxItems(board: _board))),
                         trailing: _canPin
                             ? TextButton.icon(
                                 icon: const Icon(Icons.add_to_home_screen, size: 18),
@@ -82,10 +99,13 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                             : null,
                       ),
                       if (s == WidgetSize.large)
-                        ListTile(
+                        SwitchListTile(
                           dense: true,
-                          leading: Icon(premium ? Icons.grid_view_rounded : Icons.lock_outline, color: qm.primary),
+                          value: _board,
+                          onChanged: _toggleBoard,
+                          secondary: Icon(premium ? Icons.grid_view_rounded : Icons.lock_outline, color: qm.primary),
                           title: Text(l.widgetBoard),
+                          subtitle: Text(l.widgetBoardHint(WidgetSize.large.max, WidgetSize.largeMaxNoBoard)),
                         ),
                       for (final i in WidgetItem.values)
                         CheckboxListTile(
@@ -103,7 +123,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                 icon: const Icon(Icons.sync),
                 label: Text(l.widgetApplyAll),
                 onPressed: () async {
-                  await QimenHomeWidget.saveDefaults(d, resetCustom: true);
+                  await QimenHomeWidget.saveDefaults(d, board: _board, resetCustom: true);
                   if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.widgetApplied)));
                 },
               ),

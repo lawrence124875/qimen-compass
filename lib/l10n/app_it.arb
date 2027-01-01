@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Medio (4×2)",
   "widgetSizeLarge": "Grande (4×4)",
   "widgetPin": "Aggiungi alla schermata Home",
-  "widgetBoard": "Mini carta oraria dei nove palazzi (Premium, fissa in alto)",
+  "widgetBoard": "Mostra la mini carta oraria dei nove palazzi (Premium)",
   "widgetApplyAll": "Usa queste impostazioni per tutti i widget",
   "widgetApplied": "Applicato a tutti i widget",
   "premiumUnlockFull": "Abbonati per vedere tutto",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Abbonati per vedere il tasso di corrispondenza, il confronto per tipo e il mese precedente",
   "reviewReminder": "Ricordami il giorno 1 di rivedere il mese precedente",
   "reviewRemindTitle": "Com'è andata con le registrazioni del mese scorso?",
-  "reviewRemindBody": "Prenditi un minuto per annotare gli esiti e scopri quale tipo ha corrisposto di più"
+  "reviewRemindBody": "Prenditi un minuto per annotare gli esiti e scopri quale tipo ha corrisposto di più",
+  "widgetBoardHint": "Con la carta: fino a {a} elementi. Senza: fino a {b}"
 }

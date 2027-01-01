@@ -1514,7 +1514,7 @@
   "widgetSizeMedium": "中（4×2）",
   "widgetSizeLarge": "大（4×4）",
   "widgetPin": "加到桌面",
-  "widgetBoard": "迷你九宮時盤（訂閱，固定在上方）",
+  "widgetBoard": "顯示迷你九宮時盤（訂閱）",
   "widgetApplyAll": "全部小工具改用這裡的設定",
   "widgetApplied": "已套用到所有小工具",
   "premiumUnlockFull": "訂閱看完整內容",
@@ -2564,5 +2564,16 @@
   "reviewLocked": "訂閱看符合率、各類比較與上月對照",
   "reviewReminder": "每月 1 日提醒我回顧上個月",
   "reviewRemindTitle": "上個月的紀錄，後來如何？",
-  "reviewRemindBody": "花一分鐘補上結果，看看哪一類最符合"
+  "reviewRemindBody": "花一分鐘補上結果，看看哪一類最符合",
+  "widgetBoardHint": "顯示盤面可再選 {a} 項；不顯示盤面可選 {b} 項",
+  "@widgetBoardHint": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  }
 }

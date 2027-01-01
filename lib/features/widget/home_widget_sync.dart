@@ -33,7 +33,7 @@ enum WidgetItem {
   static WidgetItem? byName(String s) => WidgetItem.values.where((e) => e.name == s).firstOrNull;
 }
 
-/// 小工具尺寸：小 2×1（1 項）、中 4×2（最多 3 項）、大 4×4（九宮盤＋最多 2 項，九宮盤訂閱）。
+/// 小工具尺寸：小 2×1（1 項）、中 4×2（最多 3 項）、大 4×4（九宮盤＋最多 2 項；不顯示九宮盤時最多 6 項。九宮盤訂閱）。
 enum WidgetSize {
   small(1, [WidgetItem.door], 'com.lclab.qimen_compass.QimenWidgetProvider'),
   medium(3, [WidgetItem.door, WidgetItem.next, WidgetItem.color], 'com.lclab.qimen_compass.QimenWidgetMediumProvider'),
@@ -44,6 +44,12 @@ enum WidgetSize {
   final int max;
   final List<WidgetItem> defaults;
   final String androidName;
+
+  /// 大尺寸不顯示九宮盤時可選的項數。
+  static const largeMaxNoBoard = 6;
+
+  /// 可選項數；[board]＝大尺寸是否顯示九宮盤（其他尺寸不受影響）。
+  int maxItems({required bool board}) => this == large && !board ? largeMaxNoBoard : max;
 }
 
 String widgetItemName(AppLocalizations l, WidgetItem i) => switch (i) {
@@ -64,7 +70,7 @@ String widgetItemName(AppLocalizations l, WidgetItem i) => switch (i) {
 /// 存到 home_widget 的鍵：
 /// - `qm_w_items`：{項目: [{s, e, t 標題, m 主文, b 副文?, c 倒數目標 ms?, u 點擊網址?}]}
 /// - `qm_w_board`：[{s, e, c: 1–9 宮文字, h: 吉門宮, g: 是否吉}]（訂閱才有）
-/// - `qm_w_premium`、`qm_w_names`（原生設定畫面用的文字）、`qm_w_def`（各尺寸預設項目）、`qm_w_cfg`（各小工具自訂，原生端寫）
+/// - `qm_w_premium`、`qm_w_names`（原生設定畫面用的文字）、`qm_w_def`（各尺寸預設項目，`board` 為 0＝大尺寸不顯示九宮盤）、`qm_w_cfg`（各小工具自訂，原生端寫）
 class QimenHomeWidget {
   QimenHomeWidget._();
 
@@ -136,26 +142,40 @@ class QimenHomeWidget {
     }
   }
 
-  /// 各尺寸預設項目（設定頁存的；沒存過用 [WidgetSize.defaults]）。
-  static Future<Map<WidgetSize, List<WidgetItem>>> defaults() async {
-    Map<String, dynamic> m = const {};
+  /// 各尺寸預設項目（設定頁存的；沒存過用 [WidgetSize.defaults]）與大尺寸是否顯示九宮盤（預設顯示）。
+  static Future<({Map<WidgetSize, List<WidgetItem>> items, bool board})> defaults() async {
+    String? raw;
     try {
       await ensureGroup();
-      m = jsonDecode(await HomeWidget.getWidgetData<String>('qm_w_def') ?? '{}') as Map<String, dynamic>;
+      raw = await HomeWidget.getWidgetData<String>('qm_w_def');
     } catch (_) {}
-    return {
+    return decodeDefaults(raw);
+  }
+
+  static ({Map<WidgetSize, List<WidgetItem>> items, bool board}) decodeDefaults(String? raw) {
+    Map<String, dynamic> m = const {};
+    try {
+      m = jsonDecode(raw ?? '{}') as Map<String, dynamic>;
+    } catch (_) {}
+    final items = {
       for (final s in WidgetSize.values)
         s: m['${s.index}'] is String
             ? (m['${s.index}'] as String).split(',').map(WidgetItem.byName).whereType<WidgetItem>().toList()
             : s.defaults,
     };
+    return (items: items, board: m['board'] != '0');
   }
 
+  /// 值一律用字串：iOS 端以 [String: String] 解讀。
+  static String encodeDefaults(Map<WidgetSize, List<WidgetItem>> d, {required bool board}) => jsonEncode({
+        for (final e in d.entries) '${e.key.index}': e.value.map((x) => x.name).join(','),
+        'board': board ? '1' : '0',
+      });
+
   /// 存預設項目；[resetCustom] 時清掉各小工具自己的設定（全部改用預設）。
-  static Future<void> saveDefaults(Map<WidgetSize, List<WidgetItem>> d, {bool resetCustom = false}) async {
+  static Future<void> saveDefaults(Map<WidgetSize, List<WidgetItem>> d, {required bool board, bool resetCustom = false}) async {
     await ensureGroup();
-    await HomeWidget.saveWidgetData<String>(
-        'qm_w_def', jsonEncode({for (final e in d.entries) '${e.key.index}': e.value.map((x) => x.name).join(',')}));
+    await HomeWidget.saveWidgetData<String>('qm_w_def', encodeDefaults(d, board: board));
     if (resetCustom) await HomeWidget.saveWidgetData<String>('qm_w_cfg', '{}');
     await refresh();
   }
@@ -338,6 +358,8 @@ class QimenHomeWidget {
       '_hint0': l.widgetPickHint(WidgetSize.small.max),
       '_hint1': l.widgetPickHint(WidgetSize.medium.max),
       '_hint2': l.widgetPickHint(WidgetSize.large.max),
+      '_hint2b': l.widgetPickHint(WidgetSize.largeMaxNoBoard),
+      '_board': l.widgetBoard,
       '_tap': l.widgetTapTravel,
       '_lock': l.widgetLockedShort,
       '_done': l.ok,

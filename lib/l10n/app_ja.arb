@@ -686,7 +686,7 @@
   "widgetSizeMedium": "中（4×2）",
   "widgetSizeLarge": "大（4×4）",
   "widgetPin": "ホーム画面に追加",
-  "widgetBoard": "ミニ九宮時盤（プレミアム、上部に固定）",
+  "widgetBoard": "ミニ九宮時盤を表示（プレミアム）",
   "widgetApplyAll": "すべてのウィジェットにこの設定を適用",
   "widgetApplied": "すべてのウィジェットに適用しました",
   "premiumUnlockFull": "購読してすべて見る",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "購読で一致率、種類別の比較、前月との対照を表示",
   "reviewReminder": "毎月1日に前の月の振り返りを通知",
   "reviewRemindTitle": "先月の記録、その後どうなりましたか？",
-  "reviewRemindBody": "1分で結果を記入して、どの種類が最も一致したか見てみましょう"
+  "reviewRemindBody": "1分で結果を記入して、どの種類が最も一致したか見てみましょう",
+  "widgetBoardHint": "盤を表示すると{a}項目まで、表示しないと{b}項目まで選べます"
 }
