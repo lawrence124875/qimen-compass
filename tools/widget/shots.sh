@@ -28,9 +28,14 @@ for n in 1 2; do
   adb shell am force-stop $PKG
   timeout 60 adb shell am start -W -n $PKG/com.lclab.qimen_compass.MainActivity --ez enable-software-rendering true
   sleep 12
+  if [ $n = 2 ]; then for _ in 1 2 3 4 5 6; do adb shell input swipe 500 1800 500 300 150; done; sleep 2; fi
   adb exec-out screencap -p > "widget_shots/probe$n.png"
   host host$n
 done
+id=$(adb shell dumpsys appwidget | grep -A3 "hostId=7\|hostId:7" | grep -oE "id=[0-9]+" | head -1 | cut -d= -f2 || true)
+timeout 60 adb shell am start -W -n $PKG/com.lclab.qimen_compass.QimenWidgetConfigActivity --ei appWidgetId "${id:-3}"
+sleep 2
+adb exec-out screencap -p > widget_shots/config.png
 adb logcat -d | grep -iE "AndroidRuntime|flutter|AppWidget" | tail -40
 
 shot board2 zh true 330 380 door,next

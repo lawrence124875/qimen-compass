@@ -1,108 +1,108 @@
 <zh-TW>
-奇門羅盤 1.14.0：
+奇門羅盤 1.14.1：
 • 大型桌面小工具可關掉九宮盤，改選最多 6 項資訊
 • 「我的」新增年度運勢報告固定入口，首頁卡片改為可收折
-• 改善 App 更新後桌面小工具空白的問題
+• 「桌面小工具」設定頁可直接修改已放在桌面的小工具，套用設定更可靠
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.14.0：
+奇门罗盘 1.14.1：
 • 大型桌面小工具可关掉九宫盘，改选最多 6 项信息
 • “我的”新增年度运势报告固定入口，首页卡片改为可收折
-• 改善 App 更新后桌面小工具空白的问题
+• “桌面小工具”设置页可直接修改已放在桌面的小工具，应用设置更可靠
 </zh-CN>
 <en-US>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Large home screen widget: hide the chart and show up to 6 items instead
 • Annual Report now has a permanent entry under Me, and its home card can be collapsed
-• Home screen widgets are less likely to go blank after an app update
+• Change widgets already on your home screen from the widget settings page; applying settings is more reliable
 </en-US>
 <ja-JP>
-奇門コンパス 1.14.0：
+奇門コンパス 1.14.1：
 • 大サイズのウィジェットで盤を非表示にし、最大6項目を表示できるようになりました
 • 「マイページ」から年間運勢レポートをいつでも開けます。ホームのカードは折りたたみ可能に
-• アプリ更新後にウィジェットが空白になる問題を改善
+• 配置済みのウィジェットを設定ページから直接変更でき、設定の反映もより確実に
 </ja-JP>
 <ko-KR>
-기문 나침반 1.14.0:
+기문 나침반 1.14.1:
 • 큰 홈 화면 위젯에서 반을 숨기고 최대 6개 항목을 표시할 수 있습니다
 • ‘내 정보’에서 연간 운세 리포트를 언제든 열 수 있고 홈 카드는 접을 수 있습니다
-• 앱 업데이트 후 위젯이 비어 보이는 문제 개선
+• 홈 화면에 둔 위젯을 설정 페이지에서 바로 바꿀 수 있고 설정 적용이 더 안정적입니다
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.14.0:
+La bàn Kỳ Môn 1.14.1:
 • Tiện ích cỡ lớn: có thể ẩn bàn cửu cung và hiện tối đa 6 mục
 • Báo cáo vận năm có lối vào cố định trong mục Của tôi, thẻ ở trang chính có thể thu gọn
-• Giảm tình trạng tiện ích bị trống sau khi cập nhật ứng dụng
+• Đổi tiện ích đã đặt ngay trong trang cài đặt tiện ích; áp dụng cài đặt ổn định hơn
 </vi>
 <es-ES>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Widget grande: oculta la carta y muestra hasta 6 elementos
 • El informe anual tiene acceso fijo en Yo y su tarjeta de inicio se puede plegar
-• Los widgets se quedan en blanco con menos frecuencia tras actualizar la app
+• Cambia los widgets ya colocados desde la página de ajustes; los cambios se aplican con más fiabilidad
 </es-ES>
 <es-US>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Widget grande: oculta la carta y muestra hasta 6 elementos
 • El informe anual tiene acceso fijo en Yo y su tarjeta de inicio se puede plegar
-• Los widgets se quedan en blanco con menos frecuencia tras actualizar la app
+• Cambia los widgets ya colocados desde la página de ajustes; los cambios se aplican con más fiabilidad
 </es-US>
 <pt-BR>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Widget grande: oculte o mapa e mostre até 6 itens
 • O relatório anual tem acesso fixo em Eu e o cartão inicial pode ser recolhido
-• Os widgets ficam em branco com menos frequência após atualizar o app
+• Altere os widgets já colocados na página de configurações; a aplicação ficou mais confiável
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Widget grande: oculte o mapa e mostre até 6 itens
 • O relatório anual tem acesso fixo em Eu e o cartão inicial pode ser recolhido
-• Os widgets ficam em branco com menos frequência após atualizar a app
+• Altere os widgets já colocados na página de definições; a aplicação ficou mais fiável
 </pt-PT>
 <id>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • Widget besar: sembunyikan bagan dan tampilkan hingga 6 item
 • Laporan Tahunan kini selalu ada di menu Saya, dan kartunya di beranda bisa diciutkan
-• Widget lebih jarang kosong setelah aplikasi diperbarui
+• Ubah widget yang sudah terpasang dari halaman pengaturan widget; penerapan lebih andal
 </id>
 <th>
-Qimen Compass 1.14.0:
+Qimen Compass 1.14.1:
 • วิดเจ็ตขนาดใหญ่: ซ่อนผังแล้วแสดงข้อมูลได้สูงสุด 6 รายการ
 • เปิดรายงานดวงประจำปีได้ตลอดจากเมนูของฉัน และพับการ์ดในหน้าแรกได้
-• ลดปัญหาวิดเจ็ตว่างเปล่าหลังอัปเดตแอป
+• เปลี่ยนวิดเจ็ตที่วางไว้แล้วได้จากหน้าตั้งค่าวิดเจ็ต และการใช้การตั้งค่าเสถียรขึ้น
 </th>
 <ar>
-بوصلة تشيمن 1.14.0:
+بوصلة تشيمن 1.14.1:
 • الأداة الكبيرة: يمكن إخفاء المخطط وعرض ما يصل إلى 6 عناصر
 • التقرير السنوي متاح دائمًا ضمن حسابي، ويمكن طي بطاقته في الصفحة الرئيسية
-• تقليل ظهور الأدوات فارغة بعد تحديث التطبيق
+• غيّر الأدوات الموضوعة من صفحة إعدادات الأدوات، مع تطبيق أكثر موثوقية للإعدادات
 </ar>
 <fr-FR>
-Boussole Qimen 1.14.0 :
+Boussole Qimen 1.14.1 :
 • Grand widget : masquez la carte et affichez jusqu'à 6 éléments
 • Le rapport annuel est toujours accessible dans Moi et sa carte d'accueil peut être repliée
-• Les widgets restent moins souvent vides après une mise à jour
+• Modifiez les widgets déjà placés depuis la page de réglages ; les réglages s’appliquent plus fiablement
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.14.0:
+Bussola Qimen 1.14.1:
 • Widget grande: nascondi la carta e mostra fino a 6 elementi
 • Il rapporto annuale è sempre disponibile in Io e la sua scheda iniziale si può comprimere
-• I widget restano vuoti meno spesso dopo un aggiornamento
+• Modifica i widget già inseriti dalla pagina delle impostazioni; applicazione più affidabile
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.14.0:
+Qimen-Kompass 1.14.1:
 • Großes Widget: Chart ausblenden und bis zu 6 Einträge anzeigen
 • Der Jahresbericht ist jetzt immer unter Ich erreichbar, seine Karte auf der Startseite lässt sich einklappen
-• Widgets bleiben nach einem App-Update seltener leer
+• Platzierte Widgets direkt auf der Widget-Einstellungsseite ändern; Einstellungen werden zuverlässiger übernommen
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.14.0:
+Qimen Pusulası 1.14.1:
 • Büyük widget: haritayı gizleyip en fazla 6 öğe gösterin
 • Yıllık Rapor artık Ben sekmesinde her zaman açılabilir, ana sayfadaki kartı daraltılabilir
-• Uygulama güncellemesinden sonra widget'ların boş kalması azaltıldı
+• Yerleştirilmiş widget’ları ayar sayfasından değiştirin; ayarlar daha güvenilir uygulanıyor
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.14.0:
+Kompas Qimen 1.14.1:
 • Duży widżet: ukryj wykres i pokaż do 6 pozycji
 • Raport roczny jest zawsze dostępny w zakładce Ja, a jego kartę na stronie głównej można zwinąć
-• Widżety rzadziej są puste po aktualizacji aplikacji
+• Zmieniaj umieszczone widżety na stronie ustawień; ustawienia stosują się pewniej
 </pl-PL>

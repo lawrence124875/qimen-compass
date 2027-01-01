@@ -149,7 +149,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> with WidgetsBin
                 label: Text(l.widgetApplyAll),
                 onPressed: () async {
                   await _save(resetCustom: true);
-                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.widgetApplied)));
+                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_placed?.isEmpty ?? false ? l.widgetPlacedNone : l.widgetApplied)));
                 },
               ),
               if (_placed case final placed?)
