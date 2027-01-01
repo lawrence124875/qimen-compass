@@ -66,7 +66,8 @@ jobs:
           bash scripts/patch_android.sh
           bash scripts/patch_wear.sh
           cp tools/widget/QimenWidgetPreviewActivity.kt android/app/src/main/kotlin/com/lclab/qimen_compass/
-          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          # 廣告 SDK 沒有 App ID 會在啟動時當掉：預覽用 Google 公開的測試 ID
+          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/assets/demo && cp /tmp/demo/*.json android/app/src/main/assets/demo/
           flutter build apk --debug --target-platform android-x64
           cp build/app/outputs/flutter-apk/app-debug.apk /tmp/widget.apk

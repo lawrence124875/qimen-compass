@@ -8,7 +8,9 @@ shot() {
   adb shell am start -W -n com.lclab.qimen/com.lclab.qimen_compass.QimenWidgetPreviewActivity \
     --es lang "$2" --ez board "$3" --ei w "$4" --ei h "$5" --es items "$6"
   sleep 2
-  adb shell dumpsys activity activities | grep -q "ResumedActivity.*QimenWidgetPreviewActivity" || { echo "::error::$1 畫面開啟失敗"; adb logcat -d -s AndroidRuntime:E | tail -30; exit 1; }
+  local top
+  top=$(adb shell dumpsys activity activities)
+  grep -q "ResumedActivity.*QimenWidgetPreviewActivity" <<< "$top" || { echo "::error::$1 畫面開啟失敗"; adb logcat -d -s AndroidRuntime:E | tail -30; exit 1; }
   adb exec-out screencap -p > "widget_shots/$1.png"
 }
 shot board2 zh true 330 380 door,next
