@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Mittel (4×2)",
   "widgetSizeLarge": "Groß (4×4)",
   "widgetPin": "Zum Startbildschirm hinzufügen",
-  "widgetBoard": "Mini-Stundenchart der neun Paläste (Premium, oben fixiert)",
+  "widgetBoard": "Mini-Stundenchart der neun Paläste anzeigen (Premium)",
   "widgetApplyAll": "Diese Einstellungen für alle Widgets nutzen",
   "widgetApplied": "Auf alle Widgets angewendet",
   "premiumUnlockFull": "Abonnieren, um alles zu sehen",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Abonnieren, um Trefferquote, Vergleich nach Art und den Vormonat zu sehen",
   "reviewReminder": "Am 1. an den Rückblick auf den Vormonat erinnern",
   "reviewRemindTitle": "Wie sind die Einträge vom letzten Monat ausgegangen?",
-  "reviewRemindBody": "Nimm dir eine Minute für die Ergebnisse und sieh, was am besten zutraf"
+  "reviewRemindBody": "Nimm dir eine Minute für die Ergebnisse und sieh, was am besten zutraf",
+  "widgetBoardHint": "Mit Chart: bis zu {a} Einträge. Ohne Chart: bis zu {b}"
 }

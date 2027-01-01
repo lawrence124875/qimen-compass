@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Mediano (4×2)",
   "widgetSizeLarge": "Grande (4×4)",
   "widgetPin": "Añadir a inicio",
-  "widgetBoard": "Mini carta horaria de nueve palacios (Premium, fija arriba)",
+  "widgetBoard": "Mostrar mini carta horaria de nueve palacios (Premium)",
   "widgetApplyAll": "Usar estos ajustes en todos los widgets",
   "widgetApplied": "Aplicado a todos los widgets",
   "premiumUnlockFull": "Suscríbete para verlo todo",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Suscríbete para ver la tasa de coincidencia, la comparación por tipo y el mes anterior",
   "reviewReminder": "Recordarme el día 1 repasar el mes anterior",
   "reviewRemindTitle": "¿Cómo resultaron los registros del mes pasado?",
-  "reviewRemindBody": "Dedica un minuto a anotar los resultados y mira qué tipo coincidió más"
+  "reviewRemindBody": "Dedica un minuto a anotar los resultados y mira qué tipo coincidió más",
+  "widgetBoardHint": "Con la carta: hasta {a} elementos. Sin ella: hasta {b}"
 }

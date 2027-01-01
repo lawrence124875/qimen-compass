@@ -2,6 +2,6 @@
 <resources>
     <string name="qm_widget_desc">此刻吉门方位</string>
     <string name="qm_widget_desc_m">自选 2–3 项：吉门、下个吉时、吉色…</string>
-    <string name="qm_widget_desc_l">迷你九宫时盘＋2 项</string>
+    <string name="qm_widget_desc_l">迷你九宫时盘＋2 项，或最多 6 项信息</string>
     <string name="qm_widget_loading">打开 App 更新</string>
 </resources>

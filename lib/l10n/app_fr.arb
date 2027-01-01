@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Moyen (4×2)",
   "widgetSizeLarge": "Grand (4×4)",
   "widgetPin": "Ajouter à l'écran d'accueil",
-  "widgetBoard": "Mini carte horaire des neuf palais (Premium, fixée en haut)",
+  "widgetBoard": "Afficher la mini carte horaire des neuf palais (Premium)",
   "widgetApplyAll": "Appliquer ces réglages à tous les widgets",
   "widgetApplied": "Appliqué à tous les widgets",
   "premiumUnlockFull": "Abonnez-vous pour tout voir",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Abonnez-vous pour voir le taux de justesse, la comparaison par type et le mois précédent",
   "reviewReminder": "Me rappeler le 1er de faire le bilan du mois précédent",
   "reviewRemindTitle": "Que sont devenus vos enregistrements du mois dernier ?",
-  "reviewRemindBody": "Prenez une minute pour noter les résultats et voir quel type a été le plus juste"
+  "reviewRemindBody": "Prenez une minute pour noter les résultats et voir quel type a été le plus juste",
+  "widgetBoardHint": "Avec la carte : jusqu’à {a} éléments. Sans elle : jusqu’à {b}"
 }

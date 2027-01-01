@@ -686,7 +686,7 @@
   "widgetSizeMedium": "中（4×2）",
   "widgetSizeLarge": "大（4×4）",
   "widgetPin": "加到桌面",
-  "widgetBoard": "迷你九宫时盘（订阅，固定在上方）",
+  "widgetBoard": "显示迷你九宫时盘（订阅）",
   "widgetApplyAll": "全部小工具改用这里的设置",
   "widgetApplied": "已套用到所有小工具",
   "premiumUnlockFull": "订阅看完整内容",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "订阅看符合率、各类比较与上月对照",
   "reviewReminder": "每月 1 日提醒我回顾上个月",
   "reviewRemindTitle": "上个月的记录，后来如何？",
-  "reviewRemindBody": "花一分钟补上结果，看看哪一类最符合"
+  "reviewRemindBody": "花一分钟补上结果，看看哪一类最符合",
+  "widgetBoardHint": "显示盘面可再选 {a} 项；不显示盘面可选 {b} 项"
 }

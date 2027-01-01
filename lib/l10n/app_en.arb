@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Medium (4×2)",
   "widgetSizeLarge": "Large (4×4)",
   "widgetPin": "Add to home screen",
-  "widgetBoard": "Mini nine-palace hour chart (Premium, fixed on top)",
+  "widgetBoard": "Show mini nine-palace hour chart (Premium)",
   "widgetApplyAll": "Use these settings on all widgets",
   "widgetApplied": "Applied to all widgets",
   "premiumUnlockFull": "Subscribe to see everything",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Subscribe to see your match rate, a comparison by type and last month's figures",
   "reviewReminder": "Remind me on the 1st to review last month",
   "reviewRemindTitle": "How did last month's records turn out?",
-  "reviewRemindBody": "Take a minute to add the results and see which kind matched most"
+  "reviewRemindBody": "Take a minute to add the results and see which kind matched most",
+  "widgetBoardHint": "With the chart: up to {a} items. Without it: up to {b}"
 }

@@ -686,7 +686,7 @@
   "widgetSizeMedium": "Médio (4×2)",
   "widgetSizeLarge": "Grande (4×4)",
   "widgetPin": "Adicionar à tela inicial",
-  "widgetBoard": "Mini mapa horário de nove palácios (Premium, fixo no topo)",
+  "widgetBoard": "Mostrar mini mapa horário de nove palácios (Premium)",
   "widgetApplyAll": "Usar estas configurações em todos os widgets",
   "widgetApplied": "Aplicado a todos os widgets",
   "premiumUnlockFull": "Assine para ver tudo",
@@ -1210,5 +1210,6 @@
   "reviewLocked": "Assine para ver a taxa de coincidência, a comparação por tipo e o mês anterior",
   "reviewReminder": "Lembrar no dia 1 de rever o mês anterior",
   "reviewRemindTitle": "Como terminaram os registros do mês passado?",
-  "reviewRemindBody": "Reserve um minuto para anotar os resultados e veja qual tipo mais coincidiu"
+  "reviewRemindBody": "Reserve um minuto para anotar os resultados e veja qual tipo mais coincidiu",
+  "widgetBoardHint": "Com o mapa: até {a} itens. Sem ele: até {b}"
 }

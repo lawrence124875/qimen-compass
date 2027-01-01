@@ -4,7 +4,8 @@ import WidgetKit
 // 奇門羅盤 iOS 桌面小工具（對應 android_extra/kotlin/QimenWidgetProvider.kt）。
 // App 開啟時預算 7 天資料存進 App Group（lib/features/widget/home_widget_sync.dart），
 // 這裡依時間挑選並在每個時段交界排好 timeline，不需 App 在背景執行。
-// 項目沿用 App「我的→桌面小工具」的各尺寸預設（qm_w_def）：小 1 項、中最多 3 項、大＝九宮盤＋最多 2 項。
+// 項目沿用 App「我的→桌面小工具」的各尺寸預設（qm_w_def）：小 1 項、中最多 3 項、大＝九宮盤＋最多 2 項，
+// 或不顯示九宮盤（qm_w_def 的 board 為 0）、最多 6 項。
 
 private let gold = Color(red: 0xC9 / 255, green: 0xA4 / 255, blue: 0x5C / 255)
 private let ink = Color(red: 0xE8 / 255, green: 0xD9 / 255, blue: 0xB0 / 255)
@@ -31,6 +32,7 @@ struct QimenEntry: TimelineEntry {
   let board: [Cell]?  // 1–9 宮；nil＝沒有（免費版顯示上鎖）
   let empty: String
   let boardLock: String
+  var showBoard = true  // 大尺寸是否顯示九宮盤
 }
 
 private struct Store {
@@ -61,6 +63,8 @@ private struct Store {
   var items: [String: [[String: Any]]] { json("qm_w_items") as? [String: [[String: Any]]] ?? [:] }
   var board: [[String: Any]] { json("qm_w_board") as? [[String: Any]] ?? [] }
 
+  var showBoard: Bool { (json("qm_w_def") as? [String: String])?["board"] != "0" }
+
   func selected(_ size: Int) -> [String] {
     let def = json("qm_w_def") as? [String: String]
     let s = def?["\(size)"] ?? defaultItems[size]
@@ -84,20 +88,22 @@ private func url(_ s: String?) -> URL? {
 
 private func entry(_ store: Store, _ size: Int, at t: Date) -> QimenEntry {
   let data = store.items
-  let rows: [Row] = store.selected(size).prefix(size == 1 ? 3 : size == 2 ? 2 : 1).compactMap { key in
+  let showBoard = store.showBoard
+  let limit = size == 1 ? 3 : size == 2 ? (showBoard ? 2 : 6) : 1
+  let rows: [Row] = store.selected(size).prefix(limit).compactMap { key in
     guard let o = pick(data[key], t) else { return nil }
     let c = ms(o, "c").map { Date(timeIntervalSince1970: $0 / 1000) }
     return Row(title: o["t"] as? String ?? "", main: o["m"] as? String ?? "", sub: o["b"] as? String ?? "",
                countdown: c.flatMap { $0 > t ? $0 : nil }, url: url(o["u"] as? String))
   }
   var board: [Cell]? = nil
-  if size == 2, store.premium, let b = pick(store.board, t),
+  if size == 2, showBoard, store.premium, let b = pick(store.board, t),
      let cells = b["c"] as? [String] {
     let hi = (b["h"] as? NSNumber)?.intValue ?? 0
     board = cells.enumerated().map { Cell(text: $0.element, hi: $0.offset + 1 == hi) }
   }
   return QimenEntry(date: t, rows: rows, board: board, empty: store.emptyText,
-                    boardLock: store.names["_boardLock"] ?? "")
+                    boardLock: store.names["_boardLock"] ?? "", showBoard: showBoard)
 }
 
 struct Provider: TimelineProvider {
@@ -187,16 +193,36 @@ struct QimenWidgetView: View {
   let entry: QimenEntry
 
   @ViewBuilder
+  func item(_ r: Row, big: Bool) -> some View {
+    if let u = r.url, family != .systemSmall {
+      Link(destination: u) { RowView(row: r, big: big) }
+    } else {
+      RowView(row: r, big: big)
+    }
+  }
+
+  @ViewBuilder
   func rows(big: Bool) -> some View {
     if entry.rows.isEmpty {
       Text(entry.empty).font(.system(size: 15)).foregroundColor(muted).minimumScaleFactor(0.7)
     }
     ForEach(Array(entry.rows.enumerated()), id: \.offset) { _, r in
-      if let u = r.url, family != .systemSmall {
-        Link(destination: u) { RowView(row: r, big: big) }
-      } else {
-        RowView(row: r, big: big)
+      item(r, big: big)
+    }
+  }
+
+  /// 不顯示九宮盤、4–6 項：排兩欄，單數時補一格空白對齊。
+  var grid: some View {
+    ForEach(Array(stride(from: 0, to: entry.rows.count, by: 2)), id: \.self) { i in
+      HStack(alignment: .top, spacing: 10) {
+        item(entry.rows[i], big: false)
+        if i + 1 < entry.rows.count {
+          item(entry.rows[i + 1], big: false)
+        } else {
+          Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+        }
       }
+      .frame(maxHeight: .infinity, alignment: .top)
     }
   }
 
@@ -215,8 +241,14 @@ struct QimenWidgetView: View {
         }
       case .systemLarge, .systemExtraLarge:
         VStack(alignment: .leading, spacing: 8) {
-          BoardView(cells: entry.board, lock: entry.boardLock)
-          HStack(alignment: .top, spacing: 8) { rows(big: false) }
+          if entry.showBoard {
+            BoardView(cells: entry.board, lock: entry.boardLock)
+            HStack(alignment: .top, spacing: 8) { rows(big: false) }
+          } else if entry.rows.count <= 3 {
+            rows(big: true).frame(maxHeight: .infinity)
+          } else {
+            grid
+          }
         }
       case .systemMedium:
         HStack(alignment: .top, spacing: 10) { rows(big: false) }

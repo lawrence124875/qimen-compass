@@ -1,144 +1,108 @@
 <zh-TW>
-奇門羅盤 1.13.1：
-• 新增「年度運勢報告」：全年總評、12 個月重點與吉方，可分享成圖卡
-• 新增「每月應驗回顧」：看哪一類紀錄最符合，每月 1 日提醒
-• 吉時一鍵加入手機行事曆，可設定提醒，也能傳給家人
-• 多人共同擇時：找出一家人都合適的時間
-• 歐洲地區改為預設不蒐集匿名使用統計，可在設定自行開啟
+奇門羅盤 1.14.0：
+• 大型桌面小工具可關掉九宮盤，改選最多 6 項資訊
+• 「我的」新增年度運勢報告固定入口，首頁卡片改為可收折
+• 改善 App 更新後桌面小工具空白的問題
 </zh-TW>
 <zh-CN>
-奇门罗盘 1.13.1：
-• 新增“年度运势报告”：全年总评、12 个月重点与吉方，可分享成图卡
-• 新增“每月应验回顾”：看哪一类记录最符合，每月 1 日提醒
-• 吉时一键加入手机日历，可设置提醒，也能传给家人
-• 多人共同择时：找出一家人都合适的时间
-• 欧洲地区改为默认不收集匿名使用统计，可在设置中自行开启
+奇门罗盘 1.14.0：
+• 大型桌面小工具可关掉九宫盘，改选最多 6 项信息
+• “我的”新增年度运势报告固定入口，首页卡片改为可收折
+• 改善 App 更新后桌面小工具空白的问题
 </zh-CN>
 <en-US>
-Qimen Compass 1.13.1:
-• New Annual Report: the year ahead, 12 months and lucky directions, shareable as a card
-• New Monthly Review: see which kind of record matched most, with a reminder on the 1st
-• Add lucky times to your calendar with a reminder, or send them to family
-• Group timing: find times that suit the whole family
-• Europe: anonymous usage stats are now off unless you turn them on in Settings
+Qimen Compass 1.14.0:
+• Large home screen widget: hide the chart and show up to 6 items instead
+• Annual Report now has a permanent entry under Me, and its home card can be collapsed
+• Home screen widgets are less likely to go blank after an app update
 </en-US>
 <ja-JP>
-奇門コンパス 1.13.1：
-• 新機能「年間運勢レポート」：一年の総評、12か月の要点、吉方位を画像で共有
-• 新機能「毎月の振り返り」：どの種類の記録が最も一致したかを確認。毎月1日に通知
-• 吉時をカレンダーに追加。リマインダー設定や家族への送信も可能
-• 複数人の日時選び：家族みんなに合う時間を探せます
-• ヨーロッパでは匿名の利用統計を初期設定でオフに変更（設定でオンにできます）
+奇門コンパス 1.14.0：
+• 大サイズのウィジェットで盤を非表示にし、最大6項目を表示できるようになりました
+• 「マイページ」から年間運勢レポートをいつでも開けます。ホームのカードは折りたたみ可能に
+• アプリ更新後にウィジェットが空白になる問題を改善
 </ja-JP>
 <ko-KR>
-기문 나침반 1.13.1:
-• 새 기능 연간 운세 리포트: 한 해 총평, 12개월 핵심, 길방을 이미지로 공유
-• 새 기능 월간 돌아보기: 어떤 기록이 가장 일치했는지 확인, 매월 1일 알림
-• 길시를 캘린더에 추가하고 알림을 설정하거나 가족에게 전송
-• 여러 사람 택시: 가족 모두에게 맞는 시간 찾기
-• 유럽에서는 익명 사용 통계가 기본으로 꺼지며 설정에서 켤 수 있습니다
+기문 나침반 1.14.0:
+• 큰 홈 화면 위젯에서 반을 숨기고 최대 6개 항목을 표시할 수 있습니다
+• ‘내 정보’에서 연간 운세 리포트를 언제든 열 수 있고 홈 카드는 접을 수 있습니다
+• 앱 업데이트 후 위젯이 비어 보이는 문제 개선
 </ko-KR>
 <vi>
-La bàn Kỳ Môn 1.13.1:
-• Mới: Báo cáo vận năm với tổng quan, 12 tháng và hướng tốt, chia sẻ bằng ảnh
-• Mới: Nhìn lại hằng tháng, xem loại ghi chép nào khớp nhất, nhắc vào ngày 1
-• Thêm giờ tốt vào lịch, đặt nhắc nhở hoặc gửi cho gia đình
-• Chọn giờ cho nhiều người: tìm giờ hợp cho cả nhà
-• Châu Âu: thống kê sử dụng ẩn danh nay tắt mặc định, có thể bật trong Cài đặt
+La bàn Kỳ Môn 1.14.0:
+• Tiện ích cỡ lớn: có thể ẩn bàn cửu cung và hiện tối đa 6 mục
+• Báo cáo vận năm có lối vào cố định trong mục Của tôi, thẻ ở trang chính có thể thu gọn
+• Giảm tình trạng tiện ích bị trống sau khi cập nhật ứng dụng
 </vi>
 <es-ES>
-Qimen Compass 1.13.1:
-• Nuevo informe anual: el año, 12 meses y direcciones favorables, para compartir como imagen
-• Nuevo repaso mensual: qué tipo de registro coincidió más, con aviso el día 1
-• Añade los momentos favorables al calendario con aviso o envíalos a tu familia
-• Fechas en grupo: encuentra momentos buenos para toda la familia
-• Europa: las estadísticas de uso anónimas quedan desactivadas salvo que las actives en Ajustes
+Qimen Compass 1.14.0:
+• Widget grande: oculta la carta y muestra hasta 6 elementos
+• El informe anual tiene acceso fijo en Yo y su tarjeta de inicio se puede plegar
+• Los widgets se quedan en blanco con menos frecuencia tras actualizar la app
 </es-ES>
 <es-US>
-Qimen Compass 1.13.1:
-• Nuevo informe anual: el año, 12 meses y direcciones favorables, para compartir como imagen
-• Nuevo repaso mensual: qué tipo de registro coincidió más, con aviso el día 1
-• Añade los momentos favorables al calendario con aviso o envíalos a tu familia
-• Fechas en grupo: encuentra momentos buenos para toda la familia
-• Europa: las estadísticas de uso anónimas quedan desactivadas salvo que las actives en Ajustes
+Qimen Compass 1.14.0:
+• Widget grande: oculta la carta y muestra hasta 6 elementos
+• El informe anual tiene acceso fijo en Yo y su tarjeta de inicio se puede plegar
+• Los widgets se quedan en blanco con menos frecuencia tras actualizar la app
 </es-US>
 <pt-BR>
-Qimen Compass 1.13.1:
-• Novo relatório anual: o ano, 12 meses e direções favoráveis, para compartilhar como imagem
-• Nova revisão mensal: veja qual tipo de registro mais coincidiu, com lembrete no dia 1
-• Adicione momentos favoráveis ao calendário com lembrete ou envie à família
-• Datas em grupo: encontre momentos bons para toda a família
-• Europa: estatísticas de uso anônimas agora desativadas, a menos que você as ative nas Configurações
+Qimen Compass 1.14.0:
+• Widget grande: oculte o mapa e mostre até 6 itens
+• O relatório anual tem acesso fixo em Eu e o cartão inicial pode ser recolhido
+• Os widgets ficam em branco com menos frequência após atualizar o app
 </pt-BR>
 <pt-PT>
-Qimen Compass 1.13.1:
-• Novo relatório anual: o ano, 12 meses e direções favoráveis, para partilhar como imagem
-• Nova revisão mensal: veja que tipo de registo mais coincidiu, com lembrete no dia 1
-• Adicione momentos favoráveis ao calendário com lembrete ou envie à família
-• Datas em grupo: encontre momentos bons para toda a família
-• Europa: estatísticas de utilização anónimas agora desativadas, salvo se as ativar nas Definições
+Qimen Compass 1.14.0:
+• Widget grande: oculte o mapa e mostre até 6 itens
+• O relatório anual tem acesso fixo em Eu e o cartão inicial pode ser recolhido
+• Os widgets ficam em branco com menos frequência após atualizar a app
 </pt-PT>
 <id>
-Qimen Compass 1.13.1:
-• Baru: Laporan Tahunan berisi inti setahun, 12 bulan, dan arah baik, bisa dibagikan sebagai gambar
-• Baru: Tinjauan Bulanan, lihat jenis catatan yang paling sesuai, dengan pengingat tiap tanggal 1
-• Tambahkan waktu baik ke kalender dengan pengingat atau kirim ke keluarga
-• Waktu bersama: temukan waktu yang cocok untuk seluruh keluarga
-• Eropa: statistik penggunaan anonim kini nonaktif kecuali Anda mengaktifkannya di Pengaturan
+Qimen Compass 1.14.0:
+• Widget besar: sembunyikan bagan dan tampilkan hingga 6 item
+• Laporan Tahunan kini selalu ada di menu Saya, dan kartunya di beranda bisa diciutkan
+• Widget lebih jarang kosong setelah aplikasi diperbarui
 </id>
 <th>
-Qimen Compass 1.13.1:
-• ใหม่: รายงานดวงประจำปี ภาพรวมทั้งปี 12 เดือน และทิศมงคล แชร์เป็นภาพได้
-• ใหม่: ทบทวนประจำเดือน ดูว่าบันทึกประเภทใดตรงที่สุด พร้อมเตือนทุกวันที่ 1
-• เพิ่มฤกษ์ลงปฏิทิน ตั้งเตือน หรือส่งให้ครอบครัว
-• หาฤกษ์หลายคน: หาเวลาที่เหมาะกับทั้งครอบครัว
-• ยุโรป: ปิดสถิติการใช้งานแบบไม่ระบุตัวตนเป็นค่าเริ่มต้น เปิดได้ในการตั้งค่า
+Qimen Compass 1.14.0:
+• วิดเจ็ตขนาดใหญ่: ซ่อนผังแล้วแสดงข้อมูลได้สูงสุด 6 รายการ
+• เปิดรายงานดวงประจำปีได้ตลอดจากเมนูของฉัน และพับการ์ดในหน้าแรกได้
+• ลดปัญหาวิดเจ็ตว่างเปล่าหลังอัปเดตแอป
 </th>
 <ar>
-بوصلة تشيمن 1.13.1:
-• جديد: التقرير السنوي لنظرة على السنة و12 شهرًا والاتجاهات المباركة، مع مشاركته كصورة
-• جديد: المراجعة الشهرية لمعرفة أي نوع من السجلات كان الأكثر تطابقًا، مع تذكير في اليوم الأول
-• أضف الأوقات المباركة إلى التقويم مع تذكير أو أرسلها إلى العائلة
-• توقيت جماعي: اعثر على أوقات تناسب العائلة كلها
-• أوروبا: إحصاءات الاستخدام المجهولة متوقفة افتراضيًا ويمكنك تفعيلها من الإعدادات
+بوصلة تشيمن 1.14.0:
+• الأداة الكبيرة: يمكن إخفاء المخطط وعرض ما يصل إلى 6 عناصر
+• التقرير السنوي متاح دائمًا ضمن حسابي، ويمكن طي بطاقته في الصفحة الرئيسية
+• تقليل ظهور الأدوات فارغة بعد تحديث التطبيق
 </ar>
 <fr-FR>
-Boussole Qimen 1.13.1 :
-• Nouveau rapport annuel : l'année, 12 mois et directions favorables, à partager en image
-• Nouveau bilan mensuel : le type le plus juste, avec un rappel le 1er du mois
-• Ajoutez les moments favorables au calendrier avec un rappel, ou envoyez-les à vos proches
-• Moments à plusieurs : trouvez ceux qui conviennent à toute la famille
-• Europe : statistiques d'utilisation anonymes désactivées par défaut, activables dans les réglages
+Boussole Qimen 1.14.0 :
+• Grand widget : masquez la carte et affichez jusqu'à 6 éléments
+• Le rapport annuel est toujours accessible dans Moi et sa carte d'accueil peut être repliée
+• Les widgets restent moins souvent vides après une mise à jour
 </fr-FR>
 <it-IT>
-Bussola Qimen 1.13.1:
-• Nuovo rapporto annuale: l'anno, 12 mesi e direzioni favorevoli, da condividere come immagine
-• Nuovo riepilogo mensile: quale tipo ha corrisposto di più, con promemoria il giorno 1
-• Aggiungi i momenti favorevoli al calendario con promemoria o inviali ai familiari
-• Tempi di gruppo: trova i momenti adatti a tutta la famiglia
-• Europa: statistiche d'uso anonime disattivate per impostazione predefinita, attivabili nelle impostazioni
+Bussola Qimen 1.14.0:
+• Widget grande: nascondi la carta e mostra fino a 6 elementi
+• Il rapporto annuale è sempre disponibile in Io e la sua scheda iniziale si può comprimere
+• I widget restano vuoti meno spesso dopo un aggiornamento
 </it-IT>
 <de-DE>
-Qimen-Kompass 1.13.1:
-• Neuer Jahresbericht: das Jahr, 12 Monate und Glücksrichtungen, als Bild teilbar
-• Neuer Monatsrückblick: welche Einträge am besten zutrafen, mit Erinnerung am 1.
-• Glückszeiten mit Erinnerung in den Kalender eintragen oder an die Familie senden
-• Gemeinsame Termine: Zeiten finden, die für die ganze Familie passen
-• Europa: anonyme Nutzungsstatistik ist standardmäßig aus und in den Einstellungen aktivierbar
+Qimen-Kompass 1.14.0:
+• Großes Widget: Chart ausblenden und bis zu 6 Einträge anzeigen
+• Der Jahresbericht ist jetzt immer unter Ich erreichbar, seine Karte auf der Startseite lässt sich einklappen
+• Widgets bleiben nach einem App-Update seltener leer
 </de-DE>
 <tr-TR>
-Qimen Pusulası 1.13.1:
-• Yeni Yıllık Rapor: yılın özeti, 12 ay ve uğurlu yönler, görsel olarak paylaşılabilir
-• Yeni Aylık Değerlendirme: en çok hangi türün tuttuğunu görün, ayın 1'inde hatırlatma
-• Uğurlu zamanları hatırlatmayla takvime ekleyin veya ailenize gönderin
-• Birlikte zamanlama: tüm aileye uygun zamanları bulun
-• Avrupa: anonim kullanım istatistikleri varsayılan olarak kapalı, Ayarlar'dan açılabilir
+Qimen Pusulası 1.14.0:
+• Büyük widget: haritayı gizleyip en fazla 6 öğe gösterin
+• Yıllık Rapor artık Ben sekmesinde her zaman açılabilir, ana sayfadaki kartı daraltılabilir
+• Uygulama güncellemesinden sonra widget'ların boş kalması azaltıldı
 </tr-TR>
 <pl-PL>
-Kompas Qimen 1.13.1:
-• Nowy raport roczny: cały rok, 12 miesięcy i pomyślne kierunki, do udostępnienia jako obraz
-• Nowy przegląd miesiąca: który rodzaj wpisów był najtrafniejszy, z przypomnieniem 1. dnia
-• Dodawaj pomyślne czasy do kalendarza z przypomnieniem lub wysyłaj je rodzinie
-• Wspólne terminy: znajdź czas odpowiedni dla całej rodziny
-• Europa: anonimowe statystyki użycia są domyślnie wyłączone, można je włączyć w ustawieniach
+Kompas Qimen 1.14.0:
+• Duży widżet: ukryj wykres i pokaż do 6 pozycji
+• Raport roczny jest zawsze dostępny w zakładce Ja, a jego kartę na stronie głównej można zwinąć
+• Widżety rzadziej są puste po aktualizacji aplikacji
 </pl-PL>
