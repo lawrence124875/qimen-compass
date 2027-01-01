@@ -64,4 +64,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-wearable:19.0.0")
     // play-services 會間接帶入 androidx.activity 1.0.0，Play 警告 SDK 過舊 → 明確指定新版
     implementation("androidx.activity:activity:1.10.1")
+    // 同上，fragment 1.1.0 → Play 建議 1.2.1 以上（2027-01-01）
+    implementation("androidx.fragment:fragment:1.8.5")
 }
