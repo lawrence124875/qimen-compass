@@ -678,7 +678,7 @@
   "widgetLockedShort": "プレミアム",
   "widgetSettingsTitle": "ホーム画面ウィジェット",
   "widgetSettingsSub": "ウィジェットに表示する内容を選ぶ",
-  "widgetSettingsHint": "ホーム画面の空き部分を長押し → ウィジェット → 奇門羅盤。小・中・大の 3 サイズがあります。ここで各サイズの既定の内容を設定します。Android 12 以上では配置済みウィジェットを長押しして個別に変更できます。",
+  "widgetSettingsHint": "ホーム画面の空き部分を長押し → ウィジェット → 奇門羅盤。小・中・大の 3 サイズがあります。ここで各サイズの既定の内容を設定します。",
   "widgetPickHint": "チェックした順に表示、最大 {n} 項目",
   "widgetTapTravel": "タップで出行訣を開く",
   "widgetLeft": "あと %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "毎月1日に前の月の振り返りを通知",
   "reviewRemindTitle": "先月の記録、その後どうなりましたか？",
   "reviewRemindBody": "1分で結果を記入して、どの種類が最も一致したか見てみましょう",
-  "widgetBoardHint": "盤を表示すると{a}項目まで、表示しないと{b}項目まで選べます"
+  "widgetBoardHint": "盤を表示すると{a}項目まで、表示しないと{b}項目まで選べます",
+  "widgetPlacedTitle": "ホーム画面のウィジェット",
+  "widgetPlacedHint": "タップすると個別に変更できます。ホーム画面に反映されない場合は、削除して追加し直してください。",
+  "widgetPlacedNone": "このアプリのウィジェットはホーム画面にありません。表示されている場合は、削除して追加し直してください。"
 }

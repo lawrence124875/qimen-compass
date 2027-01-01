@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Widget layar utama",
   "widgetSettingsSub": "Pilih isi yang ditampilkan widget",
-  "widgetSettingsHint": "Tekan lama area kosong di layar utama → Widget → Qimen Compass. Ada ukuran kecil, sedang dan besar. Atur isi bawaan tiap ukuran di sini; di Android 12+ tekan lama widget untuk mengubahnya satu per satu.",
+  "widgetSettingsHint": "Tekan lama area kosong di layar utama → Widget → Qimen Compass. Ada ukuran kecil, sedang dan besar. Atur isi bawaan tiap ukuran di sini.",
   "widgetPickHint": "Ditampilkan sesuai urutan centang, maksimal {n}",
   "widgetTapTravel": "Ketuk untuk membuka metode perjalanan",
   "widgetLeft": "%s lagi",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Ingatkan saya tiap tanggal 1 untuk meninjau bulan lalu",
   "reviewRemindTitle": "Bagaimana hasil catatan bulan lalu?",
   "reviewRemindBody": "Luangkan satu menit untuk mengisi hasil dan lihat jenis mana yang paling sesuai",
-  "widgetBoardHint": "Dengan bagan: maks. {a} item. Tanpa bagan: maks. {b}"
+  "widgetBoardHint": "Dengan bagan: maks. {a} item. Tanpa bagan: maks. {b}",
+  "widgetPlacedTitle": "Widget di layar utama",
+  "widgetPlacedHint": "Ketuk untuk mengubah satu per satu. Jika layar utama tidak ikut berubah, hapus widget itu lalu tambahkan lagi.",
+  "widgetPlacedNone": "Tidak ada widget aplikasi ini di layar utama. Jika masih terlihat, hapus lalu tambahkan lagi."
 }

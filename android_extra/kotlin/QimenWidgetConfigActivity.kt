@@ -15,7 +15,7 @@ import android.widget.TextView
 import org.json.JSONObject
 
 /**
- * 小工具設定畫面：放小工具時（Android 11 以下）或長按小工具「重新設定」（Android 12 以上）開啟。
+ * 小工具設定畫面：放小工具時（Android 11 以下）或長按小工具「重新設定」（Android 12 以上）、App 設定頁點已放的小工具時開啟。
  * 依勾選順序決定顯示項目（小 1 項、中 3 項、大 2 項，不顯示九宮盤時 6 項），小尺寸可設定點一下開出行訣。文字來自 App 存的 `qm_w_names`。
  */
 class QimenWidgetConfigActivity : Activity() {
@@ -115,7 +115,10 @@ class QimenWidgetConfigActivity : Activity() {
         col.addView(Button(this).apply {
             text = names.optString("_done", "OK")
             setOnClickListener {
-                QimenWidgetRender.saveConfig(this@QimenWidgetConfigActivity, widgetId, selected.toList(), tap, board)
+                // 沒改就不存，之後繼續跟著 App 的預設
+                if (selected.toList() != items || tap != tapTravel || board != initialBoard) {
+                    QimenWidgetRender.saveConfig(this@QimenWidgetConfigActivity, widgetId, selected.toList(), tap, board)
+                }
                 QimenWidgetRender.updateOne(this@QimenWidgetConfigActivity, widgetId)
                 setResult(RESULT_OK, result)
                 finish()

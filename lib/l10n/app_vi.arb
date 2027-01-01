@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Tiện ích màn hình chính",
   "widgetSettingsSub": "Chọn nội dung tiện ích hiển thị",
-  "widgetSettingsHint": "Nhấn giữ chỗ trống trên màn hình chính → Tiện ích → Qimen Compass. Có cỡ nhỏ, vừa và lớn. Đặt nội dung mặc định của từng cỡ tại đây; trên Android 12+ nhấn giữ tiện ích đã đặt để đổi riêng.",
+  "widgetSettingsHint": "Nhấn giữ chỗ trống trên màn hình chính → Tiện ích → Qimen Compass. Có cỡ nhỏ, vừa và lớn. Đặt nội dung mặc định của từng cỡ tại đây.",
   "widgetPickHint": "Hiển thị theo thứ tự đã chọn, tối đa {n}",
   "widgetTapTravel": "Chạm để mở phép xuất hành",
   "widgetLeft": "Còn %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Nhắc tôi nhìn lại tháng trước vào ngày 1",
   "reviewRemindTitle": "Những ghi chép tháng trước ra sao rồi?",
   "reviewRemindBody": "Dành một phút ghi kết quả để xem loại nào khớp nhất",
-  "widgetBoardHint": "Có bàn: tối đa {a} mục. Không có bàn: tối đa {b} mục"
+  "widgetBoardHint": "Có bàn: tối đa {a} mục. Không có bàn: tối đa {b} mục",
+  "widgetPlacedTitle": "Tiện ích trên màn hình chính",
+  "widgetPlacedHint": "Chạm để đổi riêng từng cái. Nếu màn hình chính không đổi theo, hãy xóa tiện ích đó rồi thêm lại.",
+  "widgetPlacedNone": "Không có tiện ích nào của ứng dụng này trên màn hình chính. Nếu bạn vẫn thấy, hãy xóa rồi thêm lại."
 }

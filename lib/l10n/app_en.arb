@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Home screen widget",
   "widgetSettingsSub": "Choose what your widgets show",
-  "widgetSettingsHint": "Long-press an empty spot on your home screen → Widgets → Qimen Compass. There are small, medium and large sizes. Set each size's default content here; on Android 12+ long-press a placed widget to change it individually.",
+  "widgetSettingsHint": "Long-press an empty spot on your home screen → Widgets → Qimen Compass. There are small, medium and large sizes. Set each size's default content here.",
   "widgetPickHint": "Shown in the order you tick, up to {n}",
   "widgetTapTravel": "Tap to open the travel method",
   "widgetLeft": "%s left",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Remind me on the 1st to review last month",
   "reviewRemindTitle": "How did last month's records turn out?",
   "reviewRemindBody": "Take a minute to add the results and see which kind matched most",
-  "widgetBoardHint": "With the chart: up to {a} items. Without it: up to {b}"
+  "widgetBoardHint": "With the chart: up to {a} items. Without it: up to {b}",
+  "widgetPlacedTitle": "Widgets on your home screen",
+  "widgetPlacedHint": "Tap one to change it. If the home screen doesn't follow, remove that widget and add it again.",
+  "widgetPlacedNone": "No widgets from this app are on your home screen. If you can see one, remove it and add it again."
 }

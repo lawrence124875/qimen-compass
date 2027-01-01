@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Startbildschirm-Widget",
   "widgetSettingsSub": "Wähle, was deine Widgets zeigen",
-  "widgetSettingsHint": "Lange auf eine freie Stelle des Startbildschirms drücken → Widgets → Qimen-Kompass. Es gibt kleine, mittlere und große Größen. Lege hier den Standardinhalt jeder Größe fest; ab Android 12 lange auf ein platziertes Widget drücken, um es einzeln zu ändern.",
+  "widgetSettingsHint": "Lange auf eine freie Stelle des Startbildschirms drücken → Widgets → Qimen-Kompass. Es gibt kleine, mittlere und große Größen. Lege hier den Standardinhalt jeder Größe fest.",
   "widgetPickHint": "In der Reihenfolge deiner Auswahl angezeigt, bis zu {n}",
   "widgetTapTravel": "Tippen, um die Reisemethode zu öffnen",
   "widgetLeft": "noch %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Am 1. an den Rückblick auf den Vormonat erinnern",
   "reviewRemindTitle": "Wie sind die Einträge vom letzten Monat ausgegangen?",
   "reviewRemindBody": "Nimm dir eine Minute für die Ergebnisse und sieh, was am besten zutraf",
-  "widgetBoardHint": "Mit Chart: bis zu {a} Einträge. Ohne Chart: bis zu {b}"
+  "widgetBoardHint": "Mit Chart: bis zu {a} Einträge. Ohne Chart: bis zu {b}",
+  "widgetPlacedTitle": "Widgets auf dem Startbildschirm",
+  "widgetPlacedHint": "Tippe auf ein Widget, um es einzeln zu ändern. Ändert sich der Startbildschirm nicht, entferne das Widget und füge es neu hinzu.",
+  "widgetPlacedNone": "Auf dem Startbildschirm ist kein Widget dieser App. Falls du eines siehst, entferne es und füge es neu hinzu."
 }

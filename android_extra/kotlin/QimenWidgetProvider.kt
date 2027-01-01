@@ -299,15 +299,31 @@ object QimenWidgetRender {
     }
 
     /** 用已存的資料重畫全部小工具（更新安裝後、開 App 時；部分機型會擋背景廣播，所以兩處都做）。 */
-    fun refreshAll(context: Context) {
+    /** 回傳全部都畫成功。 */
+    fun refreshAll(context: Context): Boolean {
         val p = prefs(context)
-        val mgr = AppWidgetManager.getInstance(context) ?: return
+        val mgr = AppWidgetManager.getInstance(context) ?: return false
+        var ok = true
         CLASSES.forEachIndexed { size, cls ->
             try {
                 for (id in mgr.getAppWidgetIds(ComponentName(context, cls))) render(context, mgr, id, size, p)
                 scheduleNext(context, cls, p)
             } catch (e: Exception) {
                 // 單一尺寸失敗不影響其他尺寸與開 App
+                ok = false
+            }
+        }
+        return ok
+    }
+
+    /** 已放在桌面的小工具與目前內容（App 設定頁列出，Android 11 以下不能長按修改）。 */
+    fun placed(context: Context): List<Map<String, Any>> {
+        val p = prefs(context)
+        val mgr = AppWidgetManager.getInstance(context) ?: return emptyList()
+        return CLASSES.flatMapIndexed { size, cls ->
+            mgr.getAppWidgetIds(ComponentName(context, cls)).map { id ->
+                val c = config(p, id, size)
+                mapOf("id" to id, "size" to size, "items" to c.items, "board" to c.board)
             }
         }
     }

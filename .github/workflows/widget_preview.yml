@@ -7,8 +7,9 @@ on:
     branches-ignore: [main]
     paths:
       - 'android_extra/res/layout/qimen_widget*'
-      - 'android_extra/kotlin/QimenWidgetProvider.kt'
+      - 'android_extra/kotlin/QimenWidget*'
       - 'tools/widget/**'
+      - '.github/workflows/widget_preview.yml'
 
 permissions:
   contents: write
@@ -18,9 +19,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  shots:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
@@ -65,12 +66,35 @@ jobs:
           rm -f test/widget_test.dart
           bash scripts/patch_android.sh
           bash scripts/patch_wear.sh
-          cp tools/widget/QimenWidgetPreviewActivity.kt android/app/src/main/kotlin/com/lclab/qimen_compass/
-          # 廣告 SDK 沒有 App ID 會在啟動時當掉：預覽用 Google 公開的測試 ID
-          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          bash scripts/patch_ads.sh # 沒有廣告 App ID 與 keep 規則會在啟動時當掉
+          cp tools/widget/*.kt android/app/src/main/kotlin/com/lclab/qimen_compass/
+          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    <activity android:name="com.lclab.qimen_compass.QimenWidgetHostActivity" android:exported="true"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/assets/demo && cp /tmp/demo/*.json android/app/src/main/assets/demo/
-          flutter build apk --debug --target-platform android-x64
-          cp build/app/outputs/flutter-apk/app-debug.apk /tmp/widget.apk
+          # release：和正式版一樣經過 R8
+          flutter build apk --release --target-platform android-x64 -t tools/widget/apply_probe.dart
+          cp build/app/outputs/flutter-apk/app-release.apk /tmp/widget.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: widget-apk
+          path: /tmp/widget.apk
+          retention-days: 3
+
+  shots:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 33]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: widget-apk
+          path: /tmp
 
       - name: 啟用 KVM
         run: |
@@ -81,18 +105,21 @@ jobs:
       - name: 模擬器截圖
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: ${{ matrix.api }}
           arch: x86_64
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash tools/widget/shots.sh
 
-      - name: 推到 widget-preview 分支
+      - name: 推到 widget-preview 分支（Android 11 為 widget-preview-30）
+        if: always()
+        env:
+          BRANCH: ${{ matrix.api == 33 && 'widget-preview' || format('widget-preview-{0}', matrix.api) }}
         run: |
           mkdir /tmp/out && cp widget_shots/*.png /tmp/out/ && cd /tmp/out
-          git init -q -b widget-preview
+          git init -q -b "$BRANCH"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A && git commit -qm "widget preview ${GITHUB_SHA::7}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" widget-preview
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"

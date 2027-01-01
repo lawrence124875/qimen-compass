@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Widget d'écran d'accueil",
   "widgetSettingsSub": "Choisissez ce qu'affichent vos widgets",
-  "widgetSettingsHint": "Appuyez longuement sur un espace vide de l'écran d'accueil → Widgets → Boussole Qimen. Il existe des tailles petite, moyenne et grande. Définissez ici le contenu par défaut de chaque taille ; sur Android 12+, appuyez longuement sur un widget placé pour le modifier individuellement.",
+  "widgetSettingsHint": "Appuyez longuement sur un espace vide de l'écran d'accueil → Widgets → Boussole Qimen. Il existe des tailles petite, moyenne et grande. Définissez ici le contenu par défaut de chaque taille.",
   "widgetPickHint": "Affiché dans l'ordre de sélection, jusqu'à {n}",
   "widgetTapTravel": "Touchez pour ouvrir la méthode de sortie",
   "widgetLeft": "encore %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Me rappeler le 1er de faire le bilan du mois précédent",
   "reviewRemindTitle": "Que sont devenus vos enregistrements du mois dernier ?",
   "reviewRemindBody": "Prenez une minute pour noter les résultats et voir quel type a été le plus juste",
-  "widgetBoardHint": "Avec la carte : jusqu’à {a} éléments. Sans elle : jusqu’à {b}"
+  "widgetBoardHint": "Avec la carte : jusqu’à {a} éléments. Sans elle : jusqu’à {b}",
+  "widgetPlacedTitle": "Widgets sur l'écran d'accueil",
+  "widgetPlacedHint": "Touchez-en un pour le modifier. Si l'écran d'accueil ne change pas, supprimez ce widget puis ajoutez-le à nouveau.",
+  "widgetPlacedNone": "Aucun widget de cette app sur l'écran d'accueil. Si vous en voyez un, supprimez-le puis ajoutez-le à nouveau."
 }

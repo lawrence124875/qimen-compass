@@ -1,5 +1,6 @@
 package com.lclab.qimen_compass
 
+import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -51,6 +52,25 @@ class MainActivity : FlutterFragmentActivity() {
                 } else {
                     result.notImplemented()
                 }
+            }
+        }
+        // 桌面小工具：列出已放的、開個別設定、直接重畫（不經廣播，部分機型會擋）
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qm/widget").setMethodCallHandler { call, result ->
+            try {
+                when (call.method) {
+                    "placed" -> result.success(QimenWidgetRender.placed(this))
+                    "refresh" -> result.success(QimenWidgetRender.refreshAll(applicationContext))
+                    "configure" -> {
+                        startActivity(
+                            Intent(this, QimenWidgetConfigActivity::class.java)
+                                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, call.arguments as Int),
+                        )
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (e: Exception) {
+                result.error("widget", e.toString(), null)
             }
         }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "qm/wear").setMethodCallHandler { call, result ->
