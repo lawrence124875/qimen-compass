@@ -9,6 +9,7 @@ on:
       - 'android_extra/res/layout/qimen_widget*'
       - 'android_extra/kotlin/QimenWidget*'
       - 'tools/widget/**'
+      - '.github/workflows/widget_preview.yml'
 
 permissions:
   contents: write
