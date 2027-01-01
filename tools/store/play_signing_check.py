@@ -12,3 +12,11 @@ for vc in os.environ['VCS'].split(','):
     g = r.json().get('generatedApks', []) if r.ok else []
     out.append(f"版本 {vc}：" + (', '.join(sorted({x.get('certificateSha256Hash', '?') for x in g})) or f'HTTP {r.status_code}'))
 print('::notice title=Play 簽章::' + '%0A'.join(out))
+e = s.post(f'{base}/edits', json={}, timeout=60).json()['id']
+t = s.get(f'{base}/edits/{e}/tracks/alpha', timeout=60).json()
+s.delete(f'{base}/edits/{e}', timeout=60)
+msg = []
+for r in t.get('releases', []):
+    n = {x['language']: x['text'] for x in r.get('releaseNotes', [])}
+    msg.append(f"{r.get('name')} {r.get('versionCodes')} {r.get('status')}；說明 {len(n)} 語；zh-TW：{n.get('zh-TW')}")
+print('::notice title=封閉測試軌::' + '%0A'.join(msg))
