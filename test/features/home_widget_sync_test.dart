@@ -40,6 +40,13 @@ void main() {
     expect(names['_hint1'], contains('3'));
   });
 
+  test('已放的小工具：解析原生端資料，壞資料略過', () {
+    final w = PlacedWidget.fromMap({'id': 5, 'size': 2, 'items': ['door', 'x', 'next'], 'board': true})!;
+    expect((w.id, w.size, w.board), (5, WidgetSize.large, true));
+    expect(w.items, [WidgetItem.door, WidgetItem.next]);
+    expect(PlacedWidget.fromMap({'id': 5, 'size': 9}), isNull);
+  });
+
   test('大尺寸九宮盤開關：沒存過照舊顯示、可存可讀', () {
     expect(QimenHomeWidget.decodeDefaults(null).board, isTrue);
     final old = QimenHomeWidget.decodeDefaults('{"2":"door,next"}');

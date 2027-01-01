@@ -65,9 +65,9 @@ jobs:
           rm -f test/widget_test.dart
           bash scripts/patch_android.sh
           bash scripts/patch_wear.sh
+          bash scripts/patch_ads.sh # 沒有廣告 App ID 與 keep 規則會在啟動時當掉
           cp tools/widget/*.kt android/app/src/main/kotlin/com/lclab/qimen_compass/
-          # 廣告 SDK 沒有 App ID 會在啟動時當掉：預覽用 Google 公開的測試 ID
-          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    <activity android:name="com.lclab.qimen_compass.QimenWidgetHostActivity" android:exported="true"/>\n    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</application>#    <activity android:name="com.lclab.qimen_compass.QimenWidgetPreviewActivity" android:exported="true"/>\n    <activity android:name="com.lclab.qimen_compass.QimenWidgetHostActivity" android:exported="true"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/assets/demo && cp /tmp/demo/*.json android/app/src/main/assets/demo/
           # release：和正式版一樣經過 R8
           flutter build apk --release --target-platform android-x64 -t tools/widget/apply_probe.dart
