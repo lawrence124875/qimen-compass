@@ -187,7 +187,8 @@ object QimenWidgetRender {
                 row.setInt(R.id.qm_w_sub, "setMaxLines", 1)
             }
             val c = o.optLong("c", 0L)
-            if (c > now && Build.VERSION.SDK_INT >= 24) {
+            // 較矮時不放倒數，時間在前兩行已看得到
+            if (c > now && !compact && Build.VERSION.SDK_INT >= 24) {
                 row.setChronometer(R.id.qm_w_cd, SystemClock.elapsedRealtime() + (c - now), names.optString("_left", "%s"), true)
                 row.setChronometerCountDown(R.id.qm_w_cd, true)
                 row.setViewVisibility(R.id.qm_w_cd, View.VISIBLE)
