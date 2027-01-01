@@ -52,6 +52,23 @@ enum WidgetSize {
   int maxItems({required bool board}) => this == large && !board ? largeMaxNoBoard : max;
 }
 
+/// 已放在桌面的一個小工具與目前內容。
+class PlacedWidget {
+  const PlacedWidget(this.id, this.size, this.items, this.board);
+
+  final int id;
+  final WidgetSize size;
+  final List<WidgetItem> items;
+  final bool board;
+
+  static PlacedWidget? fromMap(Map<Object?, Object?> m) {
+    final id = m['id'], size = m['size'];
+    if (id is! int || size is! int || size < 0 || size >= WidgetSize.values.length) return null;
+    final items = (m['items'] as List? ?? const []).map((e) => WidgetItem.byName('$e')).whereType<WidgetItem>().toList();
+    return PlacedWidget(id, WidgetSize.values[size], items, m['board'] == true);
+  }
+}
+
 String widgetItemName(AppLocalizations l, WidgetItem i) => switch (i) {
       WidgetItem.door => l.widgetTitle,
       WidgetItem.next => l.nowNextGood,
@@ -135,11 +152,35 @@ class QimenHomeWidget {
       } catch (_) {}
       return;
     }
+    try {
+      // 直接重畫；部分機型會擋小工具更新廣播
+      if (await _channel.invokeMethod<bool>('refresh') ?? false) return;
+    } catch (_) {}
     for (final s in WidgetSize.values) {
       try {
         await HomeWidget.updateWidget(qualifiedAndroidName: s.androidName);
       } catch (_) {}
     }
+  }
+
+  static const _channel = MethodChannel('qm/widget');
+
+  /// 已放在桌面的小工具（只有 Android；null＝不支援或讀不到）。
+  static Future<List<PlacedWidget>?> placed() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      final list = await _channel.invokeListMethod<Map<Object?, Object?>>('placed');
+      return (list ?? const []).map(PlacedWidget.fromMap).whereType<PlacedWidget>().toList();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 開原生設定畫面改單一小工具。
+  static Future<void> configure(int id) async {
+    try {
+      await _channel.invokeMethod<void>('configure', id);
+    } catch (_) {}
   }
 
   /// 各尺寸預設項目（設定頁存的；沒存過用 [WidgetSize.defaults]）與大尺寸是否顯示九宮盤（預設顯示）。

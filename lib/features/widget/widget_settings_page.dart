@@ -7,7 +7,7 @@ import '../../l10n/l10n.dart';
 import 'home_widget_sync.dart';
 
 /// 「我的 → 桌面小工具」：設定小、中、大三種尺寸的預設顯示項目（依勾選順序），可一鍵套用到已放的小工具、加到桌面。
-/// 個別小工具在 Android 12 以上長按可改（原生 QimenWidgetConfigActivity）。
+/// 已放的小工具列在最下面，點了開原生 QimenWidgetConfigActivity 個別修改（Android 12 以上也可在桌面長按）。
 class WidgetSettingsPage extends StatefulWidget {
   const WidgetSettingsPage({super.key});
 
@@ -15,14 +15,17 @@ class WidgetSettingsPage extends StatefulWidget {
   State<WidgetSettingsPage> createState() => _WidgetSettingsPageState();
 }
 
-class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
+class _WidgetSettingsPageState extends State<WidgetSettingsPage> with WidgetsBindingObserver {
   Map<WidgetSize, List<WidgetItem>>? _d;
   bool _board = true;
   bool _canPin = false;
+  List<PlacedWidget>? _placed;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _loadPlaced();
     QimenHomeWidget.defaults().then((d) {
       if (mounted) {
         setState(() {
@@ -36,6 +39,28 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
     }, onError: (_) {});
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// 從桌面或原生設定畫面回來時重讀。
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _loadPlaced();
+  }
+
+  Future<void> _loadPlaced() async {
+    final p = await QimenHomeWidget.placed();
+    if (mounted) setState(() => _placed = p);
+  }
+
+  Future<void> _save({bool resetCustom = false}) async {
+    await QimenHomeWidget.saveDefaults(_d!, board: _board, resetCustom: resetCustom);
+    await _loadPlaced();
+  }
+
   void _toggle(WidgetSize s, WidgetItem i, bool on) {
     final list = _d![s]!;
     setState(() {
@@ -46,7 +71,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
         list.remove(i);
       }
     });
-    QimenHomeWidget.saveDefaults(_d!, board: _board);
+    _save();
   }
 
   /// 大尺寸顯示／不顯示九宮盤；改回顯示時只留前 2 項。
@@ -57,7 +82,7 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
       final max = WidgetSize.large.maxItems(board: on);
       if (list.length > max) list.removeRange(max, list.length);
     });
-    QimenHomeWidget.saveDefaults(_d!, board: _board);
+    _save();
   }
 
   String _sizeTitle(AppLocalizations l, WidgetSize s) => switch (s) {
@@ -123,10 +148,36 @@ class _WidgetSettingsPageState extends State<WidgetSettingsPage> {
                 icon: const Icon(Icons.sync),
                 label: Text(l.widgetApplyAll),
                 onPressed: () async {
-                  await QimenHomeWidget.saveDefaults(d, board: _board, resetCustom: true);
+                  await _save(resetCustom: true);
                   if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.widgetApplied)));
                 },
               ),
+              if (_placed case final placed?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Column(children: [
+                        ListTile(
+                          title: Text(l.widgetPlacedTitle, style: text.titleMedium),
+                          subtitle: Text(placed.isEmpty ? l.widgetPlacedNone : l.widgetPlacedHint),
+                        ),
+                        for (final w in placed)
+                          ListTile(
+                            dense: true,
+                            title: Text(_sizeTitle(l, w.size)),
+                            subtitle: Text([
+                              if (w.board) l.tabChart,
+                              for (final i in w.items) widgetItemName(l, i),
+                            ].join(l.separator)),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => QimenHomeWidget.configure(w.id),
+                          ),
+                      ]),
+                    ),
+                  ),
+                ),
             ])),
     );
   }

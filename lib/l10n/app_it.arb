@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Widget della schermata Home",
   "widgetSettingsSub": "Scegli cosa mostrano i widget",
-  "widgetSettingsHint": "Tieni premuto su uno spazio vuoto della schermata Home → Widget → Bussola Qimen. Ci sono le misure piccola, media e grande. Imposta qui il contenuto predefinito di ogni misura; su Android 12+ tieni premuto su un widget già inserito per modificarlo singolarmente.",
+  "widgetSettingsHint": "Tieni premuto su uno spazio vuoto della schermata Home → Widget → Bussola Qimen. Ci sono le misure piccola, media e grande. Imposta qui il contenuto predefinito di ogni misura.",
   "widgetPickHint": "Mostrati nell'ordine di selezione, fino a {n}",
   "widgetTapTravel": "Tocca per aprire il metodo delle uscite",
   "widgetLeft": "mancano %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Ricordami il giorno 1 di rivedere il mese precedente",
   "reviewRemindTitle": "Com'è andata con le registrazioni del mese scorso?",
   "reviewRemindBody": "Prenditi un minuto per annotare gli esiti e scopri quale tipo ha corrisposto di più",
-  "widgetBoardHint": "Con la carta: fino a {a} elementi. Senza: fino a {b}"
+  "widgetBoardHint": "Con la carta: fino a {a} elementi. Senza: fino a {b}",
+  "widgetPlacedTitle": "Widget nella schermata Home",
+  "widgetPlacedHint": "Toccane uno per modificarlo. Se la schermata Home non cambia, rimuovi quel widget e aggiungilo di nuovo.",
+  "widgetPlacedNone": "Nessun widget di questa app nella schermata Home. Se ne vedi uno, rimuovilo e aggiungilo di nuovo."
 }

@@ -19,3 +19,23 @@ shot items6min zh false 250 250 door,next,color,msg,almanac,pday
 shot items5 zh false 330 380 door,next,color,msg,pcolor
 shot items3 zh false 330 380 door,next,color
 shot items6de de false 330 380 door,next,color,msg,term,pday
+
+# 放上真的小工具（模擬桌面），再由 App 改設定，確認有跟著變：
+# host0＝放置時個別設定「盤面＋2 項」；host1＝App 套用「不顯示盤面、3 項」（走廣播）；host2＝再套用 6 項（直接重畫）
+PKG=com.lclab.qimen
+adb shell appwidget grantbind --package $PKG --user 0
+host() {
+  adb shell am start -W -n $PKG/com.lclab.qimen_compass.QimenWidgetHostActivity
+  sleep 3
+  adb exec-out screencap -p > "widget_shots/$1.png"
+}
+adb logcat -c
+host host0
+for n in 1 2; do
+  adb shell am force-stop $PKG
+  adb shell am start -W -n $PKG/com.lclab.qimen_compass.MainActivity --ez enable-software-rendering true
+  sleep 12
+  adb exec-out screencap -p > "widget_shots/probe$n.png"
+  host host$n
+done
+adb logcat -d | grep -iE "AndroidRuntime|flutter|AppWidget" | tail -40

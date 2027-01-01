@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Widżet ekranu głównego",
   "widgetSettingsSub": "Wybierz, co pokazują widżety",
-  "widgetSettingsHint": "Przytrzymaj puste miejsce na ekranie głównym → Widżety → Kompas Qimen. Dostępne są rozmiary mały, średni i duży. Tutaj ustawisz domyślną treść każdego rozmiaru; w Androidzie 12+ przytrzymaj umieszczony widżet, aby zmienić go osobno.",
+  "widgetSettingsHint": "Przytrzymaj puste miejsce na ekranie głównym → Widżety → Kompas Qimen. Dostępne są rozmiary mały, średni i duży. Tutaj ustawisz domyślną treść każdego rozmiaru.",
   "widgetPickHint": "Wyświetlane w kolejności zaznaczania, maks. {n}",
   "widgetTapTravel": "Dotknij, aby otworzyć metodę wyjścia",
   "widgetLeft": "zostało %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Przypomnij 1. dnia o przeglądzie poprzedniego miesiąca",
   "reviewRemindTitle": "Jak zakończyły się sprawy z zeszłego miesiąca?",
   "reviewRemindBody": "Poświęć minutę na wpisanie wyników i sprawdź, co było najtrafniejsze",
-  "widgetBoardHint": "Z wykresem: maks. {a} pozycje. Bez wykresu: maks. {b}"
+  "widgetBoardHint": "Z wykresem: maks. {a} pozycje. Bez wykresu: maks. {b}",
+  "widgetPlacedTitle": "Widżety na ekranie głównym",
+  "widgetPlacedHint": "Dotknij widżetu, aby go zmienić. Jeśli ekran główny się nie zmienia, usuń ten widżet i dodaj go ponownie.",
+  "widgetPlacedNone": "Na ekranie głównym nie ma widżetu tej aplikacji. Jeśli jakiś widzisz, usuń go i dodaj ponownie."
 }

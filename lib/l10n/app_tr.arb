@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Ana ekran widget'ı",
   "widgetSettingsSub": "Widget'larınızın ne göstereceğini seçin",
-  "widgetSettingsHint": "Ana ekranınızda boş bir yere uzun basın → Widget'lar → Qimen Pusulası. Küçük, orta ve büyük boyutlar var. Her boyutun varsayılan içeriğini buradan ayarlayın; Android 12+ sürümünde yerleştirilmiş bir widget'a uzun basarak tek tek değiştirebilirsiniz.",
+  "widgetSettingsHint": "Ana ekranınızda boş bir yere uzun basın → Widget'lar → Qimen Pusulası. Küçük, orta ve büyük boyutlar var. Her boyutun varsayılan içeriğini buradan ayarlayın.",
   "widgetPickHint": "İşaretlediğiniz sırayla gösterilir, en fazla {n}",
   "widgetTapTravel": "Yolculuk yöntemini açmak için dokunun",
   "widgetLeft": "%s kaldı",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Ayın 1'inde önceki ayı değerlendirmemi hatırlat",
   "reviewRemindTitle": "Geçen ayki kayıtlar nasıl sonuçlandı?",
   "reviewRemindBody": "Bir dakikanızı ayırıp sonuçları girin, en çok hangi türün tuttuğunu görün",
-  "widgetBoardHint": "Harita açıkken en fazla {a} öğe, kapalıyken en fazla {b}"
+  "widgetBoardHint": "Harita açıkken en fazla {a} öğe, kapalıyken en fazla {b}",
+  "widgetPlacedTitle": "Ana ekrandaki widget'lar",
+  "widgetPlacedHint": "Tek tek değiştirmek için birine dokunun. Ana ekran değişmezse o widget'ı kaldırıp yeniden ekleyin.",
+  "widgetPlacedNone": "Ana ekranda bu uygulamanın widget'ı yok. Görüyorsanız kaldırıp yeniden ekleyin."
 }

@@ -678,7 +678,7 @@
   "widgetLockedShort": "프리미엄",
   "widgetSettingsTitle": "홈 화면 위젯",
   "widgetSettingsSub": "위젯에 표시할 내용 선택",
-  "widgetSettingsHint": "홈 화면 빈 곳을 길게 누르기 → 위젯 → 기문 나침반. 소·중·대 세 가지 크기가 있습니다. 여기서 크기별 기본 내용을 설정하고, Android 12 이상에서는 배치한 위젯을 길게 눌러 개별로 바꿀 수 있습니다.",
+  "widgetSettingsHint": "홈 화면 빈 곳을 길게 누르기 → 위젯 → 기문 나침반. 소·중·대 세 가지 크기가 있습니다. 여기서 크기별 기본 내용을 설정합니다.",
   "widgetPickHint": "체크한 순서대로 표시, 최대 {n}개",
   "widgetTapTravel": "탭하면 출행결 열기",
   "widgetLeft": "%s 남음",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "매월 1일에 지난달 돌아보기 알림",
   "reviewRemindTitle": "지난달 기록, 그 뒤 어떻게 되었나요?",
   "reviewRemindBody": "1분만 들여 결과를 적고 어떤 종류가 가장 일치했는지 확인하세요",
-  "widgetBoardHint": "반을 표시하면 {a}개, 표시하지 않으면 {b}개까지 선택"
+  "widgetBoardHint": "반을 표시하면 {a}개, 표시하지 않으면 {b}개까지 선택",
+  "widgetPlacedTitle": "홈 화면에 있는 위젯",
+  "widgetPlacedHint": "누르면 개별로 바꿀 수 있습니다. 홈 화면에 반영되지 않으면 위젯을 삭제한 뒤 다시 추가하세요.",
+  "widgetPlacedNone": "홈 화면에 이 앱의 위젯이 없습니다. 보인다면 삭제한 뒤 다시 추가하세요."
 }

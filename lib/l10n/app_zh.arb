@@ -1499,7 +1499,7 @@
   "widgetLockedShort": "訂閱",
   "widgetSettingsTitle": "桌面小工具",
   "widgetSettingsSub": "自選小工具要顯示的內容",
-  "widgetSettingsHint": "在手機桌面長按空白處 → 小工具 → 奇門羅盤，有小、中、大三種尺寸。這裡設定各尺寸的預設內容；Android 12 以上長按已放的小工具，可個別修改。",
+  "widgetSettingsHint": "在手機桌面長按空白處 → 小工具 → 奇門羅盤，有小、中、大三種尺寸。這裡設定各尺寸的預設內容。",
   "widgetPickHint": "依勾選順序顯示，最多 {n} 項",
   "@widgetPickHint": {
     "placeholders": {
@@ -2575,5 +2575,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "widgetPlacedTitle": "已放在桌面的小工具",
+  "widgetPlacedHint": "點一下可個別修改。如果桌面沒有跟著變，請移除該小工具再重新加入。",
+  "widgetPlacedNone": "桌面上沒有這個 App 的小工具。如果看得到，請移除後重新加入。"
 }

@@ -678,7 +678,7 @@
   "widgetLockedShort": "Premium",
   "widgetSettingsTitle": "Widget de inicio",
   "widgetSettingsSub": "Elige qué muestran tus widgets",
-  "widgetSettingsHint": "Mantén pulsado un espacio vacío de la pantalla de inicio → Widgets → Qimen Compass. Hay tamaños pequeño, mediano y grande. Aquí defines el contenido de cada tamaño; en Android 12+ mantén pulsado un widget para cambiarlo por separado.",
+  "widgetSettingsHint": "Mantén pulsado un espacio vacío de la pantalla de inicio → Widgets → Qimen Compass. Hay tamaños pequeño, mediano y grande. Aquí defines el contenido de cada tamaño.",
   "widgetPickHint": "Se muestran en el orden marcado, hasta {n}",
   "widgetTapTravel": "Toca para abrir el método de viaje",
   "widgetLeft": "Quedan %s",
@@ -1211,5 +1211,8 @@
   "reviewReminder": "Recordarme el día 1 repasar el mes anterior",
   "reviewRemindTitle": "¿Cómo resultaron los registros del mes pasado?",
   "reviewRemindBody": "Dedica un minuto a anotar los resultados y mira qué tipo coincidió más",
-  "widgetBoardHint": "Con la carta: hasta {a} elementos. Sin ella: hasta {b}"
+  "widgetBoardHint": "Con la carta: hasta {a} elementos. Sin ella: hasta {b}",
+  "widgetPlacedTitle": "Widgets en tu pantalla de inicio",
+  "widgetPlacedHint": "Toca uno para cambiarlo. Si la pantalla de inicio no se actualiza, quita ese widget y vuelve a añadirlo.",
+  "widgetPlacedNone": "No hay widgets de esta app en la pantalla de inicio. Si ves alguno, quítalo y vuelve a añadirlo."
 }
