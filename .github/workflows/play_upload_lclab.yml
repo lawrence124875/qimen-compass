@@ -1,6 +1,7 @@
 # 用奇門的 Play 服務帳戶，把 LC Lab 其他 App（謙卦、光穗塔羅、智慧聽覺巡航）的 AAB 傳到 Play 內部測試軌。
-# AAB 取自各 App 私人 repo 的 Release（需 BUILDS_REPO_TOKEN 能讀該 repo）。服務帳戶無正式版權限：
-# 傳完到 Play Console 正式版「建立新版本 → 從程式庫新增」再送審。check_only=true 只檢查權限、不上傳。
+# AAB 取自各 App 私人 repo 的 Release（需 BUILDS_REPO_TOKEN 能讀該 repo）。
+# 服務帳戶有該 App 正式版權限時 tracks 可填 internal,production（直接送審，notes 附版本資訊）；
+# 沒有時傳完到 Play Console 正式版「從程式庫新增」再送審。check_only=true 只檢查權限、不上傳（tracks 含 production 會一併測正式版權限）。
 name: Upload other LC Lab app to Play
 
 on:
@@ -27,6 +28,10 @@ on:
         description: '同一版另存草稿的測試軌（例：alpha；不發布、不送審）'
         required: false
         default: ''
+      notes:
+        description: '版本資訊檔在該私人 repo 的路徑（例：store/release-notes/0.9.1.txt；空白＝不附）'
+        required: false
+        default: ''
       check_only:
         type: boolean
         default: false
@@ -51,6 +56,14 @@ jobs:
           ls -la dist
           f=$(ls dist/*.aab | grep -v -i -E 'SELF-USE|personal|wear' | head -1)
           echo "AAB=$f" >> "$GITHUB_ENV"
+      - name: 下載版本資訊
+        if: ${{ inputs.notes != '' && !inputs.check_only }}
+        env:
+          GH_TOKEN: ${{ secrets.BUILDS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api "repos/lawrence124875/${{ inputs.repo }}/contents/${{ inputs.notes }}" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/notes.txt"
+          echo "NOTES=$RUNNER_TEMP/notes.txt" >> "$GITHUB_ENV"
       # Lawrence 2026-12-29：中文背景朗讀共用奇門的上傳金鑰。先拿掉原簽章再簽，金鑰只在 runner 暫存。
       - name: 重簽 AAB
         if: ${{ inputs.resign && !inputs.check_only }}
